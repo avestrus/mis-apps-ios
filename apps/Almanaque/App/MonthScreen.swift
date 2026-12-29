@@ -13,7 +13,7 @@ struct MonthScreen: View {
         GeometryReader { geo in
             let wide = geo.size.width > 600
             let top = topMargin(geo, wide: wide) + style.appTopMargin
-            let left = wide ? (geo.size.width - style.appSideMargin - 24) * 0.47 : nil
+            let left: CGFloat? = wide ? (geo.size.width - style.appSideMargin - 24) * 0.47 : nil
             HStack(spacing: 24) {
                 VStack(spacing: 8) {
                     VStack(spacing: 6) {
