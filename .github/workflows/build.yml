@@ -10,10 +10,10 @@ on:
         description: "Carpeta dentro de apps/ (vacío = todas)"
         required: false
       runner:
-        description: "Mac a usar (xcode-27 tiene simulador de iPhone Duo, pero a veces no hay libres)"
+        description: "Mac a usar (auto = lo que diga apps/<App>/runner, o macos-26)"
         type: choice
-        options: [macos-26, xcode-27]
-        default: macos-26
+        options: [auto, macos-26, xcode-27]
+        default: auto
 
 permissions:
   contents: read
@@ -30,6 +30,7 @@ jobs:
       - id: apps
         env:
           APP: ${{ inputs.app }}
+          RUNNER_ELEGIDO: ${{ inputs.runner }}
           BEFORE: ${{ github.event.before }}
         run: |
           todas() { find apps -mindepth 2 -maxdepth 2 -name project.yml | cut -d/ -f2; }
@@ -41,19 +42,25 @@ jobs:
           else
             lista=$(todas)
           fi
-          echo "apps=$(jq -Rnc '[inputs | select(length > 0)]' <<<"$lista")" >> "$GITHUB_OUTPUT"
+          json='[]'
+          for app in $lista; do
+            runner="$RUNNER_ELEGIDO"
+            if [ -z "$runner" ] || [ "$runner" = auto ]; then runner=$(cat "apps/$app/runner" 2>/dev/null || echo macos-26); fi
+            json=$(jq -c --arg app "$app" --arg runner "$runner" '. + [{app: $app, runner: $runner}]' <<<"$json")
+          done
+          echo "apps=$json" >> "$GITHUB_OUTPUT"
 
   compilar:
     needs: detectar
     if: needs.detectar.outputs.apps != '[]'
-    runs-on: ${{ inputs.runner || 'macos-26' }}
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 40
     permissions:
       contents: write
     strategy:
       fail-fast: false
       matrix:
-        app: ${{ fromJSON(needs.detectar.outputs.apps) }}
+        include: ${{ fromJSON(needs.detectar.outputs.apps) }}
     env:
       APP: ${{ matrix.app }}
     steps:
@@ -72,5 +79,5 @@ jobs:
           gh release view "$tag" >/dev/null 2>&1 || \
             gh release create "$tag" --target "$GITHUB_SHA" --title "$APP" --notes "IPA sin firmar. Instalar con SideStore o LiveContainer."
           archivos=("build/$APP.ipa")
-          if [ -f "build/$APP.png" ]; then archivos+=("build/$APP.png"); fi
+          for f in build/"$APP"-*.png; do if [ -f "$f" ]; then archivos+=("$f"); fi; done
           gh release upload "$tag" "${archivos[@]}" --clobber

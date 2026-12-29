@@ -1,0 +1,54 @@
+name: Almanaque
+options:
+  bundleIdPrefix: com.avestrus
+  developmentLanguage: es
+  deploymentTarget:
+    iOS: "27.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_ENTITLEMENTS: Almanaque.entitlements
+targets:
+  Almanaque:
+    type: application
+    platform: iOS
+    sources: [App, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.avestrus.almanaque
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: Almanaque
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationPortraitUpsideDown]
+        NSCalendarsFullAccessUsageDescription: Almanaque muestra y edita los eventos de tus calendarios.
+        CFBundleURLTypes:
+          - CFBundleURLName: com.avestrus.almanaque
+            CFBundleURLSchemes: [almanaque]
+    dependencies:
+      - target: AlmanaqueWidget
+  AlmanaqueWidget:
+    type: app-extension
+    platform: iOS
+    sources: [Widget, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.avestrus.almanaque.widget
+    info:
+      path: Widget/Info.plist
+      properties:
+        CFBundleDisplayName: Almanaque
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        NSCalendarsFullAccessUsageDescription: Almanaque muestra los eventos de tus calendarios.
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension

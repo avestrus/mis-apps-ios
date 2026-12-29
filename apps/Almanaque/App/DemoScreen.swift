@@ -1,0 +1,64 @@
+#if DEBUG
+import SwiftUI
+
+/// Pantallas para las capturas automáticas en el simulador.
+struct DemoScreen: View {
+    let name: String
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        switch name {
+        case "estilo": NavigationStack { StyleEditor(id: model.library.widgetStyleID) }
+        case "ajustes": SettingsView()
+        case "xl": page { three(.widgetDefault, 0) }
+        case "xl2": page { three(custom("Aurora", .gradient, .rounded, .circle), 1) }
+        case "xl3": page { three(custom("Crema", .solid, .serif, .square), 2) }
+        case "widgets": page { widgets }
+        default: MonthScreen()
+        }
+    }
+
+    private var events: [CalEvent] { EventProvider.demoEvents() }
+
+    private func page(@ViewBuilder _ content: () -> some View) -> some View {
+        content().frame(maxWidth: .infinity, maxHeight: .infinity).background(Color.gray.gradient).ignoresSafeArea()
+    }
+
+    private func custom(_ theme: String, _ bg: BackgroundKind, _ font: FontKind, _ mark: MarkShape) -> CalendarStyle {
+        var s = CalendarStyle.widgetDefault
+        s.palette = Theme.named(theme); s.useDarkPalette = false
+        s.backgroundKind = bg; s.fontKind = font; s.markShape = mark
+        return s
+    }
+
+    private func frame(_ s: CalendarStyle, _ w: Double, _ h: Double, @ViewBuilder _ content: () -> some View) -> some View {
+        content().padding(s.padding).frame(width: w, height: h)
+            .background { StyleBackground(style: s, palette: s.palette) }
+            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+    }
+
+    private func three(_ s: CalendarStyle, _ mode: Int) -> some View {
+        frame(s, 345, 560) {
+            ThreeMonthsView(date: Date(), style: s, palette: s.palette, events: events, emphasize: mode == 1, display: mode == 2 ? .underline : .titles)
+        }
+    }
+
+    private var widgets: some View {
+        let s = custom("Claro", .solid, .standard, .square), d = custom("Medianoche", .solid, .rounded, .circle), c = custom("Bosque", .solid, .serif, .cell)
+        let today = Calendar.current.startOfDay(for: Date())
+        return VStack(spacing: 14) {
+            HStack(spacing: 14) {
+                frame(d, 160, 160) { AgendaView(date: today, library: model.library, style: d, palette: d.palette, events: events, compact: true) }
+                frame(s, 160, 160) { MonthBlock(month: today, style: s, palette: s.palette, events: events, today: today, display: .underline) }
+            }
+            frame(c, 334, 160) {
+                HStack(spacing: 14) {
+                    AgendaView(date: today, library: model.library, style: c, palette: c.palette, events: events)
+                    MonthBlock(month: today, style: c, palette: c.palette, events: events, today: today, display: .underline)
+                }
+            }
+            frame(s, 334, 340) { MonthBlock(month: today, style: s, palette: s.palette, events: events, today: today, display: .titles) }
+        }
+    }
+}
+#endif

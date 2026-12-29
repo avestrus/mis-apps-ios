@@ -1,0 +1,176 @@
+import EventKit
+import SwiftUI
+
+struct MonthScreen: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.colorScheme) private var scheme
+    private let months: [Date] = (-240...240).map { MonthMath.add($0, to: Date()) }
+
+    var body: some View {
+        @Bindable var model = model
+        let style = model.library.appStyle
+        let p = style.palette(scheme)
+        GeometryReader { geo in
+            let wide = geo.size.width > 640
+            let layout = wide ? AnyLayout(HStackLayout(spacing: 20)) : AnyLayout(VStackLayout(spacing: 8))
+            layout {
+                VStack(spacing: 6) {
+                    header(style, p)
+                    WeekdayHeader(style: style, palette: p, size: 10 * style.weekdayScale)
+                    pager(style, p)
+                }
+                .frame(width: wide ? geo.size.width * 0.62 : nil, height: wide ? nil : geo.size.height * 0.64)
+                DayPanel(style: style, palette: p)
+                    .padding(.top, wide ? 12 : 0)
+            }
+        }
+        .padding(.horizontal, 10)
+        .background { StyleBackground(style: style, palette: p).ignoresSafeArea() }
+        .tint(p.selection.color)
+        .onChange(of: model.month) { model.reload() }
+        .sheet(item: $model.sheet) { sheet in
+            switch sheet {
+            case .settings: SettingsView()
+            case .search: SearchView()
+            case .templates: TemplatesView(day: model.selected)
+            case .edit(let e): EventEditor(event: e, day: model.selected)
+            case .copy(let e): CopyView(event: e)
+            }
+        }
+    }
+
+    private func header(_ style: CalendarStyle, _ p: Palette) -> some View {
+        let month = model.month ?? model.selected
+        let sameYear = Calendar.current.isDate(month, equalTo: Date(), toGranularity: .year)
+        return HStack(alignment: .firstTextBaseline, spacing: 18) {
+            HStack(alignment: .firstTextBaseline, spacing: 8) {
+                Text(style.title(for: month)).font(style.font(34 * style.titleScale, style.titleWeight))
+                if !sameYear && [.short, .full].contains(style.titleFormat) {
+                    Text(Fmt.string(month, "yyyy")).font(style.font(15 * style.titleScale, 3)).foregroundStyle(p.secondary.color)
+                }
+            }
+            .lineLimit(1).minimumScaleFactor(0.5)
+            .frame(maxWidth: .infinity, alignment: style.titleAlignment.alignment)
+            button("magnifyingglass", "Buscar") { model.sheet = .search }
+            button("calendar", "Ir a hoy") { withAnimation { model.go(to: Date()) } }
+            button("gearshape", "Ajustes") { model.sheet = .settings }
+        }
+        .foregroundStyle(p.text.color)
+        .padding(.horizontal, 8)
+    }
+
+    private func button(_ icon: String, _ label: String, _ action: @escaping () -> Void) -> some View {
+        Button(action: action) { Image(systemName: icon).font(.system(size: 19)).frame(minWidth: 30, minHeight: 40) }
+            .buttonStyle(.plain).accessibilityLabel(label)
+    }
+
+    private func pager(_ style: CalendarStyle, _ p: Palette) -> some View {
+        @Bindable var model = model
+        return ScrollView(.horizontal) {
+            LazyHStack(spacing: 0) {
+                ForEach(months, id: \.self) { month in
+                    MonthGrid(month: month, ctx: GridContext(
+                        style: style, palette: p, events: model.events, selected: model.selected, display: style.eventDisplay,
+                        numberSize: 13 * style.numberScale, eventSize: 10 * style.eventScale,
+                        tap: { day in
+                            if day == model.selected { model.sheet = .edit(nil) } else { model.selected = day }
+                        }))
+                    .containerRelativeFrame(.horizontal)
+                }
+            }
+            .scrollTargetLayout()
+        }
+        .scrollTargetBehavior(.paging)
+        .scrollPosition(id: $model.month)
+        .scrollIndicators(.hidden)
+    }
+}
+
+struct DayPanel: View {
+    @Environment(AppModel.self) private var model
+    let style: CalendarStyle
+    let palette: Palette
+    @State private var deleting: CalEvent?
+
+    var body: some View {
+        let day = model.selected
+        let size = 15 * style.eventScale
+        let holiday = model.eventsOn(day).contains(where: \.isHoliday) && style.highlightHolidays
+        ScrollView {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(Fmt.string(day, "EEEdMMMyyyy").prefix(1).uppercased() + Fmt.string(day, "EEEdMMMyyyy").dropFirst())
+                    .font(style.font(17 * style.titleScale, 6))
+                    .foregroundStyle(holiday ? palette.holiday.color : palette.text.color)
+                    .padding(.vertical, 2)
+                if !model.authorized {
+                    card {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text("Almanaque necesita acceso completo a tus calendarios para mostrar y crear eventos.")
+                            if let url = URL(string: UIApplication.openSettingsURLString) { Link("Abrir Ajustes", destination: url).bold() }
+                        }.font(style.font(size, 3))
+                    }
+                }
+                ForEach(model.eventsOn(day)) { event in
+                    Button { model.sheet = .edit(event) } label: { row(event, size) }
+                        .buttonStyle(.plain)
+                        .contextMenu {
+                            Button("Copiar a otros días", systemImage: "doc.on.doc") { model.sheet = .copy(event) }
+                            Button("Guardar como plantilla", systemImage: "square.and.arrow.down") { saveTemplate(event) }
+                            Button("Eliminar", systemImage: "trash", role: .destructive) { deleting = event }
+                        }
+                }
+                HStack(spacing: 6) {
+                    Button { model.sheet = .edit(nil) } label: {
+                        card { Label("Nuevo evento", systemImage: "plus").font(style.font(size, 4)).frame(maxWidth: .infinity, alignment: .leading) }
+                    }
+                    Button { model.sheet = .templates } label: {
+                        card { Image(systemName: "list.bullet.rectangle.portrait").font(.system(size: size)) }
+                    }.accessibilityLabel("Plantillas")
+                }
+                .buttonStyle(.plain)
+                .disabled(!model.authorized)
+            }
+            .foregroundStyle(palette.text.color)
+            .padding(.bottom, 12)
+        }
+        .scrollIndicators(.hidden)
+        .confirmationDialog("¿Eliminar «\(deleting?.title ?? "")»?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
+                            titleVisibility: .visible, presenting: deleting) { event in
+            Button("Eliminar este evento", role: .destructive) { model.delete(event, future: false) }
+            if EventProvider.original(of: event)?.hasRecurrenceRules == true {
+                Button("Eliminar este y los siguientes", role: .destructive) { model.delete(event, future: true) }
+            }
+        }
+    }
+
+    private func saveTemplate(_ e: CalEvent) {
+        let cal = Calendar.current
+        model.library.templates.append(EventTemplate(
+            title: e.title, allDay: e.allDay, startMinutes: cal.component(.hour, from: e.start) * 60 + cal.component(.minute, from: e.start),
+            durationMinutes: max(5, Int(e.end.timeIntervalSince(e.start) / 60)), calendarID: e.calendarID, location: e.location))
+    }
+
+    private func card(@ViewBuilder _ content: () -> some View) -> some View {
+        content().padding(12).background(palette.card.color, in: RoundedRectangle(cornerRadius: max(6, style.cornerRadius), style: .continuous))
+    }
+
+    private func row(_ e: CalEvent, _ size: Double) -> some View {
+        card {
+            HStack(spacing: 10) {
+                VStack(alignment: .leading, spacing: 2) {
+                    if e.allDay { Text("Todo el día").font(style.font(size * 0.8, 4)) } else {
+                        Text(Fmt.time(e.start, model.library)).font(style.font(size, 5))
+                        Text(Fmt.time(e.end, model.library)).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color)
+                    }
+                }.frame(width: size * 4.6, alignment: .leading)
+                Capsule().fill(e.color.color).frame(width: 3)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(e.title.isEmpty ? "Sin título" : e.title).font(style.font(size, max(style.eventWeight, 4)))
+                    if !e.location.isEmpty { Text(e.location).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color).lineLimit(1) }
+                }
+                Spacer(minLength: 0)
+            }.fixedSize(horizontal: false, vertical: true)
+        }
+        .contentShape(Rectangle())
+    }
+}

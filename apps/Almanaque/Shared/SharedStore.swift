@@ -1,0 +1,148 @@
+import Foundation
+import SwiftUI
+import UIKit
+import CoreText
+
+struct EventTemplate: Codable, Hashable, Identifiable {
+    var id = UUID()
+    var title = ""
+    var allDay = false
+    var startMinutes = 9 * 60
+    var durationMinutes = 60
+    var calendarID = ""
+    var location = ""
+}
+
+struct Library: Codable, Hashable {
+    var styles: [CalendarStyle]
+    var appStyleID: UUID
+    var widgetStyleID: UUID
+    var hiddenCalendars: [String] = []
+    var holidayCalendars: [String] = []
+    var defaultCalendar = ""
+    var use24h = true
+    var templates: [EventTemplate] = []
+
+    static var initial: Library {
+        let app = CalendarStyle.appDefault, widget = CalendarStyle.widgetDefault
+        return Library(styles: [app, widget], appStyleID: app.id, widgetStyleID: widget.id)
+    }
+
+    func style(_ id: UUID?) -> CalendarStyle? { styles.first { $0.id == id } }
+    var appStyle: CalendarStyle { style(appStyleID) ?? styles.first ?? .appDefault }
+    var widgetStyle: CalendarStyle { style(widgetStyleID) ?? styles.first ?? .widgetDefault }
+}
+
+/// Almacén común de la app y los widgets (carpeta del App Group).
+enum SharedStore {
+    static let baseGroup = "group.com.avestrus.almanaque"
+
+    /// SideStore añade el identificador del equipo al App Group, así que el nombre real se lee del perfil de firma.
+    static let groupID: String = {
+        guard let url = Bundle.main.url(forResource: "embedded", withExtension: "mobileprovision"),
+              let data = try? Data(contentsOf: url),
+              let from = data.range(of: Data("<?xml".utf8)),
+              let to = data.range(of: Data("</plist>".utf8), in: from.lowerBound..<data.endIndex),
+              let plist = try? PropertyListSerialization.propertyList(from: data[from.lowerBound..<to.upperBound], format: nil) as? [String: Any],
+              let entitlements = plist["Entitlements"] as? [String: Any],
+              let groups = entitlements["com.apple.security.application-groups"] as? [String]
+        else { return baseGroup }
+        return groups.first { $0.hasPrefix(baseGroup) } ?? groups.first ?? baseGroup
+    }()
+
+    static let sharedFolder: URL? = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: groupID)
+    static var isShared: Bool { sharedFolder != nil }
+
+    static let folder: URL = {
+        let base = sharedFolder ?? FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+        let url = base.appendingPathComponent("Almanaque", isDirectory: true)
+        try? FileManager.default.createDirectory(at: url.appendingPathComponent("Fonts"), withIntermediateDirectories: true)
+        return url
+    }()
+
+    private static var libraryURL: URL { folder.appendingPathComponent("library.json") }
+
+    static func load() -> Library {
+        guard let data = try? Data(contentsOf: libraryURL),
+              var saved = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return .initial }
+        // Completa con valores por defecto lo que falte, para no perder ajustes al añadir opciones nuevas.
+        if let styles = saved["styles"] as? [[String: Any]], let base = json(CalendarStyle()) {
+            saved["styles"] = styles.map { base.merging($0) { $1 } }
+        }
+        if let base = json(Library.initial) { saved = base.merging(saved) { $1 } }
+        guard let merged = try? JSONSerialization.data(withJSONObject: saved),
+              let library = try? JSONDecoder().decode(Library.self, from: merged), !library.styles.isEmpty else { return .initial }
+        return library
+    }
+
+    static func save(_ library: Library) {
+        guard let data = try? JSONEncoder().encode(library) else { return }
+        try? data.write(to: libraryURL, options: .atomic)
+    }
+
+    private static func json<T: Encodable>(_ value: T) -> [String: Any]? {
+        guard let data = try? JSONEncoder().encode(value) else { return nil }
+        return try? JSONSerialization.jsonObject(with: data) as? [String: Any]
+    }
+
+    // MARK: Fotos
+
+    private static let imageCache = NSCache<NSString, UIImage>()
+
+    static func image(_ name: String) -> UIImage? {
+        guard !name.isEmpty else { return nil }
+        if let hit = imageCache.object(forKey: name as NSString) { return hit }
+        guard let image = UIImage(contentsOfFile: folder.appendingPathComponent(name).path) else { return nil }
+        imageCache.setObject(image, forKey: name as NSString)
+        return image
+    }
+
+    /// Reduce la foto: los widgets tienen un límite de memoria muy bajo.
+    static func saveImage(_ data: Data) -> String? {
+        guard let image = UIImage(data: data) else { return nil }
+        let k = min(1, 1100 / max(image.size.width, image.size.height))
+        let size = CGSize(width: image.size.width * k, height: image.size.height * k)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        let small = UIGraphicsImageRenderer(size: size, format: format).image { _ in image.draw(in: CGRect(origin: .zero, size: size)) }
+        let name = "foto-\(UUID().uuidString).jpg"
+        guard let jpeg = small.jpegData(compressionQuality: 0.85),
+              (try? jpeg.write(to: folder.appendingPathComponent(name))) != nil else { return nil }
+        return name
+    }
+
+    static func removeUnusedImages(_ library: Library) {
+        let used = Set(library.styles.map(\.imageFile))
+        for file in (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
+        where file.hasPrefix("foto-") && !used.contains(file) {
+            try? FileManager.default.removeItem(at: folder.appendingPathComponent(file))
+        }
+    }
+
+    // MARK: Fuentes importadas
+
+    private static var fontFolder: URL { folder.appendingPathComponent("Fonts") }
+
+    static func registerFonts() {
+        for url in (try? FileManager.default.contentsOfDirectory(at: fontFolder, includingPropertiesForKeys: nil)) ?? [] {
+            CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil)
+        }
+    }
+
+    /// Copia la fuente y devuelve el nombre de su familia.
+    static func importFont(_ source: URL) -> String? {
+        let access = source.startAccessingSecurityScopedResource()
+        defer { if access { source.stopAccessingSecurityScopedResource() } }
+        let target = fontFolder.appendingPathComponent(source.lastPathComponent)
+        try? FileManager.default.removeItem(at: target)
+        guard (try? FileManager.default.copyItem(at: source, to: target)) != nil else { return nil }
+        CTFontManagerRegisterFontsForURL(target as CFURL, .process, nil)
+        let fonts = CTFontManagerCreateFontDescriptorsFromURL(target as CFURL) as? [CTFontDescriptor]
+        guard let first = fonts?.first,
+              let family = CTFontDescriptorCopyAttribute(first, kCTFontFamilyNameAttribute) as? String else {
+            try? FileManager.default.removeItem(at: target)
+            return nil
+        }
+        return family
+    }
+}

@@ -1,0 +1,7 @@
+mes -demo -AppleLanguages (es) -AppleLocale es_ES
+xl -demo -screen xl -AppleLanguages (es) -AppleLocale es_ES
+xl2 -demo -screen xl2 -AppleLanguages (es) -AppleLocale es_ES
+xl3 -demo -screen xl3 -AppleLanguages (es) -AppleLocale es_ES
+widgets -demo -screen widgets -AppleLanguages (es) -AppleLocale es_ES
+estilo -demo -screen estilo -AppleLanguages (es) -AppleLocale es_ES
+ajustes -demo -screen ajustes -AppleLanguages (es) -AppleLocale es_ES

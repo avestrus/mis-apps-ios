@@ -2,3 +2,5 @@
 build/
 DerivedData/
 .DS_Store
+apps/*/App/Info.plist
+apps/*/Widget/Info.plist
