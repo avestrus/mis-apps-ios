@@ -14,6 +14,8 @@ struct DemoScreen: View {
         case "xl2": page { three(custom("Aurora", .gradient, .rounded, .circle), 1) }
         case "xl3": page { three(custom("Crema", .solid, .serif, .square), 2) }
         case "widgets": page { widgets }
+        // Pantalla interior del Duo, reducida para que quepa en la exterior.
+        case "abierto": MonthScreen().safeAreaPadding(.trailing, 95).frame(width: 951, height: 669).scaleEffect(0.48).frame(width: 456, height: 321)
         default: MonthScreen()
         }
     }

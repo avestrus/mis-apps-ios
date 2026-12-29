@@ -29,6 +29,7 @@ enum Repeat: String, Option {
 struct EventEditor: View {
     let event: CalEvent?
     let day: Date
+    var startAt: Date? = nil
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
 
@@ -166,7 +167,7 @@ struct EventEditor: View {
             alarms = Set((e.alarms ?? []).filter { $0.absoluteDate == nil }.map { Int(-$0.relativeOffset / 60) })
         } else {
             let hour = min(22, cal.component(.hour, from: Date()) + 1)
-            start = cal.date(bySettingHour: hour, minute: 0, second: 0, of: day) ?? day
+            start = startAt ?? cal.date(bySettingHour: hour, minute: 0, second: 0, of: day) ?? day
             end = start.addingTimeInterval(3600)
             until = MonthMath.add(3, to: day)
             calendarID = model.writableCalendar("")?.calendarIdentifier ?? ""

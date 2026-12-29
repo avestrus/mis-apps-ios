@@ -84,6 +84,7 @@ enum EventProvider {
             make(m, 23, "Gimnasio", gray, 18), make(m, 25, "Diseño", green, days: 2), make(m, 25, "Nómina", green), make(m, 26, "Cena", violet, 21),
         ] }.appending([
             make(0, today, "🥗 Comida", blue, 13, place: "Café Central"), make(0, today, "🎨 Museo", blue, 17, place: "Museo del Prado"),
+            make(0, today, "Informe", violet, 13), make(0, today, "Cumpleaños de Leo", red), make(0, today, "Correr", gray, 7),
             make(0, today + 1, "Llamada con Ana", green, 12),
         ]).sorted(by: order)
     }

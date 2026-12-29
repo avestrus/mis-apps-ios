@@ -185,6 +185,8 @@ struct CalendarStyle: Codable, Hashable, Identifiable {
     var dimPast = false
     var dimSideMonths = false
     var padding = 14.0
+    var appTopMargin = 0.0
+    var appSideMargin = 20.0
 
     func palette(_ scheme: ColorScheme) -> Palette {
         useDarkPalette && scheme == .dark ? darkPalette : palette
@@ -216,11 +218,13 @@ struct CalendarStyle: Codable, Hashable, Identifiable {
     /// Estilos de fábrica: uno para la app y otro para el widget de tres meses.
     static var appDefault: CalendarStyle {
         var s = CalendarStyle()
+        s.id = UUID(uuidString: "00000000-0000-4000-8000-000000000001")!
         s.name = "App"
         return s
     }
     static var widgetDefault: CalendarStyle {
         var s = CalendarStyle()
+        s.id = UUID(uuidString: "00000000-0000-4000-8000-000000000002")!
         s.name = "Widget"
         s.titleFormat = .full
         s.titleWeight = 5

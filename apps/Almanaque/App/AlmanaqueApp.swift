@@ -93,11 +93,12 @@ final class AppModel {
 }
 
 enum AppSheet: Identifiable {
-    case settings, search, templates, edit(CalEvent?), copy(CalEvent)
+    case settings, search, templates, edit(CalEvent?), new(Date), copy(CalEvent)
     var id: String {
         switch self {
         case .settings: "settings"; case .search: "search"; case .templates: "templates"
         case .edit(let e): "edit" + (e?.id ?? ""); case .copy(let e): "copy" + e.id
+        case .new(let d): "new\(d.timeIntervalSince1970)"
         }
     }
 }
@@ -107,7 +108,11 @@ struct AlmanaqueApp: App {
     @State private var model = AppModel()
     @Environment(\.scenePhase) private var phase
 
-    init() { SharedStore.registerFonts() }
+    init() {
+        SharedStore.registerFonts()
+        // Se guarda desde el primer arranque para que los widgets vean los mismos estilos que la app.
+        if !SharedStore.hasLibrary { SharedStore.save(.initial) }
+    }
 
     var body: some Scene {
         WindowGroup {

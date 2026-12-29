@@ -21,6 +21,9 @@ struct Library: Codable, Hashable {
     var holidayCalendars: [String] = []
     var defaultCalendar = ""
     var use24h = true
+    /// Horas que abarca la línea temporal; más de 24 significa que sigue en la madrugada siguiente.
+    var timelineStart = 8
+    var timelineEnd = 24
     var templates: [EventTemplate] = []
 
     static var initial: Library {
@@ -59,6 +62,8 @@ enum SharedStore {
         try? FileManager.default.createDirectory(at: url.appendingPathComponent("Fonts"), withIntermediateDirectories: true)
         return url
     }()
+
+    static var hasLibrary: Bool { FileManager.default.fileExists(atPath: libraryURL.path) }
 
     private static var libraryURL: URL { folder.appendingPathComponent("library.json") }
 

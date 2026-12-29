@@ -13,7 +13,11 @@ struct StyleEntity: AppEntity {
 }
 
 struct StyleQuery: EntityQuery {
-    private var all: [StyleEntity] { SharedStore.load().styles.map { StyleEntity(id: $0.id.uuidString, name: $0.name) } }
+    /// La primera opción sigue siempre al «Estilo de los widgets» elegido en la app.
+    private var all: [StyleEntity] {
+        [StyleEntity(id: "default", name: "El elegido en la app")]
+            + SharedStore.load().styles.map { StyleEntity(id: $0.id.uuidString, name: $0.name) }
+    }
     func entities(for identifiers: [String]) async throws -> [StyleEntity] { all.filter { identifiers.contains($0.id) } }
     func suggestedEntities() async throws -> [StyleEntity] { all }
 }

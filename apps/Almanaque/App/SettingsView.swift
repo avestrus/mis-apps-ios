@@ -42,6 +42,12 @@ struct SettingsView: View {
                     Toggle("Formato de 24 horas", isOn: $model.library.use24h)
                 }
                 Section {
+                    Picker("Empieza", selection: $model.library.timelineStart) { ForEach(0..<24, id: \.self) { Text(hour($0)).tag($0) } }
+                    Picker("Termina", selection: $model.library.timelineEnd) {
+                        ForEach((model.library.timelineStart + 1)...30, id: \.self) { Text(hour($0)).tag($0) }
+                    }
+                } header: { Text("Línea temporal del día") } footer: { Text("Aparece a la derecha con el iPhone abierto. Toca un hueco para crear un evento a esa hora.") }
+                Section {
                     LabeledContent("Conexión con los widgets", value: SharedStore.isShared ? "Correcta" : "No disponible")
                     LabeledContent("Acceso a calendarios", value: model.authorized ? "Permitido" : "Denegado")
                 } header: { Text("Estado") } footer: {
@@ -52,7 +58,10 @@ struct SettingsView: View {
             .toolbar { Button("Listo") { dismiss() } }
         }
         .onChange(of: model.library.hiddenCalendars) { model.reload() }
+        .onChange(of: model.library.timelineStart) { _, start in model.library.timelineEnd = max(model.library.timelineEnd, start + 1) }
     }
+
+    private func hour(_ h: Int) -> String { String(format: "%02d:00", h % 24) + (h > 24 ? " (día siguiente)" : "") }
 
     private func duplicate(_ s: CalendarStyle) {
         var copy = s
@@ -289,6 +298,8 @@ struct StyleForm: View {
             choice("Mostrar eventos como", $style.eventDisplay)
             Toggle("Rellenar los de todo el día", isOn: $style.eventFill)
             Toggle("Atenuar el mes pasado y el siguiente", isOn: $style.dimSideMonths)
+            slider("Margen superior en la app", $style.appTopMargin, -50...60, "%+.0f")
+            slider("Margen lateral en la app", $style.appSideMargin, 8...44, "%.0f")
             slider("Margen del widget", $style.padding, 4...30, "%.0f")
         }
     }

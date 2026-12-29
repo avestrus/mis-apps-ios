@@ -11,20 +11,30 @@ struct MonthScreen: View {
         let style = model.library.appStyle
         let p = style.palette(scheme)
         GeometryReader { geo in
-            let wide = geo.size.width > 640 && geo.size.width > geo.size.height
-            let layout = wide ? AnyLayout(HStackLayout(spacing: 20)) : AnyLayout(VStackLayout(spacing: 8))
-            layout {
-                VStack(spacing: 6) {
-                    header(style, p)
-                    WeekdayHeader(style: style, palette: p, size: 10 * style.weekdayScale)
-                    pager(style, p)
+            let wide = geo.size.width > 600
+            let top = topMargin(geo, wide: wide) + style.appTopMargin
+            let left = wide ? (geo.size.width - style.appSideMargin - 24) * 0.47 : nil
+            HStack(spacing: 24) {
+                VStack(spacing: 8) {
+                    VStack(spacing: 6) {
+                        header(style, p)
+                        WeekdayHeader(style: style, palette: p, size: 10 * style.weekdayScale)
+                        pager(style, p)
+                    }
+                    .frame(height: max(200, (geo.size.height - top) * 0.62))
+                    DayPanel(style: style, palette: p)
                 }
-                .frame(width: wide ? geo.size.width * 0.62 : nil, height: wide ? nil : geo.size.height * 0.64)
-                DayPanel(style: style, palette: p)
-                    .padding(.top, wide ? 12 : 0)
+                .padding(.top, max(0, top))
+                .frame(width: left)
+                if wide {
+                    DayTimeline(style: style, palette: p)
+                        .padding(.top, 14)
+                }
             }
+            .padding(.leading, style.appSideMargin)
+            // El hueco de la hora y la batería ya separa el contenido del borde derecho.
+            .padding(.trailing, geo.safeAreaInsets.trailing > 30 ? 0 : style.appSideMargin)
         }
-        .padding(.horizontal, 10)
         .background { StyleBackground(style: style, palette: p).ignoresSafeArea() }
         .tint(p.selection.color)
         .onChange(of: model.month) { model.reload() }
@@ -34,9 +44,17 @@ struct MonthScreen: View {
             case .search: SearchView()
             case .templates: TemplatesView(day: model.selected)
             case .edit(let e): EventEditor(event: e, day: model.selected)
+            case .new(let start): EventEditor(event: nil, day: model.selected, startAt: start)
             case .copy(let e): CopyView(event: e)
             }
         }
+    }
+
+    /// En el iPhone Duo la hora y la batería van en vertical a la derecha:
+    /// el título baja hasta quedar a su misma altura en cada pantalla.
+    private func topMargin(_ geo: GeometryProxy, wide: Bool) -> Double {
+        guard geo.safeAreaInsets.trailing > 30, geo.safeAreaInsets.top < 30 else { return 4 }
+        return wide ? 8 : 58
     }
 
     private func header(_ style: CalendarStyle, _ p: Palette) -> some View {

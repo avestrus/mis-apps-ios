@@ -123,9 +123,14 @@ struct WeekRow: View {
         GeometryReader { geo in
             let lead = ctx.style.weekNumbers ? ctx.numberSize * 1.3 : 0
             let cw = (geo.size.width - lead) / 7
-            let numberH = min(ctx.numberSize * 1.6, geo.size.height)
-            let lineH = ctx.eventSize * 1.45
-            let lanes = max(0, Int((geo.size.height - numberH) / lineH))
+            let titles = ctx.display == .titles
+            let numberH = min(ctx.numberSize * (titles ? 1.35 : 1.6), geo.size.height)
+            // Si la fila es baja, el texto se encoge para que siempre quepa al menos un título.
+            let free = geo.size.height - numberH
+            let roomy = free >= ctx.eventSize * 1.45 * 2
+            let eventSize = roomy ? ctx.eventSize : min(ctx.eventSize, max(4, free / 1.3))
+            let lineH = eventSize * (roomy ? 1.45 : 1.3)
+            let lanes = max(0, Int(free / lineH + 0.01))
             let weekEvents = events()
             let all = ctx.display == .titles ? segments(weekEvents) : []
 
@@ -147,7 +152,7 @@ struct WeekRow: View {
                     }
                 }
                 ForEach(all.filter { $0.lane < lanes }) { s in
-                    EventBar(event: s.event, ctx: ctx, onMark: isMarked(s), faded: isFaded(s))
+                    EventBar(event: s.event, ctx: ctx, size: eventSize, onMark: isMarked(s), faded: isFaded(s))
                         .frame(width: cw * Double(s.to - s.from + 1) - 2, height: lineH - 1)
                         .offset(x: lead + cw * Double(s.from) + 1, y: numberH + lineH * Double(s.lane))
                 }
@@ -284,11 +289,11 @@ private struct DayCell: View {
 private struct EventBar: View {
     let event: CalEvent
     let ctx: GridContext
+    let size: Double
     let onMark: Bool
     let faded: Bool
 
     var body: some View {
-        let size = ctx.eventSize
         HStack(spacing: 1.5) {
             event.color.color.frame(width: max(1.5, size * 0.2))
             // El texto se recorta sin puntos suspensivos para aprovechar la celda.
