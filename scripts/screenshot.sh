@@ -22,5 +22,7 @@ while read -r name args; do
   # shellcheck disable=SC2086
   xcrun simctl launch --terminate-running-process "$udid" "$id" $args
   sleep $espera; espera=5
-  xcrun simctl io "$udid" screenshot "$out/$app-$name.png"
+  # El iPhone Duo tiene dos pantallas: 1 = exterior, 3 = interior.
+  xcrun simctl io "$udid" screenshot --display=1 "$out/$app-$name.png"
+  xcrun simctl io "$udid" screenshot --display=3 "$out/$app-$name-interior.png" || true
 done < <(cat screenshots.txt 2>/dev/null || echo inicio)

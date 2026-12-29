@@ -11,7 +11,7 @@ struct MonthScreen: View {
         let style = model.library.appStyle
         let p = style.palette(scheme)
         GeometryReader { geo in
-            let wide = geo.size.width > 640
+            let wide = geo.size.width > 640 && geo.size.width > geo.size.height
             let layout = wide ? AnyLayout(HStackLayout(spacing: 20)) : AnyLayout(VStackLayout(spacing: 8))
             layout {
                 VStack(spacing: 6) {
