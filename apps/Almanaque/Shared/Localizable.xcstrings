@@ -847,6 +847,53 @@
     }
    }
   },
+  "A medida": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A mida"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Benutzerdefiniert"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Custom"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A medida"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sur mesure"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Su misura"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Personalizado"
+     }
+    }
+   }
+  },
   "Abrir Ajustes": {
    "extractionState": "manual",
    "localizations": {
@@ -7756,6 +7803,100 @@
     }
    }
   },
+  "Extra grande horizontal": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Extragran horitzontal"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Extragroß, quer"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Extra large, wide"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Extra grande horizontal"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Très grand horizontal"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Extra grande orizzontale"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Extra grande horizontal"
+     }
+    }
+   }
+  },
+  "Extra grande vertical": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Extragran vertical"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Extragroß, hoch"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Extra large, tall"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Extra grande vertical"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Très grand vertical"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Extra grande verticale"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Extra grande vertical"
+     }
+    }
+   }
+  },
   "Faltan las capturas de esta pantalla.": {
    "extractionState": "manual",
    "localizations": {
@@ -8316,6 +8457,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Grafite"
+     }
+    }
+   }
+  },
+  "Grande": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gran"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Groß"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Large"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grande"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grand"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grande"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Grande"
      }
     }
    }
@@ -10948,6 +11136,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Média"
+     }
+    }
+   }
+  },
+  "Mediano": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mitjà"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mittel"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Medium"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mediano"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Moyen"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Medio"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Médio"
      }
     }
    }
@@ -14148,6 +14383,53 @@
     }
    }
   },
+  "Pequeño": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Petit"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Klein"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Small"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pequeño"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Petit"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Piccolo"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pequeno"
+     }
+    }
+   }
+  },
   "Permitido": {
    "extractionState": "manual",
    "localizations": {
@@ -17015,6 +17297,53 @@
     }
    }
   },
+  "Tamaño del widget": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mida del giny"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Widget-Größe"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Widget size"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tamaño del widget"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Taille du widget"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dimensione del widget"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tamanho do widget"
+     }
+    }
+   }
+  },
   "Tamaños de tus widgets": {
    "extractionState": "manual",
    "localizations": {
@@ -18233,6 +18562,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Uma sequência, um objetivo ou uma contagem decrescente."
+     }
+    }
+   }
+  },
+  "Una zona por widget, del mismo tamaño. Si falta un tamaño, pon antes un widget así en la pantalla de inicio.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Una zona per giny, de la mateixa mida. Si falta una mida, posa abans un giny així a la pantalla d’inici."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ein Bereich pro Widget in derselben Größe. Fehlt eine Größe, lege zuerst ein solches Widget auf den Home-Bildschirm."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One area per widget, of the same size. If a size is missing, first add a widget like that to the Home Screen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Una zona por widget, del mismo tamaño. Si falta un tamaño, pon antes un widget así en la pantalla de inicio."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Une zone par widget, de la même taille. S’il manque une taille, ajoutez d’abord un tel widget à l’écran d’accueil."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un’area per widget, delle stesse dimensioni. Se manca una dimensione, aggiungi prima un widget così alla schermata Home."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Uma zona por widget, do mesmo tamanho. Se faltar um tamanho, põe antes um widget assim no ecrã principal."
      }
     }
    }

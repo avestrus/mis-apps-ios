@@ -48,7 +48,9 @@ struct BackdropView: View {
     var body: some View {
         GeometryReader { geo in
             if let crop = pick(geo.size), let image = SharedStore.image(crop.file) {
-                Image(uiImage: image).resizable().frame(width: geo.size.width, height: geo.size.height)
+                // Si la zona no mide lo mismo que el widget se recorta, nunca se deforma.
+                Image(uiImage: image).resizable().scaledToFill()
+                    .frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading).clipped()
             } else {
                 Color.clear
             }
@@ -63,10 +65,41 @@ struct BackdropView: View {
     }
 }
 
+/// Medida de un widget, en puntos.
+struct WidgetSize: Identifiable, Hashable {
+    let family: String
+    let w: Double
+    let h: Double
+    var id: String { "\(family) \(Int(w))×\(Int(h))" }
+    var label: String { "\(L(family)) · \(Int(w))×\(Int(h))" }
+
+    static func name(_ family: String) -> String? {
+        let f = family.lowercased()
+        if f.contains("accessory") { return nil }
+        if f.contains("portrait") { return "Extra grande vertical" }
+        if f.contains("extra") { return "Extra grande horizontal" }
+        if f.contains("small") { return "Pequeño" }
+        if f.contains("medium") { return "Mediano" }
+        return f.contains("large") ? "Grande" : nil
+    }
+}
+
 /// Tamaños con los que iOS ha pedido cada widget, para comprobar si distingue las dos pantallas.
 enum SizeLog {
     private static var url: URL { SharedStore.folder.appendingPathComponent("sizes.json") }
     static func read() -> [String: [String]] { (try? Data(contentsOf: url)).flatMap { try? JSONDecoder().decode([String: [String]].self, from: $0) } ?? [:] }
+    /// Los tamaños de la pantalla de inicio que se han visto, ordenados de menor a mayor.
+    static var known: [WidgetSize] {
+        read().flatMap { family, sizes in
+            sizes.compactMap { text -> WidgetSize? in
+                let p = text.split(separator: "×").compactMap { Double($0) }
+                guard p.count == 2, let name = WidgetSize.name(family) else { return nil }
+                return WidgetSize(family: name, w: p[0], h: p[1])
+            }
+        }
+        .sorted { $0.w * $0.h != $1.w * $1.h ? $0.w * $0.h < $1.w * $1.h : $0.id < $1.id }
+    }
+
     static func add(_ family: String, _ size: CGSize) {
         var all = read()
         let text = "\(Int(size.width.rounded()))×\(Int(size.height.rounded()))"

@@ -172,7 +172,10 @@ struct Provider<I: StyledIntent>: AppIntentTimelineProvider {
     }
 
     func placeholder(in context: Context) -> Entry { Entry(date: Date(), intent: I(), library: .initial, events: []) }
-    func snapshot(for configuration: I, in context: Context) async -> Entry { entry(Date(), configuration) }
+    func snapshot(for configuration: I, in context: Context) async -> Entry {
+        SizeLog.add("\(context.family)", context.displaySize)
+        return entry(Date(), configuration)
+    }
 
     func timeline(for configuration: I, in context: Context) async -> Timeline<Entry> {
         SizeLog.add("\(context.family)", context.displaySize)
@@ -318,7 +321,10 @@ struct MetricProvider: AppIntentTimelineProvider {
     }
 
     func placeholder(in context: Context) -> MetricEntry { MetricEntry(date: Date(), intent: MetricIntent(), library: .initial) }
-    func snapshot(for configuration: MetricIntent, in context: Context) async -> MetricEntry { entry(Date(), configuration) }
+    func snapshot(for configuration: MetricIntent, in context: Context) async -> MetricEntry {
+        SizeLog.add("\(context.family)", context.displaySize)
+        return entry(Date(), configuration)
+    }
     func timeline(for configuration: MetricIntent, in context: Context) async -> Timeline<MetricEntry> {
         SizeLog.add("\(context.family)", context.displaySize)
         let now = Date()

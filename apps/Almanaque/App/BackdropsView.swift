@@ -127,18 +127,23 @@ struct BackdropsView: View {
                     if !shot.empty.isEmpty && !shot.filled.isEmpty { Text("Widgets encontrados: \(shot.found.count)") }
                 }
             }
-            Section("Zonas") {
+            Section {
                 ForEach($model.library.backdrops) { $b in
                     NavigationLink { BackdropEditor(backdrop: $b) } label: { Text(b.name) }
                 }
                 .onDelete { model.library.backdrops.remove(atOffsets: $0); refresh() }
-                Button("Añadir zona", systemImage: "plus", action: add)
+                Menu("Añadir zona", systemImage: "plus") {
+                    ForEach(families, id: \.self) { family in Button(L(family)) { add(family) } }
+                    Button("A medida") { add(nil) }
+                }
                     .disabled(model.library.closedShot.empty.isEmpty && model.library.openShot.empty.isEmpty)
+            } header: { Text("Zonas") } footer: {
+                Text("Una zona por widget, del mismo tamaño. Si falta un tamaño, pon antes un widget así en la pantalla de inicio.")
             }
             let sizes = SizeLog.read()
             if !sizes.isEmpty {
                 Section {
-                    ForEach(sizes.keys.sorted(), id: \.self) { LabeledContent($0, value: sizes[$0]!.joined(separator: "  ·  ")) }
+                    ForEach(sizes.keys.sorted(), id: \.self) { LabeledContent(WidgetSize.name($0).map { L($0) } ?? $0, value: sizes[$0]!.joined(separator: "  ·  ")) }
                 } header: { Text("Tamaños de tus widgets") } footer: {
                     Text("Si un widget mide lo mismo con el iPhone abierto y cerrado, DUAL no puede saber en qué pantalla está: elígela en «Editar widget».")
                 }
@@ -177,19 +182,51 @@ struct BackdropsView: View {
 
     private func refresh() { model.library.backdrops = SharedStore.recrop(model.library) }
 
-    private func add() {
-        let n = model.library.backdrops.count
-        var b = Backdrop(name: String(format: L("Zona %lld"), n + 1))
+    private var families: [String] {
+        var out: [String] = []
+        for s in SizeLog.known where !out.contains(s.family) { out.append(s.family) }
+        return out
+    }
+
+    private func add(_ family: String?) {
+        let n = model.library.backdrops.count + 1
+        var b = Backdrop(name: family.map { "\(L($0)) \(n)" } ?? String(format: L("Zona %lld"), n))
         for side in ScreenSide.allCases {
             let shot = model.library[keyPath: side.shot]
             guard !shot.empty.isEmpty else { continue }
-            let side0 = min(shot.width, shot.height) * 0.4
-            b[keyPath: side.crop] = shot.found.indices.contains(n) ? shot.found[n] : shot.found.first
-                ?? Crop(x: (shot.width - side0) / 2, y: (shot.height - side0) / 2, w: side0, h: side0)
+            let used = model.library.backdrops.compactMap { $0[keyPath: side.crop] }
+            let free = shot.found.filter { f in !used.contains { shot.near($0.x, f.x) && shot.near($0.y, f.y) } }
+            let sizes = SizeLog.known.filter { $0.family == family }.map { shot.pixels($0, side) }
+            let match = free.first { f in
+                if family == nil { return true }
+                return sizes.contains { (p: CGSize) -> Bool in shot.near(Double(p.width), f.w) && shot.near(Double(p.height), f.h) }
+            }
+            if let match {
+                b[keyPath: side.crop] = match
+            } else {
+                // No está en la captura: se deja en el centro, con su medida, para arrastrarlo.
+                let wide = min(shot.width, shot.height) * 0.4
+                let size = sizes.first ?? CGSize(width: wide, height: wide)
+                let w = Double(size.width), h = Double(size.height)
+                b[keyPath: side.crop] = Crop(x: max(0, (shot.width - w) / 2).rounded(), y: max(0, (shot.height - h) / 2).rounded(), w: w, h: h)
+            }
         }
         model.library.backdrops.append(b)
         refresh()
     }
+}
+
+extension HomeShot {
+    /// Medida de un widget en los píxeles de esta captura.
+    @MainActor func pixels(_ s: WidgetSize, _ side: ScreenSide) -> CGSize {
+        // En el Duo la escala se deduce del ancho de cada pantalla; en los demás, es la del iPhone.
+        let guess = width / (side == .closed ? 466 : 951)
+        let scale = guess > 1.5 && abs(guess - guess.rounded()) < 0.03 ? guess : Double(UIScreen.main.scale)
+        return CGSize(width: (s.w * scale).rounded(), height: (s.h * scale).rounded())
+    }
+
+    /// Diferencias de unos pocos píxeles son del redondeo.
+    func near(_ a: Double, _ b: Double) -> Bool { abs(a - b) <= 9 }
 }
 
 private struct ShotPicker: View {
@@ -226,6 +263,12 @@ private struct BackdropEditor: View {
             TextField("Nombre", text: $backdrop.name)
             Section {
                 Picker("Pantalla", selection: $side) { ForEach(ScreenSide.allCases) { Text($0.label).tag($0) } }.pickerStyle(.segmented)
+                if !shot.empty.isEmpty {
+                    Picker("Tamaño del widget", selection: size(shot)) {
+                        ForEach(SizeLog.known) { Text($0.label).tag($0.id) }
+                        Text("A medida").tag("")
+                    }
+                }
                 if shot.empty.isEmpty {
                     Text("Faltan las capturas de esta pantalla.").foregroundStyle(.secondary)
                 } else {
@@ -238,8 +281,10 @@ private struct BackdropEditor: View {
                 Section("Ajuste fino, en píxeles") {
                     stepper("Horizontal", \.x, 0...shot.width)
                     stepper("Vertical", \.y, 0...shot.height)
-                    stepper("Ancho", \.w, 60...shot.width)
-                    stepper("Alto", \.h, 60...shot.height)
+                    if size(shot).wrappedValue.isEmpty {
+                        stepper("Ancho", \.w, 60...shot.width)
+                        stepper("Alto", \.h, 60...shot.height)
+                    }
                 }
             }
         }
@@ -249,6 +294,37 @@ private struct BackdropEditor: View {
     }
 
     private var crop: Crop { backdrop[keyPath: side.crop] ?? Crop(x: 0, y: 0, w: 400, h: 400) }
+
+    /// El tamaño fija el ancho y el alto; la posición no cambia, salvo para que quepa.
+    private func size(_ shot: HomeShot) -> Binding<String> {
+        Binding(get: {
+            SizeLog.known.first { s in
+                let p = shot.pixels(s, side)
+                return shot.near(Double(p.width), crop.w) && shot.near(Double(p.height), crop.h)
+            }?.id ?? ""
+        }, set: { id in
+            var c = crop
+            if let s = SizeLog.known.first(where: { $0.id == id }) {
+                let p = shot.pixels(s, side)
+                c.w = Double(p.width)
+                c.h = Double(p.height)
+            } else {
+                // A medida: un poco distinto, para que se puedan tocar el ancho y el alto.
+                c.w = max(60, c.w - 12)
+            }
+            c.x = min(c.x, max(0, shot.width - c.w))
+            c.y = min(c.y, max(0, shot.height - c.h))
+            backdrop[keyPath: side.crop] = c
+        })
+    }
+
+    /// Cerca del borde de otro widget, el recuadro se alinea con él.
+    private func snap(_ value: Double, _ length: Double, _ edges: [(Double, Double)]) -> Double {
+        for (start, size) in edges {
+            for target in [start, start + size - length] where abs(target - value) < 14 { return max(0, target) }
+        }
+        return value
+    }
 
     private func canvas(_ shot: HomeShot) -> some View {
         GeometryReader { geo in
@@ -272,6 +348,8 @@ private struct BackdropEditor: View {
                 var c = from
                 c.x = min(max(0, (from.x + Double(g.translation.width) / k).rounded()), max(0, shot.width - c.w))
                 c.y = min(max(0, (from.y + Double(g.translation.height) / k).rounded()), max(0, shot.height - c.h))
+                c.x = snap(c.x, c.w, shot.found.map { ($0.x, $0.w) })
+                c.y = snap(c.y, c.h, shot.found.map { ($0.y, $0.h) })
                 backdrop[keyPath: side.crop] = c
             }.onEnded { _ in grabbed = nil })
         }

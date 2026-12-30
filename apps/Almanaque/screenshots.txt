@@ -1,3 +1,4 @@
 eventos -demo -screen eventos -AppleLanguages (es) -AppleLocale es_ES
 linea -demo -screen linea -AppleLanguages (es) -AppleLocale es_ES
 xl -demo -screen xl -AppleLanguages (es) -AppleLocale es_ES
+transparente -demo -screen transparente -AppleLanguages (es) -AppleLocale es_ES
