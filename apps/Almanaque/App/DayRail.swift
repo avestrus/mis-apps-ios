@@ -69,8 +69,8 @@ struct DayRail: View {
                     let up = style.railMode == .minimal ? icon / 2 : 0
                     ZStack(alignment: .topLeading) {
                         let marks = stops(clock, length, date)
-                        let tracks = tracks(segments(clock, length), marks, up)
-                        ForEach(tracks) { t in
+                        let placed = tracks(segments(clock, length), marks, up)
+                        ForEach(placed) { t in
                             segment(t.stop, date, icon, axis, beside: t.beside).offset(y: lineTop + t.stop.y)
                         }
                         ForEach(marks) { stop in
