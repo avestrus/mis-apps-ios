@@ -5,6 +5,8 @@ struct DayTimeline: View {
     @Environment(AppModel.self) private var model
     let style: CalendarStyle
     let palette: Palette
+    /// Con el iPhone cerrado marca lo que ya ha pasado y se abre en la hora actual.
+    var closed = false
 
     private struct Block: Identifiable {
         let event: CalEvent
@@ -89,26 +91,57 @@ struct DayTimeline: View {
                                 ForEach(first..<last, id: \.self) { h in slot(h, size, gutter).frame(height: hourH, alignment: .top).id(h) }
                                 line(last, size, gutter).frame(height: 0, alignment: .top)
                             }
-                            ForEach(blocks) { b in
-                                let w = max(0, geo.size.width - gutter) / Double(b.columns)
-                                block(b, size)
-                                    .frame(width: max(0, w - 3), height: max(size * 1.7, (b.to - b.from) * hourH - 2))
-                                    .offset(x: gutter + w * Double(b.column), y: (b.from - Double(first)) * hourH + 1)
+                            TimelineView(.everyMinute) { t in
+                                ZStack(alignment: .topLeading) {
+                                    if closed { pastShade(clock(t.date), hourH, geo.size.width) }
+                                    ForEach(blocks) { b in
+                                        let w = max(0, geo.size.width - gutter) / Double(b.columns)
+                                        block(b, size, past: isPast(b.event, t.date))
+                                            .frame(width: max(0, w - 3), height: max(size * 1.7, (b.to - b.from) * hourH - 2))
+                                            .offset(x: gutter + w * Double(b.column), y: (b.from - Double(first)) * hourH + 1)
+                                    }
+                                }
                             }
-                            TimelineView(.everyMinute) { t in nowLine(clock(t.date), hourH, gutter, geo.size.width) }
+                            TimelineView(.everyMinute) { t in nowLine(t.date, hourH, gutter, geo.size.width, size) }
                                 .allowsHitTesting(false)
                         }
-                        .padding(.vertical, pad)
+                        .padding(.top, pad)
+                        // Sitio para los botones que flotan sobre las horas.
+                        .padding(.bottom, closed ? 56 : pad)
                     }
                     .scrollIndicators(.hidden)
                     .scrollBounceBehavior(.basedOnSize)
                     .onChange(of: model.selected, initial: true) {
-                        if let b = blocks.first { proxy.scrollTo(max(first, Int(b.from) - 1), anchor: .top) }
+                        if let hour = opening { proxy.scrollTo(hour, anchor: .top) }
+                    }
+                    .onChange(of: model.page) {
+                        if closed, model.page == .day, let hour = opening { proxy.scrollTo(hour, anchor: .top) }
                     }
                 }
             }
         }
         .foregroundStyle(palette.text.color)
+    }
+
+    private var isToday: Bool { Calendar.current.isDateInToday(model.selected) }
+
+    /// Primera hora que se ve: la actual si es hoy; si no, la del primer evento.
+    private var opening: Int? {
+        if closed && isToday { return min(last - 1, max(first, Int(clock(Date())) - 1)) }
+        return blocks.first.map { max(first, Int($0.from) - 1) }
+    }
+
+    private func isPast(_ e: CalEvent, _ now: Date) -> Bool {
+        // Un recordatorio sin hacer sigue pendiente aunque haya pasado su hora.
+        closed && isToday && e.end <= now && !(e.isReminder && !e.completed)
+    }
+
+    @ViewBuilder private func pastShade(_ now: Double, _ hourH: Double, _ width: Double) -> some View {
+        if isToday && now > Double(first) {
+            palette.text.color.opacity(0.06)
+                .frame(width: width, height: (min(now, Double(last)) - Double(first)) * hourH)
+                .allowsHitTesting(false)
+        }
     }
 
     private func line(_ hour: Int, _ size: Double, _ gutter: Double) -> some View {
@@ -131,31 +164,69 @@ struct DayTimeline: View {
         .accessibilityLabel("Nuevo evento a las \(Fmt.time(date(at: hour), model.library))")
     }
 
-    private func block(_ b: Block, _ size: Double) -> some View {
+    private func block(_ b: Block, _ size: Double, past: Bool) -> some View {
         let e = b.event
-        let radius = max(9, style.cornerRadius)
+        let checks = closed && (e.isReminder || e.isActivity)
         return Button { model.sheet = .edit(e) } label: {
-            HStack(alignment: .top, spacing: 2) {
-                Image(systemName: icon(e)).font(.system(size: size * 0.85, weight: .semibold)).foregroundStyle(e.isActivity ? palette.text.color : e.color.ink)
-                    .frame(height: size * 1.7)
-                    .frame(width: size * 1.9)
-                    .frame(maxHeight: .infinity, alignment: .top)
-                    .background(e.color.color.opacity(e.isActivity ? 0.32 : 1), in: DualShape(radius: radius, leading: true))
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(e.title.isEmpty ? L("Sin título") : e.title).font(style.font(size, max(5, style.eventWeight))).strikethrough(e.completed)
-                    Text(Fmt.span(e, model.library) + (e.location.isEmpty ? "" : " · " + e.location))
-                        .font(style.font(size * 0.8, 3)).opacity(0.75)
-                }
-                .lineLimit(1)
-                .padding(.vertical, 2).padding(.horizontal, 7)
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .background(e.color.color.opacity(e.isActivity ? 0.1 : 0.26), in: DualShape(radius: radius, leading: false))
-                .background(palette.card.color.opacity(e.isActivity ? 0.5 : 1), in: DualShape(radius: radius, leading: false))
+            Group {
+                if e.isActivity { routineBlock(e, size, checks) } else { eventBlock(e, size, checks) }
             }
             .clipped()
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .overlay(alignment: .topTrailing) { if checks { check(e, size) } }
+        .saturation(past ? 0.5 : 1)
+        .opacity(past ? 0.45 : 1)
+    }
+
+    /// Lo que hay que cumplir: bloque sólido. Los recordatorios, con el panel derecho suave.
+    private func eventBlock(_ e: CalEvent, _ size: Double, _ checks: Bool) -> some View {
+        let radius = max(9, style.cornerRadius)
+        let tint = e.isReminder ? palette.text.color : e.color.ink
+        return HStack(alignment: .top, spacing: 2) {
+            Image(systemName: icon(e)).font(.system(size: size * 0.85, weight: .semibold)).foregroundStyle(e.color.ink)
+                .frame(height: size * 1.7)
+                .frame(width: size * 1.9)
+                .frame(maxHeight: .infinity, alignment: .top)
+                .background(e.color.color, in: DualShape(radius: radius, leading: true))
+            texts(e, size, checks)
+                .foregroundStyle(tint)
+                .background(e.color.color.opacity(e.isReminder ? 0.26 : 1), in: DualShape(radius: radius, leading: false))
+                .background(palette.card.color, in: DualShape(radius: radius, leading: false))
+        }
+    }
+
+    /// Lo que se puede mover: sin relleno y con borde discontinuo.
+    private func routineBlock(_ e: CalEvent, _ size: Double, _ checks: Bool) -> some View {
+        let shape = RoundedRectangle(cornerRadius: max(9, style.cornerRadius), style: .continuous)
+        return HStack(alignment: .top, spacing: 2) {
+            Image(systemName: icon(e)).font(.system(size: size * 0.85, weight: .medium)).foregroundStyle(e.color.color)
+                .frame(width: size * 1.9, height: size * 1.7)
+            texts(e, size, checks)
+        }
+        .overlay { shape.strokeBorder(e.color.color.opacity(0.8), style: StrokeStyle(lineWidth: 1.3, dash: [5, 4])) }
+    }
+
+    private func texts(_ e: CalEvent, _ size: Double, _ checks: Bool) -> some View {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(e.title.isEmpty ? L("Sin título") : e.title)
+                .font(style.font(size, e.isActivity ? 4 : max(5, style.eventWeight))).strikethrough(e.completed)
+            Text(Fmt.span(e, model.library) + (e.location.isEmpty ? "" : " · " + e.location))
+                .font(style.font(size * 0.8, 3)).opacity(0.75)
+        }
+        .lineLimit(1)
+        .padding(.vertical, 2).padding(.leading, 7).padding(.trailing, checks ? size * 2 : 7)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+    }
+
+    private func check(_ e: CalEvent, _ size: Double) -> some View {
+        Button { withAnimation { model.toggleDone(e) } } label: {
+            Image(systemName: e.completed ? "checkmark.circle.fill" : "circle").font(.system(size: size * 1.2)).foregroundStyle(e.color.color)
+                .frame(width: size * 2.4, height: size * 1.7).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(e.completed ? "Marcar como pendiente" : "Marcar como hecho")
     }
 
     private func icon(_ e: CalEvent) -> String { e.completed ? "checkmark" : e.isReminder && e.symbol == "checklist" ? "circle" : e.symbol }
@@ -171,24 +242,37 @@ struct DayTimeline: View {
                     Spacer(minLength: 4)
                     Text(e.allDay ? L("Todo el día") : Fmt.time(e.start, model.library)).font(style.font(size * 0.8, 3)).opacity(0.75)
                 }
-                .padding(.horizontal, 9).frame(maxHeight: .infinity)
-                .background(e.color.color.opacity(0.22), in: DualShape(radius: size, leading: false))
+                .foregroundStyle(e.isReminder || e.isActivity ? palette.text.color : e.color.ink)
+                .padding(.leading, 9).padding(.trailing, closed && e.isReminder ? size * 2.4 : 9).frame(maxHeight: .infinity)
+                .background(e.color.color.opacity(e.isReminder || e.isActivity ? 0.22 : 1), in: DualShape(radius: size, leading: false))
             }
             .lineLimit(1)
             .frame(height: size * 1.9)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .overlay(alignment: .trailing) { if closed && e.isReminder { check(e, size) } }
     }
 
-    @ViewBuilder private func nowLine(_ now: Double, _ hourH: Double, _ gutter: Double, _ width: Double) -> some View {
+    @ViewBuilder private func nowLine(_ date: Date, _ hourH: Double, _ gutter: Double, _ width: Double, _ size: Double) -> some View {
+        let now = clock(date)
         if now >= Double(first) && now <= Double(last) {
-            HStack(spacing: 0) {
-                Circle().fill(palette.holiday.color).frame(width: 8, height: 8)
-                palette.holiday.color.frame(height: 1.5)
+            let y = (now - Double(first)) * hourH
+            ZStack(alignment: .topLeading) {
+                HStack(spacing: 0) {
+                    Circle().fill(palette.holiday.color).frame(width: 8, height: 8)
+                    palette.holiday.color.frame(height: closed ? 2 : 1.5)
+                }
+                .frame(width: max(0, width - gutter + 4), height: 8)
+                .offset(x: gutter - 4, y: y - 4)
+                if closed {
+                    Text(Fmt.time(date, model.library)).font(style.font(size * 0.82, 6)).foregroundStyle(palette.holiday.ink)
+                        .lineLimit(1).minimumScaleFactor(0.6)
+                        .frame(width: gutter - 6, height: size * 1.4)
+                        .background(palette.holiday.color, in: Capsule())
+                        .offset(y: y - size * 0.7)
+                }
             }
-            .frame(width: max(0, width - gutter + 4), height: 8)
-            .offset(x: gutter - 4, y: (now - Double(first)) * hourH - 4)
         }
     }
 }

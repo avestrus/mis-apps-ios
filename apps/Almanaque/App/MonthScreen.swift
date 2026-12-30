@@ -4,6 +4,7 @@ import SwiftUI
 struct MonthScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.colorScheme) private var scheme
+    @State private var headHeight = 110.0
     private let months: [Date] = (-240...240).map { MonthMath.add($0, to: Date()) }
 
     var body: some View {
@@ -16,18 +17,27 @@ struct MonthScreen: View {
             let insets = geo.safeAreaInsets
             let top = topMargin(geo, wide: wide) + screen.top
             let left: CGFloat? = wide ? (geo.size.width - screen.side - 24) * 0.47 : nil
+            // Con el iPhone cerrado, la vista del día pliega el mes hasta una semana.
+            let compact = !wide && model.page == .day && !model.adjusting
+            let full = max(180, (geo.size.height - top) * screen.split)
+            let week = headHeight + 6 + 13 * style.numberScale * 1.6 + 9
             HStack(spacing: 24) {
                 VStack(spacing: 8) {
                     VStack(spacing: 6) {
-                        header(style, p)
-                        WeekdayHeader(style: style, palette: p, size: 10 * style.weekdayScale)
-                        pager(style, p)
+                        VStack(spacing: 6) {
+                            header(style, p)
+                            WeekdayHeader(style: style, palette: p, size: 10 * style.weekdayScale)
+                        }
+                        .fixedSize(horizontal: false, vertical: true)
+                        .onGeometryChange(for: Double.self) { Double($0.size.height) } action: { headHeight = $0 }
+                        pager(style, p, compact)
                     }
-                    .frame(height: max(180, (geo.size.height - top) * screen.split))
-                    DayPanel(style: style, palette: p, route: !wide && style.dayViewClosed == .structured)
+                    .frame(height: compact ? min(week, full) : full)
+                    DayPanel(style: style, palette: p, wide: wide)
                 }
                 .padding(.top, max(0, top))
                 .frame(width: left)
+                .animation(.smooth(duration: 0.45), value: compact)
                 if wide {
                     Group {
                         if style.dayViewOpen == .structured {
@@ -110,21 +120,27 @@ struct MonthScreen: View {
             .buttonStyle(.plain).accessibilityLabel(label)
     }
 
-    private func pager(_ style: CalendarStyle, _ p: Palette) -> some View {
+    private func pager(_ style: CalendarStyle, _ p: Palette, _ compact: Bool) -> some View {
         @Bindable var model = model
+        let display: EventDisplay = compact && style.eventDisplay == .titles ? .underline : style.eventDisplay
         return ScrollView(.horizontal) {
             LazyHStack(spacing: 0) {
                 ForEach(months, id: \.self) { month in
                     MonthGrid(month: month, ctx: GridContext(
-                        style: style, palette: p, events: model.events, selected: model.selected, display: style.eventDisplay,
+                        style: style, palette: p, events: model.events, selected: model.selected, display: display,
                         numberSize: 13 * style.numberScale, eventSize: 10 * style.eventScale,
                         tap: { day in
+                            if compact {
+                                // En la semana, otro día solo cambia de día; el ya elegido abre el mes.
+                                if day == model.selected { model.show(.events) } else { model.go(to: day) }
+                                return
+                            }
                             // Pulsar el calendario enseña sus eventos; repetir en el mismo día crea uno.
                             if day == model.selected && model.page == .events { model.sheet = .edit(nil) } else {
                                 model.selected = day
                                 model.show(.events)
                             }
-                        }))
+                        }, focus: compact ? model.selected : nil))
                     .containerRelativeFrame(.horizontal)
                 }
             }
@@ -133,7 +149,20 @@ struct MonthScreen: View {
         .scrollTargetBehavior(.paging)
         .scrollPosition(id: $model.month)
         .scrollIndicators(.hidden)
+        .scrollDisabled(compact)
         // Sin esto, el mes siguiente asoma bajo la hora y la batería del iPhone Duo.
         .clipped()
+        .highPriorityGesture(weekDrag, including: compact ? .all : .subviews)
+    }
+
+    /// En la semana plegada: a los lados cambia de semana y hacia abajo abre el mes.
+    private var weekDrag: some Gesture {
+        DragGesture(minimumDistance: 18).onEnded { g in
+            let x = g.translation.width, y = g.translation.height
+            if y > 30 && y > abs(x) { model.show(.events) } else if abs(x) > 35 && abs(x) > abs(y) {
+                let day = Calendar.current.date(byAdding: .day, value: x < 0 ? 7 : -7, to: model.selected) ?? model.selected
+                withAnimation(.snappy) { model.go(to: day) }
+            }
+        }
     }
 }

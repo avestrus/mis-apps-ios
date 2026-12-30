@@ -12,11 +12,14 @@ struct DemoScreen: View {
         case "ajustes": SettingsView()
         case "recordatorios": RemindersView()
         case "plantilla": RoutineView(day: model.selected).onAppear { routine() }
-        case "rutina": MonthScreen().onAppear { routine() }
+        case "rutina": MonthScreen().onAppear { routine(); model.page = .day }
+        // Se pliega y se vuelve a desplegar, para ver que las dos animaciones acaban bien.
+        case "plegado": MonthScreen().task { routine(); try? await Task.sleep(for: .seconds(1)); model.show(.day) }
+        case "desplegado": MonthScreen().task { routine(); model.show(.day); try? await Task.sleep(for: .seconds(1)); model.show(.events) }
         case "eventos": MonthScreen().onAppear { routine(); model.page = .events }
         case "calendario": MonthScreen().task { try? await Task.sleep(for: .seconds(2)); model.show(.events) }
         case "pendientes": MonthScreen().onAppear { routine(); model.page = .reminders }
-        case "rutina2": opened().onAppear { routine() }
+        case "rutina2": opened().onAppear { routine(); model.page = .day }
         case "recordatorio": NewItemView(day: model.selected, reminder: true)
         case "xl": page { three(.widgetDefault, 0) }
         case "xl2": page { three(custom("Aurora", .gradient, .rounded, .circle), 1) }
@@ -25,7 +28,7 @@ struct DemoScreen: View {
         // Pantalla interior del Duo, reducida para que quepa en la exterior.
         case "abierto": opened()
         case "abierto2": opened().onAppear { structured() }
-        case "cerrado2": MonthScreen().onAppear { structured() }
+        case "cerrado2": MonthScreen().onAppear { structured(); model.page = .day }
         case "margenes", "margenes2": MonthScreen().onAppear { model.adjusting = true }
         default: MonthScreen()
         }

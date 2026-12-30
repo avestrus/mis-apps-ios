@@ -11,6 +11,8 @@ struct GridContext {
     var eventSize = 9.0
     var links = false
     var tap: ((Date) -> Void)? = nil
+    /// Con un día aquí, la rejilla se pliega hasta dejar solo su semana.
+    var focus: Date? = nil
 }
 
 enum MonthMath {
@@ -68,13 +70,52 @@ struct MonthGrid: View {
 
     var body: some View {
         let weeks = MonthMath.weeks(of: month, ctx.style.calendar, count: rows)
-        VStack(spacing: 0) {
-            ForEach(weeks, id: \.first) { days in
+        let index = ctx.focus.flatMap { f in weeks.firstIndex { $0.contains { ctx.style.calendar.isDate($0, inSameDayAs: f) } } }
+        FoldingStack(fold: index == nil ? 0 : 1, focus: Double(index ?? current(weeks))) {
+            ForEach(Array(weeks.enumerated()), id: \.element.first) { i, days in
                 WeekRow(days: days, month: month, ctx: ctx)
+                    .opacity(index == nil || index == i ? 1 : 0)
+                    .allowsHitTesting(index == nil || index == i)
+                    .accessibilityHidden(index != nil && index != i)
                     .overlay(alignment: .top) {
                         if ctx.style.gridLines { ctx.palette.secondary.color.opacity(0.3).frame(height: 0.5) }
                     }
             }
+        }
+    }
+
+    /// Semana desde la que se pliega y se despliega.
+    private func current(_ weeks: [[Date]]) -> Int {
+        let day = ctx.selected ?? ctx.today
+        return weeks.firstIndex { $0.contains { ctx.style.calendar.isDate($0, inSameDayAs: day) } } ?? 0
+    }
+}
+
+/// Reparte la altura entre las semanas; al plegarse, se la queda toda la semana elegida.
+private struct FoldingStack: Layout {
+    var fold: Double
+    var focus: Double
+
+    var animatableData: AnimatablePair<Double, Double> {
+        get { AnimatablePair(fold, focus) }
+        set { fold = newValue.first; focus = newValue.second }
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        proposal.replacingUnspecifiedDimensions(by: CGSize(width: 300, height: 300))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let weights: [Double] = subviews.indices.map { i in
+            let near = max(0, 1 - abs(Double(i) - focus))
+            return max(0, (1 - fold) + fold * near)
+        }
+        let total = max(weights.reduce(0, +), 0.001)
+        var y = bounds.minY
+        for (view, w) in zip(subviews, weights) {
+            let h = bounds.height * CGFloat(w / total)
+            view.place(at: CGPoint(x: bounds.minX, y: y), anchor: .topLeading, proposal: ProposedViewSize(width: bounds.width, height: h))
+            y += h
         }
     }
 }
@@ -95,7 +136,7 @@ struct WeekRow: View {
     private var cal: Calendar { ctx.style.calendar }
 
     private func isVisible(_ day: Date) -> Bool {
-        ctx.style.adjacentDays || cal.isDate(day, equalTo: month, toGranularity: .month)
+        ctx.focus != nil || ctx.style.adjacentDays || cal.isDate(day, equalTo: month, toGranularity: .month)
     }
 
     private func segments(_ events: [CalEvent]) -> [Segment] {
@@ -143,7 +184,7 @@ struct WeekRow: View {
                 }
                 ForEach(0..<7, id: \.self) { c in
                     if isVisible(days[c]) {
-                        DayCell(day: days[c], inMonth: cal.isDate(days[c], equalTo: month, toGranularity: .month), ctx: ctx,
+                        DayCell(day: days[c], inMonth: ctx.focus != nil || cal.isDate(days[c], equalTo: month, toGranularity: .month), ctx: ctx,
                                 events: weekEvents.filter { $0.covers(days[c]) },
                                 hidden: all.filter { $0.lane >= lanes && $0.from <= c && c <= $0.to }.count,
                                 numberH: numberH)
@@ -178,7 +219,7 @@ struct WeekRow: View {
 
     private func isFaded(_ s: Segment) -> Bool {
         s.event.completed || (ctx.style.dimPast && s.event.end < ctx.today)
-            || (s.from...s.to).allSatisfy { !cal.isDate(days[$0], equalTo: month, toGranularity: .month) }
+            || ctx.focus == nil && (s.from...s.to).allSatisfy { !cal.isDate(days[$0], equalTo: month, toGranularity: .month) }
     }
 
     @ViewBuilder private func tapArea(_ day: Date) -> some View {

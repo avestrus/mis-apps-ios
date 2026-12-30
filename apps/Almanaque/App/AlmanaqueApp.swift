@@ -16,7 +16,7 @@ final class AppModel {
     var remindersVersion = 0
     var sheet: AppSheet?
     /// Ventana que se ve bajo la fecha.
-    var page = DayPage.day
+    var page = DayPage.events
     /// Panel para mover los márgenes viendo el calendario.
     var adjusting = false
     @ObservationIgnored private var saveTask: Task<Void, Never>?
@@ -52,7 +52,11 @@ final class AppModel {
         month = Self.monthStart(day)
     }
 
-    func show(_ new: DayPage) { withAnimation(.snappy) { page = new } }
+    func show(_ new: DayPage) {
+        // La semana plegada es la del día elegido, así que el mes tiene que ser el suyo.
+        if new == .day, month != Self.monthStart(selected) { month = Self.monthStart(selected) }
+        withAnimation(.smooth(duration: 0.45)) { page = new }
+    }
 
     func changed() {
         remindersVersion += 1

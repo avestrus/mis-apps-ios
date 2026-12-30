@@ -156,7 +156,7 @@ enum RailMode: String, Option {
 
 enum ClosedDayView: String, Option {
     case cards, structured
-    var name: String { switch self { case .cards: "Tarjetas"; case .structured: "Ruta" } }
+    var name: String { switch self { case .cards: "Horas"; case .structured: "Ruta" } }
 }
 
 enum OpenDayView: String, Option {

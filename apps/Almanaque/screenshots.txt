@@ -1,5 +1,7 @@
 rutina -demo -screen rutina -AppleLanguages (es) -AppleLocale es_ES
+plegado -demo -screen plegado -AppleLanguages (es) -AppleLocale es_ES
+desplegado -demo -screen desplegado -AppleLanguages (es) -AppleLocale es_ES
 eventos -demo -screen eventos -AppleLanguages (es) -AppleLocale es_ES
-calendario -demo -screen calendario -AppleLanguages (es) -AppleLocale es_ES
 pendientes -demo -screen pendientes -AppleLanguages (es) -AppleLocale es_ES
 cerrado2 -demo -screen cerrado2 -AppleLanguages (es) -AppleLocale es_ES
+rutina2 -demo -screen rutina2 -AppleLanguages (es) -AppleLocale es_ES

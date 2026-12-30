@@ -41,8 +41,7 @@ struct DayPanel: View {
     @Environment(AppModel.self) private var model
     let style: CalendarStyle
     let palette: Palette
-    /// La ventana del día usa la vista «Ruta» (solo con el iPhone cerrado).
-    let route: Bool
+    let wide: Bool
     @State private var deleting: CalEvent?
     @State private var reminders: [CalEvent] = []
 
@@ -62,7 +61,6 @@ struct DayPanel: View {
                 .scrollTargetLayout()
             }
             .scrollTargetBehavior(.paging)
-            .defaultScrollAnchor(.center, for: .initialOffset)
             .scrollPosition(id: Binding(get: { model.page }, set: { if let new = $0 { model.page = new } }))
             .scrollIndicators(.hidden)
             .clipped()
@@ -110,8 +108,14 @@ struct DayPanel: View {
                 newButton("Nuevo evento") { model.sheet = .edit(nil) }.disabled(!model.authorized)
             }
         case .day:
-            if route {
+            if !wide && style.dayViewClosed == .structured {
                 StructuredDay(style: style, palette: palette) { dayActions }
+            } else if !wide {
+                VStack(alignment: .leading, spacing: 4) {
+                    UnplacedNote(style: style, palette: palette)
+                    DayTimeline(style: style, palette: palette, closed: true)
+                }
+                .overlay(alignment: .bottomTrailing) { floating }
             } else {
                 list {
                     UnplacedNote(style: style, palette: palette)
@@ -163,6 +167,27 @@ struct DayPanel: View {
         .disabled(!model.authorized)
     }
 
+    /// Botones sobre las horas, que ocupan toda la altura.
+    private var floating: some View {
+        HStack(spacing: 8) {
+            Button { model.sheet = .routine(nil, onlyDay: false) } label: {
+                Image(systemName: "calendar.day.timeline.left").foregroundStyle(palette.text.color)
+                    .frame(width: 42, height: 42).background(.regularMaterial, in: Circle())
+            }
+            .accessibilityLabel("Plantilla del día")
+            Button { model.sheet = .edit(nil) } label: {
+                Image(systemName: "plus").fontWeight(.bold).foregroundStyle(palette.selectionText.color)
+                    .frame(width: 42, height: 42).background(palette.selection.color, in: Circle())
+            }
+            .accessibilityLabel("Nuevo")
+        }
+        .font(.system(size: 17))
+        .shadow(color: .black.opacity(0.15), radius: 4, y: 2)
+        .buttonStyle(.plain)
+        .disabled(!model.authorized)
+        .padding(.bottom, 6)
+    }
+
     // MARK: Piezas
 
     private func list(@ViewBuilder _ content: () -> some View) -> some View {
@@ -204,7 +229,7 @@ struct DayPanel: View {
     }
 
     private func button(_ event: CalEvent, showsDate: Bool = false) -> some View {
-        Button { model.sheet = .edit(event) } label: { row(event, showsDate) }
+        Button { model.sheet = .edit(event) } label: { if event.isActivity { activityRow(event) } else { row(event, showsDate) } }
             .buttonStyle(.plain)
             .contextMenu {
                 if !event.isReminder && !event.isActivity {
@@ -216,6 +241,28 @@ struct DayPanel: View {
                     Button("Eliminar", systemImage: "trash", role: .destructive) { deleting = event }
                 }
             }
+    }
+
+    /// Las rutinas van sin tarjeta: solo una línea fina, porque se pueden mover.
+    private func activityRow(_ e: CalEvent) -> some View {
+        HStack(spacing: 10) {
+            Text(Fmt.time(e.start, model.library)).font(style.font(size * 0.85, 4)).foregroundStyle(palette.secondary.color)
+                .lineLimit(1).minimumScaleFactor(0.7)
+                .frame(width: size * (model.library.use24h ? 2.8 : 4.2), alignment: .leading)
+            Capsule().fill(e.color.color).frame(width: 3)
+            Text(e.title).font(style.font(size * 0.95, 4)).strikethrough(e.completed).lineLimit(1)
+            Text(Fmt.length(Int(e.end.timeIntervalSince(e.start) / 60))).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color).lineLimit(1)
+            Spacer(minLength: 0)
+            Button { withAnimation { model.toggleDone(e) } } label: {
+                Image(systemName: e.completed ? "checkmark.circle.fill" : "circle").font(.system(size: size * 1.35)).foregroundStyle(e.color.color)
+                    .padding(.horizontal, 5).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(e.completed ? "Marcar como pendiente" : "Marcar como hecho")
+        }
+        .padding(.horizontal, 12).padding(.vertical, 5)
+        .fixedSize(horizontal: false, vertical: true)
+        .contentShape(Rectangle())
     }
 
     /// Tarjeta en dos paneles, como el iPhone abierto: la hora en el color del evento y el contenido al otro lado del pliegue.
@@ -230,12 +277,11 @@ struct DayPanel: View {
                 }
             }
             .lineLimit(1).minimumScaleFactor(0.7)
-            .foregroundStyle(e.isActivity ? palette.text.color : e.color.ink)
+            .foregroundStyle(e.color.ink)
             .padding(.horizontal, 12).padding(.vertical, 11)
             .frame(width: size * (model.library.use24h ? 2.8 : 4.2) + 24, alignment: .leading)
             .frame(maxHeight: .infinity)
-            // Las actividades de la plantilla van en trazo más suave que los eventos.
-            .background(e.color.color.opacity(e.isActivity ? 0.3 : 1), in: DualShape(radius: outer, leading: true))
+            .background(e.color.color, in: DualShape(radius: outer, leading: true))
             HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(e.title.isEmpty ? L("Sin título") : e.title).font(style.font(size, max(style.eventWeight, 4))).strikethrough(e.completed)
@@ -246,7 +292,7 @@ struct DayPanel: View {
                     if !e.location.isEmpty { Text(e.location).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color).lineLimit(1) }
                 }
                 Spacer(minLength: 0)
-                if e.isReminder || e.isActivity {
+                if e.isReminder {
                     Button { withAnimation { model.toggleDone(e) } } label: {
                         Image(systemName: e.completed ? "checkmark.circle.fill" : "circle").font(.system(size: size * 1.5)).foregroundStyle(e.color.color)
                             .padding(.horizontal, 4).contentShape(Rectangle())
@@ -259,7 +305,7 @@ struct DayPanel: View {
             }
             .padding(.horizontal, 12).padding(.vertical, 11)
             .frame(maxHeight: .infinity)
-            .background(palette.card.color.opacity(e.isActivity ? 0.55 : 1), in: DualShape(radius: outer, leading: false))
+            .background(palette.card.color, in: DualShape(radius: outer, leading: false))
         }
         .fixedSize(horizontal: false, vertical: true)
         .contentShape(Rectangle())
