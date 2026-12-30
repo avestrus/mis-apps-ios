@@ -47,12 +47,10 @@ struct DemoScreen: View {
         // Mañana: rutinas sobre la línea y una que coincide con un evento.
         case "linea": MonthScreen().task {
             routine(); hours(); model.page = .day
-            model.selected = Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: Date()))!
-        }
-        .overlay(alignment: .bottomLeading) {
-            TimelineView(.periodic(from: .now, by: 1)) { _ in
-                Text(verbatim: "\(StatusProbe.bottom)").font(.caption2)
-            }
+            try? await Task.sleep(for: .seconds(2))
+            model.swipe = .trailing
+            try? await Task.sleep(for: .milliseconds(100))
+            model.step(1)
         }
         case "transparente": NavigationStack { BackdropsView() }
         case "dia": page { frame(.widgetDefault, 345, 560) { DayBlockView(date: Date(), library: demoLibrary, style: .widgetDefault, palette: CalendarStyle.widgetDefault.palette, events: events) } }

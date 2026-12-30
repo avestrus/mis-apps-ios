@@ -17,6 +17,8 @@ final class AppModel {
     var sheet: AppSheet?
     /// Ventana que se ve bajo la fecha.
     var page = DayPage.events
+    /// Hacia dónde se desliza el dedo para cambiar de día.
+    var swipe: Edge?
     /// Hay un bloque levantado con el dedo.
     var dragging = false
     var notice: MoveNotice?
@@ -54,6 +56,15 @@ final class AppModel {
         selected = Calendar.current.startOfDay(for: day)
         month = Self.monthStart(day)
     }
+
+    /// Pasa al día siguiente o al anterior.
+    func step(_ days: Int) {
+        let day = Calendar.current.date(byAdding: .day, value: days, to: selected) ?? selected
+        withAnimation(.snappy(duration: 0.35)) { go(to: day) }
+    }
+
+    /// Al deslizar, el día nuevo empuja al anterior; en los demás cambios solo se funde.
+    var dayTransition: AnyTransition { swipe.map { AnyTransition.push(from: $0) } ?? .opacity }
 
     func show(_ new: DayPage) {
         // La semana plegada es la del día elegido, así que el mes tiene que ser el suyo.

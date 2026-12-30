@@ -9,9 +9,6 @@ struct DayRail: View {
     /// Altura que ocupa el bloque de estado del sistema en esta pantalla.
     let statusHeight: Double
 
-    /// Final del bloque de estado si el sistema lo ha alargado, por ejemplo con actividades en directo.
-    @State private var statusEnd = 0.0
-
     private struct Stop: Identifiable {
         var events: [CalEvent]
         var y: Double
@@ -41,7 +38,7 @@ struct DayRail: View {
         let icon = style.railIconSize
         GeometryReader { geo in
             let axis = geo.size.width / 2 - (style.railHours ? 11 : 0) + screen.railShift
-            let top = max(statusHeight, statusEnd) + screen.railTop
+            let top = statusHeight + screen.railTop
             // Distancia fija bajo el bloque de estado; los márgenes guardados se miden desde aquí.
             let lineTop = top + icon + 22
             let length = max(60, geo.size.height - lineTop - 58 - screen.railBottom)
@@ -82,15 +79,6 @@ struct DayRail: View {
                         if showsNow { nowMark(t.date, icon, axis, geo.size.width).offset(y: lineTop + place) }
                     }
                 }
-            }
-        }
-        .task {
-            while !Task.isCancelled {
-                // Unos puntos de diferencia son normales; más, es que el bloque ha crecido.
-                let bottom = StatusProbe.bottom
-                let end = bottom > statusHeight + 20 && bottom < 420 ? bottom : 0
-                if end != statusEnd { withAnimation(.smooth) { statusEnd = end } }
-                try? await Task.sleep(for: .seconds(2))
             }
         }
     }
@@ -282,40 +270,5 @@ struct DayRail: View {
                 .opacity(done ? 0.6 : 1)
                 .contentShape(Rectangle())
         }
-    }
-}
-
-/// iOS no dice cuánto ocupa el bloque de la hora, que crece con las actividades en directo, pero coloca los botones
-/// de una barra justo debajo. Una barra invisible con un botón vacío permite medirlo.
-struct StatusProbe: View {
-    private final class Marker: UIView {
-        override var intrinsicContentSize: CGSize { CGSize(width: 24, height: 24) }
-    }
-
-    private struct Mark: UIViewRepresentable {
-        func makeUIView(context: Context) -> Marker {
-            let v = Marker()
-            StatusProbe.marker = v
-            return v
-        }
-        func updateUIView(_ v: Marker, context: Context) {}
-    }
-
-    private static weak var marker: Marker?
-
-    /// Dónde empieza el hueco libre, en la ventana; 0 si el botón no está en la franja derecha.
-    static var bottom: Double {
-        guard let marker, let window = marker.window else { return 0 }
-        let f = marker.convert(marker.bounds, to: window)
-        return f.minX > window.bounds.width - 100 && f.minY > 60 ? Double(f.minY) - 14 : 0
-    }
-
-    var body: some View {
-        NavigationStack {
-            Color.clear.toolbar { ToolbarItem(placement: .primaryAction) { Mark().frame(width: 24, height: 24) } }
-        }
-        .opacity(0)
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
     }
 }

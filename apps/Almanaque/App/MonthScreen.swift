@@ -39,13 +39,20 @@ struct MonthScreen: View {
                 .frame(width: left)
                 .animation(.smooth(duration: 0.45), value: compact)
                 if wide {
-                    Group {
-                        if style.dayViewOpen == .structured {
-                            StructuredDay(style: style, palette: p) { EmptyView() }
-                        } else {
-                            DayTimeline(style: style, palette: p)
+                    ZStack {
+                        Group {
+                            if style.dayViewOpen == .structured {
+                                StructuredDay(style: style, palette: p) { EmptyView() }
+                            } else {
+                                DayTimeline(style: style, palette: p)
+                            }
                         }
+                        .id(model.selected)
+                        .transition(model.dayTransition)
                     }
+                    .clipped()
+                    .contentShape(Rectangle())
+                    .gesture(DaySwipe(model: model))
                     .padding(.top, max(0, screen.dayTop))
                 }
             }
@@ -65,10 +72,7 @@ struct MonthScreen: View {
             }
         }
         .background {
-            ZStack {
-                StatusProbe()
-                StyleBackground(style: style, palette: p).ignoresSafeArea()
-            }
+            StyleBackground(style: style, palette: p).ignoresSafeArea()
         }
         .tint(p.selection.color)
         .onChange(of: model.month) { model.reload() }

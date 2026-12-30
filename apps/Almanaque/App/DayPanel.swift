@@ -51,21 +51,16 @@ struct DayPanel: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             header
-            ScrollView(.horizontal) {
-                // Igual que los meses: la identidad debe ser la propia página para que arranque en la elegida.
-                LazyHStack(spacing: 0) {
-                    ForEach(DayPage.allCases, id: \.self) { page in
-                        content(page).containerRelativeFrame(.horizontal)
-                    }
-                }
-                .scrollTargetLayout()
+            ZStack {
+                content(model.page)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+                    .id("\(model.page.rawValue) \(Routine.key(model.selected))")
+                    .transition(model.dayTransition)
             }
-            .scrollTargetBehavior(.paging)
-            .scrollDisabled(model.dragging)
-            .scrollPosition(id: Binding(get: { model.page }, set: { if let new = $0 { model.page = new } }))
-            .scrollIndicators(.hidden)
             .clipped()
         }
+        .contentShape(Rectangle())
+        .gesture(DaySwipe(model: model))
         .foregroundStyle(palette.text.color)
         .task(id: "\(model.remindersVersion) \(model.library.hiddenCalendars.count)") {
             let library = model.library
@@ -289,5 +284,67 @@ struct DayPanel: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .contentShape(Rectangle())
+    }
+}
+
+/// Deslizar a los lados cambia de día. Es un gesto de UIKit para que solo empiece en horizontal
+/// y no estorbe al desplazamiento de las listas ni abra lo que hay debajo.
+struct DaySwipe: UIGestureRecognizerRepresentable {
+    let model: AppModel
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        /// Un solo día por gesto.
+        var fired = false
+        var reset: Task<Void, Never>?
+
+        func gestureRecognizerShouldBegin(_ g: UIGestureRecognizer) -> Bool {
+            guard let pan = g as? UIPanGestureRecognizer else { return false }
+            let v = pan.velocity(in: nil)
+            return abs(v.x) > abs(v.y) * 1.3
+        }
+    }
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
+
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let g = UIPanGestureRecognizer()
+        g.maximumNumberOfTouches = 1
+        g.delegate = context.coordinator
+        return g
+    }
+
+    func handleUIGestureRecognizerAction(_ recognizer: UIPanGestureRecognizer, context: Context) {
+        let c = context.coordinator
+        let x = recognizer.translation(in: nil).x, speed = recognizer.velocity(in: nil).x
+        switch recognizer.state {
+        case .began:
+            c.fired = false
+            c.reset?.cancel()
+            // Se fija antes de cambiar de día: la vista que sale ya debe saber hacia dónde va.
+            model.swipe = speed < 0 ? .trailing : .leading
+        case .changed:
+            if abs(x) > 45 { fire(c, x) }
+        case .ended:
+            if abs(speed) > 300 && x * speed > 0 { fire(c, x) }
+            finish(c)
+        case .cancelled, .failed:
+            finish(c)
+        default:
+            break
+        }
+    }
+
+    private func fire(_ c: Coordinator, _ x: CGFloat) {
+        // Si el dedo ha vuelto hacia atrás, no cuenta.
+        guard !c.fired, !model.dragging, (x < 0) == (model.swipe == .trailing) else { return }
+        c.fired = true
+        model.step(x < 0 ? 1 : -1)
+    }
+
+    private func finish(_ c: Coordinator) {
+        c.reset = Task {
+            try? await Task.sleep(for: .milliseconds(450))
+            if !Task.isCancelled { model.swipe = nil }
+        }
     }
 }
