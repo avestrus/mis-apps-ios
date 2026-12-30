@@ -182,11 +182,13 @@ struct DayBlockView: View {
                 .offset(y: Double(h - first) * hourH)
             }
             ForEach(blocks) { b in
-                let w = max(0, Double(area.width) - gutter) / Double(b.columns)
-                let h = max(3, max((b.to - b.from) * hourH, hourH * 0.5) - 1.5)
+                let w: Double = max(0, Double(area.width) - gutter) / Double(b.columns)
+                let h: Double = max(3, max((b.to - b.from) * hourH, hourH * 0.5) - 1.5)
+                let x: Double = gutter + w * Double(b.column)
+                let y: Double = (b.from - Double(first)) * hourH + 0.75
                 block(b.event, size, h, now)
                     .frame(width: max(0, w - 2), height: h)
-                    .offset(x: gutter + w * Double(b.column), y: (b.from - Double(first)) * hourH + 0.75)
+                    .offset(x: x, y: y)
             }
             if now >= Double(first) && now <= Double(last) {
                 HStack(spacing: 0) {

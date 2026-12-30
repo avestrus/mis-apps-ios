@@ -220,7 +220,8 @@ struct YearMap: View {
                 for row in 0..<7 {
                     guard let d = calendar.date(byAdding: .day, value: (week - 52) * 7 + row, to: last), d <= end else { continue }
                     let v = days[Routine.key(d)] ?? 0
-                    let rect = CGRect(x: Double(week) * step, y: Double(row) * step, width: side, height: side)
+                    let x: CGFloat = CGFloat(week) * step, y: CGFloat = CGFloat(row) * step
+                    let rect = CGRect(x: x, y: y, width: side, height: side)
                     ctx.fill(Path(roundedRect: rect, cornerRadius: side * 0.28), with: .color(v > 0 ? color.color.opacity(0.35 + 0.65 * v) : empty))
                 }
             }

@@ -67,17 +67,7 @@ struct DayTimeline: View {
                             ZStack(alignment: .topLeading) {
                                 if closed { pastShade(clock(t.date), hourH, geo.size.width) }
                                 ForEach(blocks) { b in
-                                    let w = max(0, geo.size.width - gutter) / Double(b.columns)
-                                    let h = max(size * 1.3, (b.to - b.from) * hourH) - 2
-                                    let lifted = drag?.block.id == b.id
-                                    let from = lifted ? hour(hourH) : b.from
-                                    block(b, size, h, moved: from - b.from, past: isPast(b.event, t.date))
-                                        .frame(width: max(0, w - 3), height: h)
-                                        .scaleEffect(lifted ? 1.04 : 1)
-                                        .shadow(color: .black.opacity(lifted ? 0.3 : 0), radius: lifted ? 10 : 0, y: lifted ? 5 : 0)
-                                        .simultaneousGesture(HoldDrag { state, y in held(b, state, y, hourH, geo.frame(in: .global)) })
-                                        .offset(x: gutter + w * Double(b.column), y: (from - Double(first)) * hourH + 1)
-                                        .zIndex(lifted ? 1 : 0)
+                                    placed(b, size, hourH, gutter, geo.size.width, geo.frame(in: .global), t.date)
                                 }
                             }
                         }
@@ -148,6 +138,24 @@ struct DayTimeline: View {
         .buttonStyle(.plain)
         .disabled(!model.authorized)
         .accessibilityLabel("Nuevo evento a las \(Fmt.time(date(at: hour), model.library))")
+    }
+
+    /// Un bloque en su hora y su columna; si está levantado, donde va el dedo.
+    private func placed(_ b: DayBlock, _ size: Double, _ hourH: Double, _ gutter: Double, _ width: Double, _ area: CGRect, _ now: Date) -> some View {
+        let w: Double = max(0, width - gutter) / Double(b.columns)
+        let h: Double = max(size * 1.3, (b.to - b.from) * hourH) - 2
+        let lifted: Bool = drag?.block.id == b.id
+        let from: Double = lifted ? hour(hourH) : b.from
+        let x: Double = gutter + w * Double(b.column)
+        let y: Double = (from - Double(first)) * hourH + 1
+        let content = block(b, size, h, moved: from - b.from, past: isPast(b.event, now))
+            .frame(width: max(0, w - 3), height: h)
+        return content
+            .scaleEffect(lifted ? 1.04 : 1)
+            .shadow(color: Color.black.opacity(lifted ? 0.3 : 0), radius: lifted ? 10 : 0, y: lifted ? 5 : 0)
+            .simultaneousGesture(HoldDrag { state, py in held(b, state, py, hourH, area) })
+            .offset(x: x, y: y)
+            .zIndex(lifted ? 1 : 0)
     }
 
     private func block(_ b: DayBlock, _ size: Double, _ h: Double, moved: Double, past: Bool) -> some View {

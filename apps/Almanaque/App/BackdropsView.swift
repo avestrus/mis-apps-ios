@@ -91,8 +91,8 @@ extension SharedStore {
             }
             return b
         }
-        let used = Set(out.flatMap { [$0.closed?.file, $0.open?.file].compactMap { $0 } }
-            + [library.closedShot, library.openShot].flatMap { [$0.empty, $0.filled] })
+        var used: Set<String> = [library.closedShot.empty, library.closedShot.filled, library.openShot.empty, library.openShot.filled]
+        for b in out { for c in [b.closed, b.open] { if let c { used.insert(c.file) } } }
         for file in (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
         where (file.hasPrefix("zona-") || file.hasPrefix("fondo-")) && !used.contains(file) {
             try? FileManager.default.removeItem(at: folder.appendingPathComponent(file))
