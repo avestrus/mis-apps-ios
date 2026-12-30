@@ -1,14 +1,14 @@
 name: Almanaque
 options:
   bundleIdPrefix: com.avestrus
-  developmentLanguage: es
+  developmentLanguage: en
   deploymentTarget:
     iOS: "27.0"
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.4"
-    CURRENT_PROJECT_VERSION: "6"
+    MARKETING_VERSION: "2.0"
+    CURRENT_PROJECT_VERSION: "7"
     TARGETED_DEVICE_FAMILY: "1,2"
     CODE_SIGN_ENTITLEMENTS: Almanaque.entitlements
 targets:
@@ -23,15 +23,15 @@ targets:
     info:
       path: App/Info.plist
       properties:
-        CFBundleDisplayName: Almanaque
+        CFBundleDisplayName: DUAL
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         UIApplicationSceneManifest:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationPortraitUpsideDown]
-        NSCalendarsFullAccessUsageDescription: Almanaque muestra y edita los eventos de tus calendarios.
-        NSRemindersFullAccessUsageDescription: Almanaque muestra y edita tus recordatorios junto a los eventos.
+        NSCalendarsFullAccessUsageDescription: DUAL muestra y edita los eventos de tus calendarios.
+        NSRemindersFullAccessUsageDescription: DUAL muestra y edita tus recordatorios junto a los eventos.
         CFBundleURLTypes:
           - CFBundleURLName: com.avestrus.almanaque
             CFBundleURLSchemes: [almanaque]
@@ -47,10 +47,10 @@ targets:
     info:
       path: Widget/Info.plist
       properties:
-        CFBundleDisplayName: Almanaque
+        CFBundleDisplayName: DUAL
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
-        NSCalendarsFullAccessUsageDescription: Almanaque muestra los eventos de tus calendarios.
-        NSRemindersFullAccessUsageDescription: Almanaque muestra y edita tus recordatorios junto a los eventos.
+        NSCalendarsFullAccessUsageDescription: DUAL muestra los eventos de tus calendarios.
+        NSRemindersFullAccessUsageDescription: DUAL muestra y edita tus recordatorios junto a los eventos.
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension

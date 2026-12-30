@@ -126,41 +126,50 @@ struct DayTimeline: View {
 
     private func block(_ b: Block, _ size: Double) -> some View {
         let e = b.event
-        let shape = RoundedRectangle(cornerRadius: max(4, style.cornerRadius), style: .continuous)
+        let radius = max(9, style.cornerRadius)
         return Button { model.sheet = .edit(e) } label: {
-            HStack(alignment: .top, spacing: 7) {
-                e.color.color.frame(width: 4)
+            HStack(alignment: .top, spacing: 2) {
+                Image(systemName: icon(e)).font(.system(size: size * 0.85, weight: .semibold)).foregroundStyle(e.color.ink)
+                    .frame(height: size * 1.7)
+                    .frame(width: size * 1.9)
+                    .frame(maxHeight: .infinity, alignment: .top)
+                    .background(e.color.color, in: DualShape(radius: radius, leading: true))
                 VStack(alignment: .leading, spacing: 1) {
-                    (Text(e.isReminder ? "\(Image(systemName: e.completed ? "checkmark.circle.fill" : "circle")) " : "") + Text(e.title.isEmpty ? "Sin título" : e.title).strikethrough(e.completed))
-                        .font(style.font(size, max(5, style.eventWeight)))
+                    Text(e.title.isEmpty ? L("Sin título") : e.title).font(style.font(size, max(5, style.eventWeight))).strikethrough(e.completed)
                     Text(Fmt.span(e, model.library) + (e.location.isEmpty ? "" : " · " + e.location))
                         .font(style.font(size * 0.8, 3)).opacity(0.75)
                 }
                 .lineLimit(1)
-                .padding(.vertical, 2)
-                Spacer(minLength: 0)
+                .padding(.vertical, 2).padding(.horizontal, 7)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .background(e.color.color.opacity(0.26), in: DualShape(radius: radius, leading: false))
+                .background(palette.card.color, in: DualShape(radius: radius, leading: false))
             }
-            .frame(maxHeight: .infinity, alignment: .top)
-            .background(e.color.color.opacity(0.3))
-            .background(palette.card.color)
-            .clipShape(shape)
-            .contentShape(shape)
+            .clipped()
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }
 
+    private func icon(_ e: CalEvent) -> String { e.completed ? "checkmark" : e.isReminder && e.symbol == "checklist" ? "circle" : e.symbol }
+
     private func stripRow(_ e: CalEvent, _ size: Double) -> some View {
         Button { model.sheet = .edit(e) } label: {
-            HStack(spacing: 7) {
-                e.color.color.frame(width: 4)
-                Text(e.title).font(style.font(size, max(4, style.eventWeight)))
-                Spacer(minLength: 4)
-                Text(e.allDay ? "Todo el día" : Fmt.time(e.start, model.library)).font(style.font(size * 0.8, 3)).opacity(0.75).padding(.trailing, 8)
+            HStack(spacing: 2) {
+                Image(systemName: icon(e)).font(.system(size: size * 0.85, weight: .semibold)).foregroundStyle(e.color.ink)
+                    .frame(width: size * 1.9).frame(maxHeight: .infinity)
+                    .background(e.color.color, in: DualShape(radius: size, leading: true))
+                HStack {
+                    Text(e.title).font(style.font(size, max(4, style.eventWeight))).strikethrough(e.completed)
+                    Spacer(minLength: 4)
+                    Text(e.allDay ? L("Todo el día") : Fmt.time(e.start, model.library)).font(style.font(size * 0.8, 3)).opacity(0.75)
+                }
+                .padding(.horizontal, 9).frame(maxHeight: .infinity)
+                .background(e.color.color.opacity(0.22), in: DualShape(radius: size, leading: false))
             }
             .lineLimit(1)
             .frame(height: size * 1.9)
-            .background(e.color.color.opacity(0.25))
-            .clipShape(RoundedRectangle(cornerRadius: max(4, style.cornerRadius), style: .continuous))
+            .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
     }

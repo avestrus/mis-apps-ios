@@ -207,7 +207,7 @@ private struct DayCell: View {
         let cal = style.calendar
         let isMarked = cal.isDate(day, inSameDayAs: ctx.selected ?? ctx.today) && (inMonth || ctx.selected != nil)
         let isToday = cal.isDate(day, inSameDayAs: ctx.today) && inMonth
-        let filled = isMarked && [.cell, .square, .circle].contains(style.markShape)
+        let filled = isMarked && [.dual, .cell, .square, .circle].contains(style.markShape)
 
         VStack(spacing: 0) {
             Text("\(cal.component(.day, from: day))")
@@ -249,6 +249,15 @@ private struct DayCell: View {
         switch ctx.style.markShape {
         case .cell:
             if isMarked { shape.fill(ctx.palette.selection.color) } else if isToday { shape.fill(ctx.palette.today.color) }
+        case .dual:
+            // Cabecera llena y cuerpo suave: los eventos conservan su color.
+            if isMarked {
+                VStack(spacing: 0) {
+                    ctx.palette.selection.color.frame(height: numberH)
+                    ctx.palette.selection.color.opacity(0.13)
+                }
+                .clipShape(shape)
+            } else if isToday { shape.fill(ctx.palette.today.color) }
         case .outline:
             if isMarked { shape.strokeBorder(ctx.palette.selection.color, lineWidth: 1.5) } else if isToday { shape.fill(ctx.palette.today.color) }
         default:
@@ -294,20 +303,25 @@ private struct EventBar: View {
     let faded: Bool
 
     var body: some View {
-        HStack(spacing: 1.5) {
-            event.color.color.frame(width: max(1.5, size * 0.2))
+        // Dos tonos: lleno si dura todo el día, punto y texto si tiene hora.
+        let solid = event.allDay && ctx.style.eventFill
+        HStack(spacing: size * 0.22) {
+            if !solid {
+                Circle().fill(event.color.color).frame(width: max(2, size * 0.42), height: max(2, size * 0.42))
+            }
             // El texto se recorta sin puntos suspensivos para aprovechar la celda.
             Color.clear.overlay(alignment: .leading) {
                 Text(event.title)
                     .font(ctx.style.font(size, ctx.style.eventWeight))
-                    .foregroundStyle(onMark ? ctx.palette.selectionText.color : ctx.palette.text.color)
+                    .foregroundStyle(solid ? event.color.ink : onMark ? ctx.palette.selectionText.color : ctx.palette.text.color)
                     .lineLimit(1)
                     .fixedSize()
             }
             .clipped()
         }
-        .background(event.color.color.opacity(event.allDay && ctx.style.eventFill ? (onMark ? 0.45 : 0.22) : 0))
-        .clipShape(RoundedRectangle(cornerRadius: 1.5))
+        .padding(.horizontal, solid ? size * 0.3 : 1)
+        .background(solid ? event.color.color : .clear)
+        .clipShape(RoundedRectangle(cornerRadius: size * 0.35, style: .continuous))
         .opacity(faded ? 0.4 : 1)
     }
 }
@@ -333,9 +347,7 @@ struct MonthBlock: View {
             let base = min(cw * 0.42, rowH * (display == .titles ? 0.4 : 0.52), 17)
             let number = max(6, base * style.numberScale)
             VStack(spacing: 0) {
-                Text(style.title(for: month))
-                    .font(style.font(max(8, base * 1.15 * style.titleScale), style.titleWeight))
-                    .foregroundStyle(palette.text.color)
+                style.titleText(for: month, size: max(8, base * 1.15 * style.titleScale), palette: palette)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
                     .padding(.horizontal, cw * 0.22)

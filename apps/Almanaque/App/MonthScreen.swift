@@ -90,8 +90,8 @@ struct MonthScreen: View {
         let sameYear = Calendar.current.isDate(month, equalTo: Date(), toGranularity: .year)
         return HStack(alignment: .firstTextBaseline, spacing: 18) {
             HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(style.title(for: month)).font(style.font(34 * style.titleScale, style.titleWeight))
-                if !sameYear && [.short, .full].contains(style.titleFormat) {
+                style.titleText(for: month, size: 34 * style.titleScale, palette: p)
+                if !sameYear && !style.titleYear && [.short, .full].contains(style.titleFormat) {
                     Text(Fmt.string(month, "yyyy")).font(style.font(15 * style.titleScale, 3)).foregroundStyle(p.secondary.color)
                 }
             }
@@ -153,7 +153,7 @@ struct DayPanel: View {
                 if !model.authorized {
                     card {
                         VStack(alignment: .leading, spacing: 8) {
-                            Text("Almanaque necesita acceso completo a tus calendarios para mostrar y crear eventos.")
+                            Text("DUAL necesita acceso completo a tus calendarios para mostrar y crear eventos.")
                             if let url = URL(string: UIApplication.openSettingsURLString) { Link("Abrir Ajustes", destination: url).bold() }
                         }.font(style.font(size, 3))
                     }
@@ -171,7 +171,10 @@ struct DayPanel: View {
                 }
                 HStack(spacing: 6) {
                     Button { model.sheet = .edit(nil) } label: {
-                        card { Label("Nuevo", systemImage: "plus").font(style.font(size, 4)).frame(maxWidth: .infinity, alignment: .leading) }
+                        Label("Nuevo", systemImage: "plus").font(style.font(size, 5)).frame(maxWidth: .infinity, alignment: .leading)
+                            .foregroundStyle(palette.selectionText.color)
+                            .padding(12)
+                            .background(palette.selection.color, in: DualShape(radius: outer, leading: true))
                     }
                     Button { model.sheet = .reminders } label: {
                         card { Image(systemName: "checklist").font(.system(size: size)) }
@@ -203,22 +206,32 @@ struct DayPanel: View {
             durationMinutes: max(5, Int(e.end.timeIntervalSince(e.start) / 60)), calendarID: e.calendarID, location: e.location))
     }
 
+    private var outer: Double { max(14, style.cornerRadius) }
+
     private func card(@ViewBuilder _ content: () -> some View) -> some View {
-        content().padding(12).background(palette.card.color, in: RoundedRectangle(cornerRadius: max(6, style.cornerRadius), style: .continuous))
+        content().padding(12).background(palette.card.color, in: RoundedRectangle(cornerRadius: outer, style: .continuous))
     }
 
+    /// Tarjeta en dos paneles, como el iPhone abierto: la hora en el color del evento y el contenido al otro lado del pliegue.
     private func row(_ e: CalEvent, _ size: Double) -> some View {
-        card {
-            HStack(spacing: 10) {
+        HStack(spacing: 3) {
+            VStack(alignment: .leading, spacing: 2) {
+                if e.allDay {
+                    Image(systemName: e.symbol).font(.system(size: size * 1.15, weight: .semibold)).frame(maxWidth: .infinity)
+                } else {
+                    Text(Fmt.time(e.start, model.library)).font(style.font(size, 6))
+                    if e.end > e.start { Text(Fmt.time(e.end, model.library)).font(style.font(size * 0.8, 4)).opacity(0.75) }
+                }
+            }
+            .lineLimit(1).minimumScaleFactor(0.7)
+            .foregroundStyle(e.color.ink)
+            .padding(.horizontal, 12).padding(.vertical, 11)
+            .frame(width: size * (model.library.use24h ? 2.8 : 4.2) + 24, alignment: .leading)
+            .frame(maxHeight: .infinity)
+            .background(e.color.color, in: DualShape(radius: outer, leading: true))
+            HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 2) {
-                    if e.allDay { Text("Todo el día").font(style.font(size * 0.8, 4)) } else {
-                        Text(Fmt.time(e.start, model.library)).font(style.font(size, 5))
-                        if e.end > e.start { Text(Fmt.time(e.end, model.library)).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color) }
-                    }
-                }.frame(width: size * 4.6, alignment: .leading)
-                Capsule().fill(e.color.color).frame(width: 3)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(e.title.isEmpty ? "Sin título" : e.title).font(style.font(size, max(style.eventWeight, 4))).strikethrough(e.completed)
+                    Text(e.title.isEmpty ? L("Sin título") : e.title).font(style.font(size, max(style.eventWeight, 4))).strikethrough(e.completed)
                     if !e.notes.isEmpty { Text(e.notes).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color).lineLimit(2) }
                     if !e.location.isEmpty { Text(e.location).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color).lineLimit(1) }
                 }
@@ -230,9 +243,26 @@ struct DayPanel: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel(e.completed ? "Marcar como pendiente" : "Marcar como hecho")
+                } else if !e.allDay {
+                    Image(systemName: e.symbol).font(.system(size: size * 0.9, weight: .medium)).foregroundStyle(palette.secondary.color)
                 }
-            }.fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(.horizontal, 12).padding(.vertical, 11)
+            .frame(maxHeight: .infinity)
+            .background(palette.card.color, in: DualShape(radius: outer, leading: false))
         }
+        .fixedSize(horizontal: false, vertical: true)
         .contentShape(Rectangle())
+    }
+}
+
+/// Medio panel: redondeado por fuera y casi recto junto al pliegue.
+struct DualShape: Shape {
+    let radius: Double
+    let leading: Bool
+    func path(in rect: CGRect) -> Path {
+        let r: CGFloat = min(CGFloat(radius), rect.height / 2), inner: CGFloat = min(3, r)
+        return UnevenRoundedRectangle(topLeadingRadius: leading ? r : inner, bottomLeadingRadius: leading ? r : inner,
+                                      bottomTrailingRadius: leading ? inner : r, topTrailingRadius: leading ? inner : r, style: .continuous).path(in: rect)
     }
 }

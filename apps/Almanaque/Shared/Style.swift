@@ -22,6 +22,8 @@ struct RGBA: Codable, Hashable {
     init(_ color: Color) { self.init(UIColor(color)) }
 
     var color: Color { Color(.sRGB, red: r, green: g, blue: b, opacity: a) }
+    /// Texto legible sobre este color.
+    var ink: Color { 0.299 * r + 0.587 * g + 0.114 * b > 0.66 ? RGBA(0x111214).color : .white }
     var isDark: Bool { 0.299 * r + 0.587 * g + 0.114 * b < 0.5 }
 }
 
@@ -62,6 +64,8 @@ struct Theme: Identifiable {
     var id: String { name }
 
     static let all: [Theme] = [
+        .init(name: "Dual", palette: Palette(0xF4F1EA, 0x111214, 0x8A867D, 0xE7E2D7, selection: 0x111214, on: 0xF4F1EA)),
+        .init(name: "Dual noche", palette: Palette(0x111214, 0xF4F1EA, 0x8A867D, 0x212226, selection: 0xF4F1EA, on: 0x111214, red: 0xFF6B61)),
         .init(name: "Claro", palette: Palette(0xFFFFFF, 0x1C1C1E, 0x8E8E93, 0xF2F2F5, selection: 0x2B2B2D, on: 0xFFFFFF)),
         .init(name: "Oscuro", palette: Palette(0x1C1C1E, 0xF5F5F7, 0x8E8E93, 0x2C2C2E, selection: 0xF5F5F7, on: 0x1C1C1E, red: 0xFF6961)),
         .init(name: "Negro", palette: Palette(0x000000, 0xFFFFFF, 0x7C7C80, 0x161618, selection: 0xFFFFFF, on: 0x000000, red: 0xFF5A52)),
@@ -93,18 +97,24 @@ struct Theme: Identifiable {
 // MARK: - Opciones
 
 protocol Option: RawRepresentable, CaseIterable, Codable, Hashable, Identifiable where RawValue == String {
-    var label: String { get }
+    var name: String { get }
 }
-extension Option { var id: String { rawValue } }
+extension Option {
+    var id: String { rawValue }
+    var label: String { L(name) }
+}
+
+/// Texto traducido al idioma del iPhone.
+func L(_ key: String) -> String { NSLocalizedString(key, comment: "") }
 
 enum BackgroundKind: String, Option {
     case solid, gradient, image
-    var label: String { switch self { case .solid: "Color"; case .gradient: "Degradado"; case .image: "Foto" } }
+    var name: String { switch self { case .solid: "Color"; case .gradient: "Degradado"; case .image: "Foto" } }
 }
 
 enum FontKind: String, Option {
     case standard, rounded, serif, monospaced
-    var label: String {
+    var name: String {
         switch self { case .standard: "Sistema"; case .rounded: "Redondeada"; case .serif: "Con serifa"; case .monospaced: "Monoespaciada" }
     }
     var design: Font.Design {
@@ -114,21 +124,21 @@ enum FontKind: String, Option {
 
 enum TitleFormat: String, Option {
     case short, full, fullYear, numeric
-    var label: String { switch self { case .short: "Mar"; case .full: "Marzo"; case .fullYear: "Marzo 2027"; case .numeric: "03 / 2027" } }
+    var name: String { switch self { case .short: "Mar"; case .full: "Marzo"; case .fullYear: "Marzo 2027"; case .numeric: "03 / 2027" } }
     var template: String { switch self { case .short: "LLL"; case .full: "LLLL"; case .fullYear: "LLLL yyyy"; case .numeric: "MM / yyyy" } }
 }
 
 enum TitleAlignment: String, Option {
     case leading, center, trailing
-    var label: String { switch self { case .leading: "Izquierda"; case .center: "Centro"; case .trailing: "Derecha" } }
+    var name: String { switch self { case .leading: "Izquierda"; case .center: "Centro"; case .trailing: "Derecha" } }
     var alignment: Alignment { switch self { case .leading: .leading; case .center: .center; case .trailing: .trailing } }
 }
 
 enum MarkShape: String, Option {
-    case cell, square, circle, outline, none
-    var label: String {
+    case dual, cell, square, circle, outline, none
+    var name: String {
         switch self {
-        case .cell: "Bloque entero"; case .square: "Cuadrado"; case .circle: "Círculo"
+        case .dual: "Dos tonos"; case .cell: "Bloque entero"; case .square: "Cuadrado"; case .circle: "Círculo"
         case .outline: "Contorno"; case .none: "Solo texto"
         }
     }
@@ -136,22 +146,22 @@ enum MarkShape: String, Option {
 
 enum EventDisplay: String, Option {
     case titles, dots, underline, none
-    var label: String { switch self { case .titles: "Títulos"; case .dots: "Puntos"; case .underline: "Subrayado"; case .none: "Ocultar" } }
+    var name: String { switch self { case .titles: "Títulos"; case .dots: "Puntos"; case .underline: "Subrayado"; case .none: "Ocultar" } }
 }
 
 enum RailMode: String, Option {
     case minimal, structured, hidden
-    var label: String { switch self { case .minimal: "Minimalista"; case .structured: "Cápsulas"; case .hidden: "Oculto" } }
+    var name: String { switch self { case .minimal: "Minimalista"; case .structured: "Cápsulas"; case .hidden: "Oculto" } }
 }
 
 enum ClosedDayView: String, Option {
     case cards, structured
-    var label: String { switch self { case .cards: "Tarjetas"; case .structured: "Structured" } }
+    var name: String { switch self { case .cards: "Tarjetas"; case .structured: "Ruta" } }
 }
 
 enum OpenDayView: String, Option {
     case hours, structured
-    var label: String { switch self { case .hours: "Horas"; case .structured: "Structured" } }
+    var name: String { switch self { case .hours: "Horas"; case .structured: "Ruta" } }
 }
 
 /// Márgenes de la app en una de las dos pantallas del iPhone Duo.
@@ -175,9 +185,9 @@ struct CalendarStyle: Codable, Hashable, Identifiable {
     var id = UUID()
     var name = "Mi estilo"
 
-    var palette = Theme.named("Claro")
+    var palette = Theme.named("Dual")
     var useDarkPalette = true
-    var darkPalette = Theme.named("Oscuro")
+    var darkPalette = Theme.named("Dual noche")
 
     var backgroundKind = BackgroundKind.solid
     var gradientAngle = 135.0
@@ -197,10 +207,12 @@ struct CalendarStyle: Codable, Hashable, Identifiable {
 
     var titleFormat = TitleFormat.short
     var titleUppercase = true
+    /// Mes en trazo grueso y año en fino, como las dos mitades del icono.
+    var titleYear = true
     var titleAlignment = TitleAlignment.leading
     var weekdayLetters = 1
 
-    var markShape = MarkShape.cell
+    var markShape = MarkShape.dual
     var cornerRadius = 4.0
     var gridLines = false
     var weekNumbers = false
@@ -244,6 +256,16 @@ struct CalendarStyle: Codable, Hashable, Identifiable {
         return value > 0.82 ? p.text.color : .white
     }
 
+    /// Título del mes en dos tonos.
+    func titleText(for month: Date, size: Double, palette p: Palette) -> Text {
+        let main = Text(title(for: month)).font(font(size, titleWeight)).foregroundStyle(p.text.color)
+        guard titleYear, [.short, .full].contains(titleFormat) else { return main }
+        let f = DateFormatter()
+        f.dateFormat = "yy"
+        let year = Text(f.string(from: month)).font(font(size, 1)).foregroundStyle(p.secondary.color)
+        return Text("\(main)\u{2009}\(year)")
+    }
+
     static let weights: [Font.Weight] = [.ultraLight, .thin, .light, .regular, .medium, .semibold, .bold, .heavy, .black]
     static let weightNames = ["Ultrafina", "Muy fina", "Fina", "Normal", "Media", "Seminegrita", "Negrita", "Pesada", "Negra"]
 
@@ -271,7 +293,7 @@ struct CalendarStyle: Codable, Hashable, Identifiable {
     static var appDefault: CalendarStyle {
         var s = CalendarStyle()
         s.id = UUID(uuidString: "00000000-0000-4000-8000-000000000001")!
-        s.name = "App"
+        s.name = "DUAL"
         s.backgroundKind = .gradient
         s.gradientAngle = 193.7
         s.fontKind = .rounded

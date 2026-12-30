@@ -1,0 +1,100 @@
+{
+ "sourceLanguage": "en",
+ "strings": {
+  "NSCalendarsFullAccessUsageDescription": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL mostra i edita els esdeveniments dels teus calendaris."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL zeigt und bearbeitet die Ereignisse deiner Kalender."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL shows and edits the events in your calendars."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL muestra y edita los eventos de tus calendarios."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL affiche et modifie les événements de vos calendriers."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL mostra e modifica gli eventi dei tuoi calendari."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O DUAL mostra e edita os eventos dos teus calendários."
+     }
+    }
+   }
+  },
+  "NSRemindersFullAccessUsageDescription": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL mostra i edita els teus recordatoris al costat dels esdeveniments."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL zeigt und bearbeitet deine Erinnerungen neben den Ereignissen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL shows and edits your reminders alongside your events."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL muestra y edita tus recordatorios junto a los eventos."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL affiche et modifie vos rappels à côté de vos événements."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL mostra e modifica i tuoi promemoria accanto agli eventi."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O DUAL mostra e edita os teus lembretes junto aos eventos."
+     }
+    }
+   }
+  }
+ },
+ "version": "1.0"
+}

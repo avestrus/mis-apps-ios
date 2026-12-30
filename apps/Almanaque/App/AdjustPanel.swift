@@ -53,8 +53,8 @@ struct AdjustPanel: View {
                 VStack(spacing: 4) {
                     ForEach(LayoutControl.all.filter { (wide || !$0.openOnly) && (hasRail || !$0.rail) }) { c in
                         HStack(spacing: 8) {
-                            Text(c.label).font(.caption).frame(width: 112, alignment: .leading).lineLimit(2)
-                            Slider(value: screen[dynamicMember: c.key], in: c.range).accessibilityLabel(c.label)
+                            Text(L(c.label)).font(.caption).frame(width: 112, alignment: .leading).lineLimit(2)
+                            Slider(value: screen[dynamicMember: c.key], in: c.range).accessibilityLabel(L(c.label))
                             Text(String(format: c.format, screen.wrappedValue[keyPath: c.key])).font(.caption.monospacedDigit()).frame(width: 36, alignment: .trailing)
                         }
                     }

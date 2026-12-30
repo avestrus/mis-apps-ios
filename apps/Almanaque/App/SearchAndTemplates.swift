@@ -58,7 +58,7 @@ struct TemplatesView: View {
                         } label: {
                             VStack(alignment: .leading) {
                                 Text(t.title)
-                                Text(t.allDay ? "Todo el día" : "\(clock(t.startMinutes)) – \(clock(t.startMinutes + t.durationMinutes))").font(.caption).foregroundStyle(.secondary)
+                                Text(t.allDay ? L("Todo el día") : "\(clock(t.startMinutes)) – \(clock(t.startMinutes + t.durationMinutes))").font(.caption).foregroundStyle(.secondary)
                             }
                         }
                         .foregroundStyle(Color.primary)
@@ -123,7 +123,7 @@ struct CalendarPicker: View {
     @Binding var selection: String
     var type = EKEntityType.event
     var body: some View {
-        Picker(title, selection: $selection) {
+        Picker(L(title), selection: $selection) {
             Text("Por defecto").tag("")
             ForEach(EventProvider.store.calendars(for: type).filter(\.allowsContentModifications), id: \.calendarIdentifier) { Text($0.title).tag($0.calendarIdentifier) }
         }

@@ -186,7 +186,7 @@ struct ReminderEditor: View {
 struct RemindersAccess: View {
     var body: some View {
         Section {
-            Text("Almanaque necesita acceso completo a tus recordatorios.")
+            Text("DUAL necesita acceso completo a tus recordatorios.")
             if let url = URL(string: UIApplication.openSettingsURLString) { Link("Abrir Ajustes", destination: url).bold() }
         }
     }
@@ -218,7 +218,7 @@ struct RemindersView: View {
             List {
                 if !model.remindersAuthorized { RemindersAccess() }
                 ForEach(groups, id: \.0) { name, items in
-                    Section(name) { ForEach(items) { row($0) } }
+                    Section(L(name)) { ForEach(items) { row($0) } }
                 }
             }
             .overlay { if model.remindersAuthorized && groups.isEmpty { ContentUnavailableView("Nada pendiente", systemImage: "checklist") } }

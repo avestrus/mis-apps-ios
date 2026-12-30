@@ -35,7 +35,7 @@ enum EventProvider {
     static func isHolidayCalendar(_ c: EKCalendar, _ library: Library) -> Bool {
         if !library.holidayCalendars.isEmpty { return library.holidayCalendars.contains(c.calendarIdentifier) }
         let t = c.title.lowercased()
-        return t.contains("festiv") || t.contains("holiday")
+        return ["festiv", "holiday", "férié", "feiertag", "festiu", "feriado"].contains { t.contains($0) }
     }
 
     static func events(from: Date, to: Date, library: Library) -> [CalEvent] {

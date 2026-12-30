@@ -20,7 +20,9 @@ struct Library: Codable, Hashable {
     var hiddenCalendars: [String] = []
     var holidayCalendars: [String] = []
     var defaultCalendar = ""
-    var use24h = true
+    var use24h = Library.localeUses24h
+    /// Versión del diseño, para adaptar una sola vez los estilos anteriores.
+    var design = 1
     var showReminders = true
     var showCompleted = true
     var defaultList = ""
@@ -35,6 +37,10 @@ struct Library: Codable, Hashable {
     static var initial: Library {
         let app = CalendarStyle.appDefault, widget = CalendarStyle.widgetDefault
         return Library(styles: [app, widget], appStyleID: app.id, widgetStyleID: widget.id)
+    }
+
+    static var localeUses24h: Bool {
+        !(DateFormatter.dateFormat(fromTemplate: "j", options: 0, locale: .current) ?? "").contains("a")
     }
 
     func style(_ id: UUID?) -> CalendarStyle? { styles.first { $0.id == id } }
@@ -78,7 +84,16 @@ enum SharedStore {
               var saved = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return .initial }
         // Completa con valores por defecto lo que falte, para no perder ajustes al añadir opciones nuevas.
         if let styles = saved["styles"] as? [[String: Any]], let base = json(CalendarStyle()) {
-            saved["styles"] = styles.map { merge(base, migrate($0)) }
+            var all = styles.map { merge(base, migrate($0)) }
+            // Primer arranque con el diseño DUAL: la marca del día pasa a dos tonos y se añade el estilo nuevo a la lista.
+            if saved["design"] == nil {
+                for i in all.indices where all[i]["markShape"] as? String == "cell" { all[i]["markShape"] = "dual" }
+                if var new = json(CalendarStyle.appDefault) {
+                    new["id"] = "00000000-0000-4000-8000-000000000003"
+                    all.append(new)
+                }
+            }
+            saved["styles"] = all
         }
         if let base = json(Library.initial) { saved = merge(base, saved) }
         guard let merged = try? JSONSerialization.data(withJSONObject: saved),

@@ -2,7 +2,7 @@ import SwiftUI
 
 enum ThreeLayout: String, Option {
     case automatic, vertical, horizontal
-    var label: String { switch self { case .automatic: "Automática"; case .vertical: "En columna"; case .horizontal: "En fila" } }
+    var name: String { switch self { case .automatic: "Automática"; case .vertical: "En columna"; case .horizontal: "En fila" } }
 }
 
 /// Mes pasado, actual y siguiente.
@@ -63,7 +63,7 @@ struct AgendaView: View {
             guard !list.isEmpty else { continue }
             if offset > 0 {
                 guard out.count + 1 < max else { break }
-                out.append(Row(id: "h\(offset)", header: offset == 1 ? "MAÑANA" : Fmt.string(day, "EEEdMMM").uppercased()))
+                out.append(Row(id: "h\(offset)", header: offset == 1 ? L("MAÑANA") : Fmt.string(day, "EEEdMMM").uppercased()))
             }
             out += list.prefix(max - out.count).map { Row(id: "\(offset)-\($0.id)", event: $0) }
         }
@@ -100,7 +100,7 @@ struct AgendaView: View {
                             .frame(height: line, alignment: .bottomLeading)
                     } else if let e = row.event {
                         HStack(spacing: 5) {
-                            Text(e.allDay ? "Día" : Fmt.time(e.start, library))
+                            Text(e.allDay ? L("Día") : Fmt.time(e.start, library))
                                 .font(style.font(size * 0.82, 3)).foregroundStyle(palette.secondary.color)
                                 .frame(width: size * (library.use24h ? 2.6 : 4), alignment: .leading)
                             Capsule().fill(e.color.color).frame(width: 2.5, height: line * 0.72)

@@ -162,7 +162,7 @@ struct StructuredDay: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(Fmt.span(e, model.library) + (hours > 0 ? " (\(length(hours)))" : ""))
                         .font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color).lineLimit(1).minimumScaleFactor(0.7)
-                    Text(e.title.isEmpty ? "Sin título" : e.title).font(style.font(size * 1.1, max(5, style.eventWeight))).lineLimit(2)
+                    Text(e.title.isEmpty ? L("Sin título") : e.title).font(style.font(size * 1.1, max(5, style.eventWeight))).lineLimit(2)
                         .strikethrough(done).opacity(done ? 0.55 : 1)
                     if !e.notes.isEmpty { Text(e.notes).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color).lineLimit(2) }
                     if !e.location.isEmpty { Text(e.location).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color).lineLimit(1) }

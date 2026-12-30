@@ -30,7 +30,7 @@ struct SettingsView: View {
                     }
                     .onDelete { model.library.styles.remove(atOffsets: $0); SharedStore.removeUnusedImages(model.library) }
                     Button("Nuevo estilo", systemImage: "plus") {
-                        var s = CalendarStyle.appDefault; s.id = UUID(); s.name = "Estilo \(model.library.styles.count + 1)"
+                        var s = CalendarStyle.appDefault; s.id = UUID(); s.name = String(format: L("Estilo %lld"), model.library.styles.count + 1)
                         model.library.styles.append(s)
                     }
                     Button("Ajustar márgenes en pantalla", systemImage: "slider.horizontal.below.rectangle") {
@@ -58,11 +58,11 @@ struct SettingsView: View {
                     }
                 } header: { Text("Línea temporal del día") } footer: { Text("Aparece a la derecha con el iPhone abierto. Toca un hueco para crear un evento a esa hora.") }
                 Section {
-                    LabeledContent("Conexión con los widgets", value: SharedStore.isShared ? "Correcta" : "No disponible")
-                    LabeledContent("Acceso a calendarios", value: model.authorized ? "Permitido" : "Denegado")
-                    LabeledContent("Acceso a recordatorios", value: model.remindersAuthorized ? "Permitido" : "Denegado")
+                    LabeledContent("Conexión con los widgets", value: SharedStore.isShared ? L("Correcta") : L("No disponible"))
+                    LabeledContent("Acceso a calendarios", value: model.authorized ? L("Permitido") : L("Denegado"))
+                    LabeledContent("Acceso a recordatorios", value: model.remindersAuthorized ? L("Permitido") : L("Denegado"))
                 } header: { Text("Estado") } footer: {
-                    if !SharedStore.isShared { Text("Los widgets no recibirán tus estilos. Instala la app con SideStore conservando sus extensiones; dentro de LiveContainer no funcionan los widgets.") }
+                    if !SharedStore.isShared { Text("Los widgets no recibirán tus estilos. Vuelve a instalar la app conservando sus extensiones.") }
                 }
             }
             .navigationTitle("Ajustes")
@@ -73,12 +73,12 @@ struct SettingsView: View {
         .onChange(of: model.library.timelineStart) { _, start in model.library.timelineEnd = max(model.library.timelineEnd, start + 1) }
     }
 
-    private func hour(_ h: Int) -> String { String(format: "%02d:00", h % 24) + (h > 24 ? " (día siguiente)" : "") }
+    private func hour(_ h: Int) -> String { String(format: "%02d:00", h % 24) + (h > 24 ? " (\(L("día siguiente")))" : "") }
 
     private func duplicate(_ s: CalendarStyle) {
         var copy = s
         copy.id = UUID()
-        copy.name = s.name + " copia"
+        copy.name = s.name + " " + L("copia")
         model.library.styles.append(copy)
     }
 }
@@ -88,7 +88,7 @@ struct CalendarsView: View {
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        let bySource = Dictionary(grouping: EventProvider.store.calendars(for: type), by: { $0.source?.title ?? "Otros" })
+        let bySource = Dictionary(grouping: EventProvider.store.calendars(for: type), by: { $0.source?.title ?? L("Otros") })
         List {
             ForEach(bySource.keys.sorted(), id: \.self) { source in
                 Section(source) {
@@ -233,7 +233,7 @@ struct StyleForm: View {
                                             .frame(width: 28, height: 28).background(t.palette.selection.color, in: RoundedRectangle(cornerRadius: 6))
                                     }
                                     .overlay { RoundedRectangle(cornerRadius: 10).stroke(palette.wrappedValue == t.palette ? Color.accentColor : .secondary.opacity(0.3), lineWidth: palette.wrappedValue == t.palette ? 3 : 1) }
-                                Text(t.name).font(.caption2).foregroundStyle(Color.primary)
+                                Text(L(t.name)).font(.caption2).foregroundStyle(Color.primary)
                             }
                         }.buttonStyle(.plain)
                     }
@@ -256,7 +256,7 @@ struct StyleForm: View {
     }
 
     private func color(_ label: String, _ key: WritableKeyPath<Palette, RGBA>) -> some View {
-        ColorPicker(label, selection: Binding(get: { palette.wrappedValue[keyPath: key].color }, set: { palette.wrappedValue[keyPath: key] = RGBA($0) }))
+        ColorPicker(L(label), selection: Binding(get: { palette.wrappedValue[keyPath: key].color }, set: { palette.wrappedValue[keyPath: key] = RGBA($0) }))
     }
 
     private var background: some View {
@@ -298,6 +298,7 @@ struct StyleForm: View {
             choice("Formato", $style.titleFormat)
             choice("Posición", $style.titleAlignment)
             Toggle("En mayúsculas", isOn: $style.titleUppercase)
+            Toggle("Año en segundo tono", isOn: $style.titleYear)
         }
     }
 
@@ -355,7 +356,7 @@ struct StyleForm: View {
     }
 
     private func layout(_ title: String, _ screen: Binding<ScreenLayout>, open: Bool) -> some View {
-        Section(title) {
+        Section(L(title)) {
             ForEach(LayoutControl.all.filter { open || !$0.openOnly }) { c in
                 slider(c.label, screen[dynamicMember: c.key], c.range, c.format)
             }
@@ -366,17 +367,17 @@ struct StyleForm: View {
     // MARK: Controles
 
     private func choice<T: Option>(_ label: String, _ value: Binding<T>) -> some View where T.AllCases: RandomAccessCollection {
-        Picker(label, selection: value) { ForEach(T.allCases) { Text($0.label).tag($0) } }
+        Picker(L(label), selection: value) { ForEach(T.allCases) { Text($0.label).tag($0) } }
     }
 
     private func weight(_ label: String, _ value: Binding<Int>) -> some View {
-        Picker(label, selection: value) { ForEach(0..<CalendarStyle.weightNames.count, id: \.self) { Text(CalendarStyle.weightNames[$0]).tag($0) } }
+        Picker(L(label), selection: value) { ForEach(0..<CalendarStyle.weightNames.count, id: \.self) { Text(L(CalendarStyle.weightNames[$0])).tag($0) } }
     }
 
     private func slider(_ label: String, _ value: Binding<Double>, _ range: ClosedRange<Double>, _ format: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            LabeledContent(label, value: String(format: format, value.wrappedValue))
-            Slider(value: value, in: range).accessibilityLabel(label)
+            LabeledContent(L(label), value: String(format: format, value.wrappedValue))
+            Slider(value: value, in: range).accessibilityLabel(L(label))
         }
     }
 }

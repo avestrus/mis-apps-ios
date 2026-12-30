@@ -3,7 +3,7 @@ import SwiftUI
 
 enum Repeat: String, Option {
     case never, daily, weekly, biweekly, monthly, yearly, custom
-    var label: String {
+    var name: String {
         switch self {
         case .never: "Nunca"; case .daily: "Cada día"; case .weekly: "Cada semana"; case .biweekly: "Cada 2 semanas"
         case .monthly: "Cada mes"; case .yearly: "Cada año"; case .custom: "Personalizada"
@@ -99,11 +99,11 @@ struct EventEditor: View {
                         NavigationLink {
                             List(Self.alarmOptions, id: \.0) { minutes, label in
                                 Button { alarms.formSymmetricDifference([minutes]) } label: {
-                                    HStack { Text(label).foregroundStyle(Color.primary); Spacer(); if alarms.contains(minutes) { Image(systemName: "checkmark") } }
+                                    HStack { Text(L(label)).foregroundStyle(Color.primary); Spacer(); if alarms.contains(minutes) { Image(systemName: "checkmark") } }
                                 }
                             }.navigationTitle("Avisos")
                         } label: {
-                            LabeledContent("Avisos", value: alarms.isEmpty ? "Ninguno" : alarms.count == 1 ? (Self.alarmOptions.first { alarms.contains($0.0) }?.1 ?? "1") : "\(alarms.count)")
+                            LabeledContent("Avisos", value: alarms.isEmpty ? L("Ninguno") : alarms.count == 1 ? (Self.alarmOptions.first { alarms.contains($0.0) }.map { L($0.1) } ?? "1") : "\(alarms.count)")
                         }
                     }
                     Section {

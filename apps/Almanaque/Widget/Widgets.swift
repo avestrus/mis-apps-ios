@@ -15,7 +15,7 @@ struct StyleEntity: AppEntity {
 struct StyleQuery: EntityQuery {
     /// La primera opción sigue siempre al «Estilo de los widgets» elegido en la app.
     private var all: [StyleEntity] {
-        [StyleEntity(id: "default", name: "El elegido en la app")]
+        [StyleEntity(id: "default", name: L("El elegido en la app"))]
             + SharedStore.load().styles.map { StyleEntity(id: $0.id.uuidString, name: $0.name) }
     }
     func entities(for identifiers: [String]) async throws -> [StyleEntity] { all.filter { identifiers.contains($0.id) } }
@@ -167,8 +167,8 @@ struct AgendaEntryView: View {
         case .accessoryRectangular:
             VStack(alignment: .leading) {
                 Text(Fmt.string(now, "EEEdMMM").capitalized).font(.caption.bold())
-                Text(next?.title ?? "Sin eventos").font(.headline).lineLimit(1)
-                if let next { Text(next.allDay ? "Todo el día" : Fmt.time(next.start, entry.library)).font(.caption) }
+                Text(next?.title ?? L("Sin eventos")).font(.headline).lineLimit(1)
+                if let next { Text(next.allDay ? L("Todo el día") : Fmt.time(next.start, entry.library)).font(.caption) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .containerBackground(for: .widget) { Color.clear }
