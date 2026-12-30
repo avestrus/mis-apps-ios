@@ -51,8 +51,7 @@ struct DemoScreen: View {
         }
         .overlay(alignment: .bottomLeading) {
             TimelineView(.periodic(from: .now, by: 1)) { _ in
-                let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
-                Text(verbatim: "\(String(describing: scene?.statusBarManager?.statusBarFrame)) \(DayRail.statusBottom())").font(.caption2)
+                Text(verbatim: "\(StatusProbe.bottom)").font(.caption2)
             }
         }
         case "transparente": NavigationStack { BackdropsView() }

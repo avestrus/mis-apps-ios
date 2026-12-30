@@ -86,20 +86,13 @@ struct DayRail: View {
         }
         .task {
             while !Task.isCancelled {
-                let end = Self.statusBottom()
+                // Unos puntos de diferencia son normales; más, es que el bloque ha crecido.
+                let bottom = StatusProbe.bottom
+                let end = bottom > statusHeight + 20 && bottom < 420 ? bottom : 0
                 if end != statusEnd { withAnimation(.smooth) { statusEnd = end } }
                 try? await Task.sleep(for: .seconds(2))
             }
         }
-    }
-
-    /// Solo cuenta si el sistema da la zona de estado como un bloque a la derecha.
-    static func statusBottom() -> Double {
-        guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first(where: { $0.activationState == .foregroundActive }),
-              let frame = scene.statusBarManager?.statusBarFrame else { return 0 }
-        let width = scene.coordinateSpace.bounds.width
-        guard frame.width < width / 2, frame.minX > width / 2, frame.maxY < 420 else { return 0 }
-        return Double(frame.maxY)
     }
 
     private struct Track: Identifiable {
@@ -111,9 +104,16 @@ struct DayRail: View {
     /// Las rutinas van sobre la línea; solo la que coincide con un evento u otra rutina se aparta a su lado.
     private func tracks(_ segments: [Stop], _ marks: [Stop], _ up: Double) -> [Track] {
         var out: [Track] = [], free = 0.0
+        let clock = DayClock(day: model.selected)
         for s in segments.sorted(by: { $0.y < $1.y }) {
             let end = s.y + s.height
-            let hit = marks.contains { m in m.y - up < end && m.y - up + m.height > s.y }
+            let a = clock.hour(s.events[0].start), b = clock.hour(s.events[0].end)
+            let hit = marks.contains { m in
+                if m.events.contains(where: { clock.hour($0.start) < b && clock.hour($0.end) > a }) { return true }
+                // Un evento corto se dibuja más largo de lo que dura: que no esconda una rutina breve.
+                let hidden = min(end, m.y - up + m.height) - max(s.y, m.y - up)
+                return hidden > s.height * 0.4
+            }
             let beside = hit || s.y < free
             if !beside { free = end }
             out.append(Track(stop: s, beside: beside))
@@ -143,8 +143,8 @@ struct DayRail: View {
                 .clipShape(Capsule())
                 .overlay { Capsule().strokeBorder(e.color.color, lineWidth: 1.3) }
                 .overlay {
-                    if !past && s.height >= side * 0.85 {
-                        Image(systemName: e.completed ? "checkmark" : e.symbol).font(.system(size: side * 0.5, weight: .semibold)).foregroundStyle(e.color.color)
+                    if !past && s.height >= 12 {
+                        Image(systemName: e.completed ? "checkmark" : e.symbol).font(.system(size: min(side * 0.5, s.height * 0.62), weight: .semibold)).foregroundStyle(e.color.color)
                     }
                 }
                 .frame(width: width, height: s.height)
@@ -282,5 +282,40 @@ struct DayRail: View {
                 .opacity(done ? 0.6 : 1)
                 .contentShape(Rectangle())
         }
+    }
+}
+
+/// iOS no dice cuánto ocupa el bloque de la hora, que crece con las actividades en directo, pero coloca los botones
+/// de una barra justo debajo. Una barra invisible con un botón vacío permite medirlo.
+struct StatusProbe: View {
+    private final class Marker: UIView {
+        override var intrinsicContentSize: CGSize { CGSize(width: 24, height: 24) }
+    }
+
+    private struct Mark: UIViewRepresentable {
+        func makeUIView(context: Context) -> Marker {
+            let v = Marker()
+            StatusProbe.marker = v
+            return v
+        }
+        func updateUIView(_ v: Marker, context: Context) {}
+    }
+
+    private static weak var marker: Marker?
+
+    /// Dónde empieza el hueco libre, en la ventana; 0 si el botón no está en la franja derecha.
+    static var bottom: Double {
+        guard let marker, let window = marker.window else { return 0 }
+        let f = marker.convert(marker.bounds, to: window)
+        return f.minX > window.bounds.width - 100 && f.minY > 60 ? Double(f.minY) - 14 : 0
+    }
+
+    var body: some View {
+        NavigationStack {
+            Color.clear.toolbar { ToolbarItem(placement: .primaryAction) { Mark().frame(width: 24, height: 24) } }
+        }
+        .opacity(0)
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 }

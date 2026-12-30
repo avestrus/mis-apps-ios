@@ -64,7 +64,12 @@ struct MonthScreen: View {
                 if model.adjusting { AdjustPanel(wide: wide, hasRail: insets.trailing > 30 && style.railMode != .hidden) }
             }
         }
-        .background { StyleBackground(style: style, palette: p).ignoresSafeArea() }
+        .background {
+            ZStack {
+                StatusProbe()
+                StyleBackground(style: style, palette: p).ignoresSafeArea()
+            }
+        }
         .tint(p.selection.color)
         .onChange(of: model.month) { model.reload() }
         .sheet(item: $model.sheet) { sheet in
