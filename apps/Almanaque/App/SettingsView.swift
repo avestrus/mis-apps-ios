@@ -30,7 +30,7 @@ struct SettingsView: View {
                     }
                     .onDelete { model.library.styles.remove(atOffsets: $0); SharedStore.removeUnusedImages(model.library) }
                     Button("Nuevo estilo", systemImage: "plus") {
-                        var s = CalendarStyle(); s.name = "Estilo \(model.library.styles.count + 1)"
+                        var s = CalendarStyle.appDefault; s.id = UUID(); s.name = "Estilo \(model.library.styles.count + 1)"
                         model.library.styles.append(s)
                     }
                     Button("Ajustar márgenes en pantalla", systemImage: "slider.horizontal.below.rectangle") {
@@ -350,7 +350,7 @@ struct StyleForm: View {
             ForEach(LayoutControl.all.filter { open || !$0.openOnly }) { c in
                 slider(c.label, screen[dynamicMember: c.key], c.range, c.format)
             }
-            Button("Restablecer") { screen.wrappedValue = ScreenLayout() }
+            Button("Restablecer") { screen.wrappedValue = open ? .openDefault : .closedDefault }
         }
     }
 

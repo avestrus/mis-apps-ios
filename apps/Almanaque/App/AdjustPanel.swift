@@ -45,7 +45,7 @@ struct AdjustPanel: View {
                 Spacer()
                 Button { withAnimation { atTop.toggle() } } label: { Image(systemName: atTop ? "arrow.down.to.line" : "arrow.up.to.line") }
                     .accessibilityLabel("Mover el panel")
-                Button("Restablecer") { screen.wrappedValue = ScreenLayout() }
+                Button("Restablecer") { screen.wrappedValue = wide ? .openDefault : .closedDefault }
                 Button("Listo") { model.adjusting = false; model.flush() }.bold()
             }
             .font(.subheadline)

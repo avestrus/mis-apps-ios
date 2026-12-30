@@ -22,7 +22,7 @@ struct Library: Codable, Hashable {
     var defaultCalendar = ""
     var use24h = true
     /// Horas que abarca la línea temporal; más de 24 significa que sigue en la madrugada siguiente.
-    var timelineStart = 8
+    var timelineStart = 7
     var timelineEnd = 24
     var looks: [String: EventLook] = [:]
     /// Eventos marcados como hechos (identificador de la aparición → fecha).

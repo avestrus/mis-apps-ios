@@ -164,6 +164,9 @@ struct ScreenLayout: Codable, Hashable {
     var railTop = 0.0
     var railBottom = 0.0
     var railShift = 0.0
+
+    static let closedDefault = ScreenLayout(top: -47, side: 20, split: 0.5835, dayTop: 14, railTop: -34, railBottom: -15.4, railShift: 4.9)
+    static let openDefault = ScreenLayout(top: 8, side: 27.3, split: 0.5592, dayTop: 25.5, railTop: -30.8, railBottom: -11.5, railShift: 4.7)
 }
 
 // MARK: - Estilo
@@ -214,8 +217,8 @@ struct CalendarStyle: Codable, Hashable, Identifiable {
     var padding = 14.0
 
     // Pantalla de la app, con valores propios para el iPhone cerrado y abierto.
-    var closed = ScreenLayout()
-    var open = ScreenLayout()
+    var closed = ScreenLayout.closedDefault
+    var open = ScreenLayout.openDefault
 
     var dayViewClosed = ClosedDayView.cards
     var dayViewOpen = OpenDayView.hours
@@ -269,6 +272,20 @@ struct CalendarStyle: Codable, Hashable, Identifiable {
         var s = CalendarStyle()
         s.id = UUID(uuidString: "00000000-0000-4000-8000-000000000001")!
         s.name = "App"
+        s.darkPalette = Theme.named("Claro")
+        s.backgroundKind = .gradient
+        s.gradientAngle = 193.7
+        s.fontKind = .rounded
+        s.titleWeight = 7
+        s.titleScale = 2
+        s.weekdayScale = 1.497
+        s.numberScale = 1.008
+        s.eventScale = 0.805
+        s.railMode = .structured
+        s.railFullDay = false
+        s.railIconSize = 30.1
+        s.railLineWidth = 2.2
+        s.railTextScale = 0.938
         return s
     }
     static var widgetDefault: CalendarStyle {

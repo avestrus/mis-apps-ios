@@ -1,7 +1,6 @@
 mes -demo -AppleLanguages (es) -AppleLocale es_ES
 abierto -demo -screen abierto -AppleLanguages (es) -AppleLocale es_ES
 margenes -demo -screen margenes -AppleLanguages (es) -AppleLocale es_ES
-margenes2 -demo -screen margenes -AppleLanguages (es) -AppleLocale es_ES
 xl -demo -screen xl -AppleLanguages (es) -AppleLocale es_ES
 widgets -demo -screen widgets -AppleLanguages (es) -AppleLocale es_ES
 estilo -demo -screen estilo -AppleLanguages (es) -AppleLocale es_ES
