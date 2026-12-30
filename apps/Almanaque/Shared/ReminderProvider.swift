@@ -34,9 +34,14 @@ extension EventProvider {
     /// Los que tienen fecha dentro del intervalo, para el calendario.
     static func reminders(from: Date, to: Date, library: Library) -> [CalEvent] {
         guard library.showReminders else { return [] }
-        return reminders(library, completedSince: from.addingTimeInterval(-60 * 86400))
-            .filter { $0.hasDate && $0.start < to && $0.lastDay >= Calendar.current.startOfDay(for: from) && (library.showCompleted || !$0.completed) }
-            .map { dress($0, library) }
+        let firstDay = Calendar.current.startOfDay(for: from)
+        var out: [CalEvent] = []
+        for r in reminders(library, completedSince: from.addingTimeInterval(-60 * 86400)) {
+            guard r.hasDate, r.start < to, r.lastDay >= firstDay else { continue }
+            if r.completed && !library.showCompleted { continue }
+            out.append(dress(r, library))
+        }
+        return out
     }
 
     static func convert(_ r: EKReminder) -> CalEvent {

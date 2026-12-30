@@ -40,9 +40,16 @@ struct DayTimeline: View {
 
     /// Los que se solapan se reparten en columnas.
     private var blocks: [Block] {
-        let all = timed.map { Block(event: $0, from: max(clock($0.start), Double(first)), to: min(clock($0.end), Double(last))) }
-            .filter { $0.from < Double(last) && $0.to >= $0.from && (clock($0.event.end) > Double(first) || $0.event.start == $0.event.end && $0.to >= Double(first)) }
-            .sorted { ($0.from, -$0.to) < ($1.from, -$1.to) }
+        let low = Double(first), high = Double(last)
+        var all: [Block] = []
+        for e in timed {
+            let start = clock(e.start), end = clock(e.end)
+            // Un recordatorio no dura nada: basta con que su hora esté dentro.
+            let inside = e.end > e.start ? end > low : start >= low
+            guard start < high, inside else { continue }
+            all.append(Block(event: e, from: max(start, low), to: max(min(end, high), max(start, low))))
+        }
+        all.sort { $0.from != $1.from ? $0.from < $1.from : $0.to > $1.to }
         var out: [Block] = [], group: [Block] = [], ends: [Double] = []
         func close() {
             out += group.map { var b = $0; b.columns = ends.count; return b }

@@ -124,8 +124,10 @@ struct ReminderEditor: View {
             priority = switch r.priority { case 0: 0; case 1...4: 1; case 5: 5; default: 9 }
             completed = r.isCompleted
             repeats = Repeat(r.recurrenceRules)
-            when = When(hasDate: item.hasDate, hasTime: item.hasDate && !item.allDay, date: item.hasDate ? item.start : day,
-                        alert: !item.hasDate || item.allDay || (r.alarms ?? []).contains { $0.absoluteDate != nil })
+            let timed = item.hasDate && !item.allDay
+            let alarms: [EKAlarm] = r.alarms ?? []
+            let hasAlert = alarms.contains { $0.absoluteDate != nil }
+            when = When(hasDate: item.hasDate, hasTime: timed, date: item.hasDate ? item.start : day, alert: !timed || hasAlert)
         } else if let item {
             title = item.title; notes = item.notes; completed = item.completed
             when = When(hasDate: item.hasDate, hasTime: item.hasDate && !item.allDay, date: item.hasDate ? item.start : day)
