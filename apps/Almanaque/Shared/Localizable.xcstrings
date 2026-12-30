@@ -1787,6 +1787,53 @@
     }
    }
   },
+  "Atenuar días de otros meses": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Atenua els dies d’altres mesos"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tage anderer Monate abblenden"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dim days from other months"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Atenuar días de otros meses"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Estomper les jours des autres mois"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Attenua i giorni di altri mesi"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esbater dias de outros meses"
+     }
+    }
+   }
+  },
   "Atenuar días pasados": {
    "extractionState": "manual",
    "localizations": {

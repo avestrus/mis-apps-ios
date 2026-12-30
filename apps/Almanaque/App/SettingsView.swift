@@ -316,6 +316,7 @@ struct StyleForm: View {
             Toggle("Resaltar domingos", isOn: $style.highlightSunday)
             Toggle("Resaltar festivos", isOn: $style.highlightHolidays)
             Toggle("Días de otros meses", isOn: $style.adjacentDays)
+            if style.adjacentDays { Toggle("Atenuar días de otros meses", isOn: $style.dimAdjacent) }
             Toggle("Número de semana", isOn: $style.weekNumbers)
             Toggle("Líneas de cuadrícula", isOn: $style.gridLines)
             Toggle("Atenuar días pasados", isOn: $style.dimPast)

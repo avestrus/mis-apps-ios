@@ -217,6 +217,7 @@ struct CalendarStyle: Codable, Hashable, Identifiable {
     var gridLines = false
     var weekNumbers = false
     var adjacentDays = true
+    var dimAdjacent = false
     var highlightSaturday = true
     var highlightSunday = true
     var highlightHolidays = true
