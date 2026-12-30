@@ -25,4 +25,12 @@ while read -r name args; do
   # El iPhone Duo tiene dos pantallas: 1 = exterior, 3 = interior.
   xcrun simctl io "$udid" screenshot --display=1 "$out/$app-$name.png"
   xcrun simctl io "$udid" screenshot --display=3 "$out/$app-$name-interior.png" || true
+  if xcrun simctl spawn "$udid" launchctl list | grep -q "$id"; then echo "$name: la app sigue abierta"; else echo "::warning::$name: la app se ha cerrado"; fi
 done < <(cat screenshots.txt 2>/dev/null || echo inicio)
+
+# Informes de fallo de la app, si los hay.
+for f in ~/Library/Logs/DiagnosticReports/"$app"*.ips; do
+  [ -f "$f" ] || continue
+  echo "== $f"
+  tail -n +2 "$f" | jq -r '.exception, .termination, .asi, (.lastExceptionBacktrace // .threads[.faultingThread // 0].frames)[0:25][]? | tostring' | cut -c1-300
+done

@@ -18,7 +18,7 @@ struct DemoScreen: View {
         case "abierto": opened()
         case "abierto2": opened().onAppear { structured() }
         case "cerrado2": MonthScreen().onAppear { structured() }
-        case "margenes": MonthScreen().onAppear { model.adjusting = true }
+        case "margenes", "margenes2": MonthScreen().onAppear { model.adjusting = true }
         default: MonthScreen()
         }
     }
@@ -26,7 +26,7 @@ struct DemoScreen: View {
     private func opened() -> some View {
         ZStack {
             Color.gray
-            MonthScreen().safeAreaPadding(.trailing, 95).frame(width: 951, height: 669).clipped().scaleEffect(0.48).frame(width: 456, height: 321)
+            MonthScreen().frame(width: 951, height: 669).clipped().scaleEffect(0.48).frame(width: 456, height: 321)
         }.ignoresSafeArea()
     }
 
