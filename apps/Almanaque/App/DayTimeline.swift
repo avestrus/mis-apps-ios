@@ -153,7 +153,7 @@ struct DayTimeline: View {
         return content
             .scaleEffect(lifted ? 1.04 : 1)
             .shadow(color: Color.black.opacity(lifted ? 0.3 : 0), radius: lifted ? 10 : 0, y: lifted ? 5 : 0)
-            .simultaneousGesture(HoldDrag { state, py in held(b, state, py, hourH, area) })
+            .gesture(HoldDrag { state, py in held(b, state, py, hourH, area) })
             .offset(x: x, y: y)
             .zIndex(lifted ? 1 : 0)
     }

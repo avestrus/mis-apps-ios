@@ -107,9 +107,19 @@ extension AppModel {
 struct HoldDrag: UIGestureRecognizerRepresentable {
     let action: (UIGestureRecognizer.State, Double) -> Void
 
+    /// Convive con la pulsación corta, pero no con los desplazamientos.
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        func gestureRecognizer(_ g: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
+            !(other is UIPanGestureRecognizer)
+        }
+    }
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> Coordinator { Coordinator() }
+
     func makeUIGestureRecognizer(context: Context) -> UILongPressGestureRecognizer {
         let g = UILongPressGestureRecognizer()
         g.minimumPressDuration = 0.35
+        g.delegate = context.coordinator
         return g
     }
 
