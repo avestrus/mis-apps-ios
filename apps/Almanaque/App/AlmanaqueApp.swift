@@ -15,6 +15,8 @@ final class AppModel {
     /// Cambia cuando hay que volver a leer la lista de recordatorios.
     var remindersVersion = 0
     var sheet: AppSheet?
+    /// Ventana que se ve bajo la fecha.
+    var page = DayPage.day
     /// Panel para mover los márgenes viendo el calendario.
     var adjusting = false
     @ObservationIgnored private var saveTask: Task<Void, Never>?
@@ -49,6 +51,8 @@ final class AppModel {
         selected = Calendar.current.startOfDay(for: day)
         month = Self.monthStart(day)
     }
+
+    func show(_ new: DayPage) { withAnimation(.snappy) { page = new } }
 
     func changed() {
         remindersVersion += 1
@@ -124,10 +128,10 @@ final class AppModel {
 }
 
 enum AppSheet: Identifiable {
-    case settings, search, routine(CalEvent?, onlyDay: Bool), reminders, edit(CalEvent?), new(Date), copy(CalEvent)
+    case settings, search, routine(CalEvent?, onlyDay: Bool), reminders, newReminder, edit(CalEvent?), new(Date), copy(CalEvent)
     var id: String {
         switch self {
-        case .settings: "settings"; case .search: "search"; case .routine(let e, _): "routine" + (e?.id ?? ""); case .reminders: "reminders"
+        case .settings: "settings"; case .search: "search"; case .routine(let e, _): "routine" + (e?.id ?? ""); case .reminders: "reminders"; case .newReminder: "newReminder"
         case .edit(let e): "edit" + (e?.id ?? ""); case .copy(let e): "copy" + e.id
         case .new(let d): "new\(d.timeIntervalSince1970)"
         }

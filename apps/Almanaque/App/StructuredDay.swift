@@ -1,12 +1,12 @@
 import SwiftUI
 
 /// Vista del día inspirada en Structured: cápsulas unidas por una línea, huecos libres y eventos que se marcan como hechos.
-struct StructuredDay: View {
+struct StructuredDay<Actions: View>: View {
     @Environment(AppModel.self) private var model
     let style: CalendarStyle
     let palette: Palette
-    /// Título del día y botones de crear, para el iPhone cerrado.
-    let showsActions: Bool
+    /// Botones de crear, al final de la lista.
+    @ViewBuilder let actions: () -> Actions
 
     private enum Item: Identifiable {
         case edge(Int, start: Bool)
@@ -50,7 +50,6 @@ struct StructuredDay: View {
         let list = items(clock)
         let allDay = model.eventsOn(model.selected).filter(\.allDay)
         VStack(alignment: .leading, spacing: 8) {
-            if showsActions { header }
             UnplacedNote(style: style, palette: palette)
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
@@ -64,30 +63,13 @@ struct StructuredDay: View {
                             }
                         }
                     }
+                    actions().padding(.top, 8)
                 }
                 .padding(.bottom, 14)
             }
             .scrollIndicators(.hidden)
         }
         .foregroundStyle(palette.text.color)
-    }
-
-    private var header: some View {
-        HStack(spacing: 14) {
-            Text(Fmt.string(model.selected, "EEEdMMM").prefix(1).uppercased() + Fmt.string(model.selected, "EEEdMMM").dropFirst())
-                .font(style.font(17 * style.titleScale, 6)).lineLimit(1).minimumScaleFactor(0.6)
-            Spacer(minLength: 0)
-            Button { model.sheet = .reminders } label: { Image(systemName: "checklist").frame(width: 36, height: 36).background(palette.card.color, in: Circle()) }
-                .accessibilityLabel("Recordatorios")
-            Button { model.sheet = .routine(nil, onlyDay: false) } label: { Image(systemName: "calendar.day.timeline.left").frame(width: 36, height: 36).background(palette.card.color, in: Circle()) }
-                .accessibilityLabel("Plantilla del día")
-            Button { model.sheet = .edit(nil) } label: {
-                Image(systemName: "plus").fontWeight(.bold).foregroundStyle(palette.selectionText.color).frame(width: 36, height: 36).background(palette.selection.color, in: Circle())
-            }
-            .accessibilityLabel("Nuevo evento")
-        }
-        .buttonStyle(.plain)
-        .disabled(!model.authorized)
     }
 
     private func allDayRow(_ e: CalEvent) -> some View {

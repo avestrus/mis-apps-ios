@@ -51,6 +51,10 @@ struct DayRail: View {
             let isToday = Calendar.current.isDateInToday(model.selected)
 
             ZStack(alignment: .topLeading) {
+                Color.clear.frame(height: max(0, geo.size.height - top)).contentShape(Rectangle())
+                    .onTapGesture { model.show(.day) }
+                    .offset(y: top)
+                    .accessibilityHidden(true)
                 TimelineView(.everyMinute) { t in
                     let now = isToday ? min(max((clock.hour(t.date) - from) / (to - from), 0), 1) : nil
                     ZStack(alignment: .topLeading) {
@@ -129,7 +133,10 @@ struct DayRail: View {
                     .offset(x: axis + icon / 2 + 4)
             }
             Group {
-                if stop.events.count == 1 {
+                if model.page != .day {
+                    // La primera pulsación enseña el día; la siguiente abre el evento.
+                    Button { model.show(.day) } label: { badge(stop, icon) }
+                } else if stop.events.count == 1 {
                     Button { model.sheet = .edit(e) } label: { badge(stop, icon) }
                 } else {
                     Menu {
