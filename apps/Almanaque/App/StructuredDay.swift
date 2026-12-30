@@ -76,6 +76,8 @@ struct StructuredDay: View {
             Text(Fmt.string(model.selected, "EEEdMMM").prefix(1).uppercased() + Fmt.string(model.selected, "EEEdMMM").dropFirst())
                 .font(style.font(17 * style.titleScale, 6)).lineLimit(1).minimumScaleFactor(0.6)
             Spacer(minLength: 0)
+            Button { model.sheet = .reminders } label: { Image(systemName: "checklist").frame(width: 36, height: 36).background(palette.card.color, in: Circle()) }
+                .accessibilityLabel("Recordatorios")
             Button { model.sheet = .templates } label: { Image(systemName: "list.bullet.rectangle.portrait").frame(width: 36, height: 36).background(palette.card.color, in: Circle()) }
                 .accessibilityLabel("Plantillas")
             Button { model.sheet = .edit(nil) } label: {
@@ -92,9 +94,9 @@ struct StructuredDay: View {
             HStack(spacing: 8) {
                 Image(systemName: e.symbol).foregroundStyle(.white).font(.system(size: size * 0.75, weight: .semibold))
                     .frame(width: size * 1.7, height: size * 1.7).background(e.color.color, in: Circle())
-                Text(e.title).font(style.font(size, max(4, style.eventWeight))).lineLimit(1)
+                Text(e.title).strikethrough(model.isDone(e)).font(style.font(size, max(4, style.eventWeight))).lineLimit(1)
                 Spacer(minLength: 4)
-                Text("Todo el día").font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color)
+                Text(e.isReminder ? "Recordatorio" : "Todo el día").font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color)
             }
             .padding(6).padding(.trailing, 6)
             .background(e.color.color.opacity(0.22), in: Capsule())
@@ -158,10 +160,11 @@ struct StructuredDay: View {
                 .frame(width: pill, height: min(size * 10, max(pill, hours * size * 2.8)))
             Button { model.sheet = .edit(e) } label: {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("\(Fmt.time(e.start, model.library)) – \(Fmt.time(e.end, model.library)) (\(length(hours)))")
+                    Text(Fmt.span(e, model.library) + (hours > 0 ? " (\(length(hours)))" : ""))
                         .font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color).lineLimit(1).minimumScaleFactor(0.7)
                     Text(e.title.isEmpty ? "Sin título" : e.title).font(style.font(size * 1.1, max(5, style.eventWeight))).lineLimit(2)
                         .strikethrough(done).opacity(done ? 0.55 : 1)
+                    if !e.notes.isEmpty { Text(e.notes).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color).lineLimit(2) }
                     if !e.location.isEmpty { Text(e.location).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color).lineLimit(1) }
                     if running { Text("Quedan \(length(e.end.timeIntervalSince(now) / 3600))").font(style.font(size * 0.8, 5)).foregroundStyle(e.color.color) }
                     if overlaps { Label("Coincide con otro evento", systemImage: "exclamationmark.triangle").font(style.font(size * 0.75, 4)).foregroundStyle(palette.holiday.color) }

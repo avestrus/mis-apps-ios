@@ -66,8 +66,13 @@ struct MonthScreen: View {
             case .settings: SettingsView()
             case .search: SearchView()
             case .templates: TemplatesView(day: model.selected)
-            case .edit(let e): EventEditor(event: e, day: model.selected)
-            case .new(let start): EventEditor(event: nil, day: model.selected, startAt: start)
+            case .edit(let e): if let e {
+                    if e.isReminder { ReminderEditor(item: e, day: model.selected) } else { EventEditor(event: e, day: model.selected) }
+                } else {
+                    NewItemView(day: model.selected)
+                }
+            case .reminders: RemindersView()
+            case .new(let start): NewItemView(day: model.selected, startAt: start)
             case .copy(let e): CopyView(event: e)
             }
         }
@@ -157,15 +162,20 @@ struct DayPanel: View {
                     Button { model.sheet = .edit(event) } label: { row(event, size) }
                         .buttonStyle(.plain)
                         .contextMenu {
-                            Button("Copiar a otros días", systemImage: "doc.on.doc") { model.sheet = .copy(event) }
-                            Button("Guardar como plantilla", systemImage: "square.and.arrow.down") { saveTemplate(event) }
+                            if !event.isReminder {
+                                Button("Copiar a otros días", systemImage: "doc.on.doc") { model.sheet = .copy(event) }
+                                Button("Guardar como plantilla", systemImage: "square.and.arrow.down") { saveTemplate(event) }
+                            }
                             Button("Eliminar", systemImage: "trash", role: .destructive) { deleting = event }
                         }
                 }
                 HStack(spacing: 6) {
                     Button { model.sheet = .edit(nil) } label: {
-                        card { Label("Nuevo evento", systemImage: "plus").font(style.font(size, 4)).frame(maxWidth: .infinity, alignment: .leading) }
+                        card { Label("Nuevo", systemImage: "plus").font(style.font(size, 4)).frame(maxWidth: .infinity, alignment: .leading) }
                     }
+                    Button { model.sheet = .reminders } label: {
+                        card { Image(systemName: "checklist").font(.system(size: size)) }
+                    }.accessibilityLabel("Recordatorios")
                     Button { model.sheet = .templates } label: {
                         card { Image(systemName: "list.bullet.rectangle.portrait").font(.system(size: size)) }
                     }.accessibilityLabel("Plantillas")
@@ -179,7 +189,7 @@ struct DayPanel: View {
         .scrollIndicators(.hidden)
         .confirmationDialog("¿Eliminar «\(deleting?.title ?? "")»?", isPresented: Binding(get: { deleting != nil }, set: { if !$0 { deleting = nil } }),
                             titleVisibility: .visible, presenting: deleting) { event in
-            Button("Eliminar este evento", role: .destructive) { model.delete(event, future: false) }
+            Button(event.isReminder ? "Eliminar recordatorio" : "Eliminar este evento", role: .destructive) { model.delete(event, future: false) }
             if EventProvider.original(of: event)?.hasRecurrenceRules == true {
                 Button("Eliminar este y los siguientes", role: .destructive) { model.delete(event, future: true) }
             }
@@ -203,15 +213,24 @@ struct DayPanel: View {
                 VStack(alignment: .leading, spacing: 2) {
                     if e.allDay { Text("Todo el día").font(style.font(size * 0.8, 4)) } else {
                         Text(Fmt.time(e.start, model.library)).font(style.font(size, 5))
-                        Text(Fmt.time(e.end, model.library)).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color)
+                        if e.end > e.start { Text(Fmt.time(e.end, model.library)).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color) }
                     }
                 }.frame(width: size * 4.6, alignment: .leading)
                 Capsule().fill(e.color.color).frame(width: 3)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(e.title.isEmpty ? "Sin título" : e.title).font(style.font(size, max(style.eventWeight, 4)))
+                    Text(e.title.isEmpty ? "Sin título" : e.title).font(style.font(size, max(style.eventWeight, 4))).strikethrough(e.completed)
+                    if !e.notes.isEmpty { Text(e.notes).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color).lineLimit(2) }
                     if !e.location.isEmpty { Text(e.location).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color).lineLimit(1) }
                 }
                 Spacer(minLength: 0)
+                if e.isReminder {
+                    Button { withAnimation { model.toggleDone(e) } } label: {
+                        Image(systemName: e.completed ? "checkmark.circle.fill" : "circle").font(.system(size: size * 1.5)).foregroundStyle(e.color.color)
+                            .padding(.horizontal, 4).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(e.completed ? "Marcar como pendiente" : "Marcar como hecho")
+                }
             }.fixedSize(horizontal: false, vertical: true)
         }
         .contentShape(Rectangle())

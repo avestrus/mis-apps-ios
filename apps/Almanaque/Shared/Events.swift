@@ -13,6 +13,11 @@ struct CalEvent: Identifiable, Hashable {
     var location: String
     var isHoliday: Bool
     var symbol = "calendar"
+    var isReminder = false
+    var completed = false
+    var notes = ""
+    /// Falso en los recordatorios sin fecha, que no salen en el calendario.
+    var hasDate = true
 
     var id: String { "\(eventID)-\(start.timeIntervalSince1970)" }
 
@@ -34,14 +39,18 @@ enum EventProvider {
     }
 
     static func events(from: Date, to: Date, library: Library) -> [CalEvent] {
-        if isDemo { return demoEvents().filter { $0.end > from && $0.start < to }.map { dress($0, library) } }
+        let tasks = reminders(from: from, to: to, library: library)
+        if isDemo { return (demoEvents().filter { $0.end > from && $0.start < to }.map { dress($0, library) } + tasks).sorted(by: order) }
+        return (calendarEvents(from: from, to: to, library: library) + tasks).sorted(by: order)
+    }
+
+    private static func calendarEvents(from: Date, to: Date, library: Library) -> [CalEvent] {
         guard authorized else { return [] }
         let calendars = store.calendars(for: .event).filter { !library.hiddenCalendars.contains($0.calendarIdentifier) }
         guard !calendars.isEmpty else { return [] }
         let holidays = Set(calendars.filter { isHolidayCalendar($0, library) }.map(\.calendarIdentifier))
         return store.events(matching: store.predicateForEvents(withStart: from, end: to, calendars: calendars))
             .map { dress(convert($0, holidays: holidays), library) }
-            .sorted(by: order)
     }
 
     static func convert(_ e: EKEvent, holidays: Set<String>) -> CalEvent {
@@ -56,6 +65,7 @@ enum EventProvider {
         var e = event
         let look = library.looks[EventIcon.key(e.title)]
         e.symbol = look.flatMap { $0.symbol.isEmpty ? nil : $0.symbol } ?? EventIcon.automatic(e.title, holiday: e.isHoliday)
+        if e.isReminder && e.symbol == "calendar" { e.symbol = "checklist" }
         if let color = look?.color { e.color = color }
         return e
     }
@@ -67,6 +77,7 @@ enum EventProvider {
 
     /// Recupera el evento original; en los repetidos, la aparición concreta.
     static func original(of event: CalEvent) -> EKEvent? {
+        guard !event.isReminder else { return nil }
         let p = store.predicateForEvents(withStart: event.start.addingTimeInterval(-1), end: max(event.end, event.start.addingTimeInterval(1)), calendars: nil)
         return store.events(matching: p).first { $0.eventIdentifier == event.eventID && $0.startDate == event.start }
             ?? store.event(withIdentifier: event.eventID)
@@ -116,6 +127,10 @@ enum Fmt {
         f.locale = Locale(identifier: library.use24h ? "es_ES" : "en_US")
         f.dateFormat = library.use24h ? "HH:mm" : "h:mm a"
         return f.string(from: date)
+    }
+    /// «10:00 – 11:00», o solo la hora si no dura nada.
+    static func span(_ e: CalEvent, _ library: Library) -> String {
+        e.end <= e.start ? time(e.start, library) : "\(time(e.start, library)) – \(time(e.end, library))"
     }
     static func link(_ day: Date) -> URL { URL(string: "almanaque://day/\(Int(day.timeIntervalSince1970))")! }
 }

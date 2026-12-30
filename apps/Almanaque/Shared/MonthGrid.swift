@@ -177,7 +177,7 @@ struct WeekRow: View {
     }
 
     private func isFaded(_ s: Segment) -> Bool {
-        (ctx.style.dimPast && s.event.end < ctx.today)
+        s.event.completed || (ctx.style.dimPast && s.event.end < ctx.today)
             || (s.from...s.to).allSatisfy { !cal.isDate(days[$0], equalTo: month, toGranularity: .month) }
     }
 

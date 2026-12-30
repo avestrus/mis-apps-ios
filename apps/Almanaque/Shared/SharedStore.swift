@@ -21,6 +21,9 @@ struct Library: Codable, Hashable {
     var holidayCalendars: [String] = []
     var defaultCalendar = ""
     var use24h = true
+    var showReminders = true
+    var showCompleted = true
+    var defaultList = ""
     /// Horas que abarca la línea temporal; más de 24 significa que sigue en la madrugada siguiente.
     var timelineStart = 7
     var timelineEnd = 24

@@ -11,6 +11,9 @@ final class AppModel {
     var month: Date? = AppModel.monthStart(Date())
     var events: [CalEvent] = []
     var authorized = EventProvider.authorized
+    var remindersAuthorized = EventProvider.remindersAuthorized
+    /// Cambia cuando hay que volver a leer la lista de recordatorios.
+    var remindersVersion = 0
     var sheet: AppSheet?
     /// Panel para mover los márgenes viendo el calendario.
     var adjusting = false
@@ -22,6 +25,10 @@ final class AppModel {
     func requestAccess() async {
         if !EventProvider.authorized { _ = try? await EventProvider.store.requestFullAccessToEvents() }
         authorized = EventProvider.authorized
+        reload()
+        if !EventProvider.remindersAuthorized { _ = try? await EventProvider.store.requestFullAccessToReminders() }
+        remindersAuthorized = EventProvider.remindersAuthorized
+        remindersVersion += 1
         reload()
         WidgetCenter.shared.reloadAllTimelines()
     }
@@ -44,6 +51,7 @@ final class AppModel {
     }
 
     func changed() {
+        remindersVersion += 1
         reload()
         WidgetCenter.shared.reloadAllTimelines()
     }
@@ -66,9 +74,16 @@ final class AppModel {
 
     func eventsOn(_ day: Date) -> [CalEvent] { events.filter { $0.covers(day) } }
 
-    func isDone(_ e: CalEvent) -> Bool { library.done[e.id] != nil }
+    func isDone(_ e: CalEvent) -> Bool { e.isReminder ? e.completed : library.done[e.id] != nil }
 
     func toggleDone(_ e: CalEvent) {
+        if e.isReminder {
+            guard let r = EventProvider.originalReminder(of: e) else { return }
+            r.isCompleted.toggle()
+            try? EventProvider.store.save(r, commit: true)
+            changed()
+            return
+        }
         if library.done.removeValue(forKey: e.id) == nil { library.done[e.id] = e.start }
         // Las marcas antiguas no hacen falta.
         let limit = Date().addingTimeInterval(-60 * 86400)
@@ -83,6 +98,11 @@ final class AppModel {
     }
 
     func delete(_ event: CalEvent, future: Bool) {
+        if let r = EventProvider.originalReminder(of: event) {
+            try? EventProvider.store.remove(r, commit: true)
+            changed()
+            return
+        }
         guard let e = EventProvider.original(of: event) else { return }
         try? EventProvider.store.remove(e, span: future ? .futureEvents : .thisEvent)
         changed()
@@ -102,6 +122,12 @@ final class AppModel {
         return ok
     }
 
+    func reminderList() -> EKCalendar? {
+        guard remindersAuthorized else { return nil }
+        if !library.defaultList.isEmpty, let c = EventProvider.store.calendar(withIdentifier: library.defaultList), c.allowsContentModifications { return c }
+        return EventProvider.store.defaultCalendarForNewReminders()
+    }
+
     func writableCalendar(_ id: String) -> EKCalendar? {
         for candidate in [id, library.defaultCalendar] where !candidate.isEmpty {
             if let c = EventProvider.store.calendar(withIdentifier: candidate), c.allowsContentModifications { return c }
@@ -111,10 +137,10 @@ final class AppModel {
 }
 
 enum AppSheet: Identifiable {
-    case settings, search, templates, edit(CalEvent?), new(Date), copy(CalEvent)
+    case settings, search, templates, reminders, edit(CalEvent?), new(Date), copy(CalEvent)
     var id: String {
         switch self {
-        case .settings: "settings"; case .search: "search"; case .templates: "templates"
+        case .settings: "settings"; case .search: "search"; case .templates: "templates"; case .reminders: "reminders"
         case .edit(let e): "edit" + (e?.id ?? ""); case .copy(let e): "copy" + e.id
         case .new(let d): "new\(d.timeIntervalSince1970)"
         }
@@ -139,7 +165,7 @@ struct AlmanaqueApp: App {
                 .task { await model.requestAccess() }
                 .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged).receive(on: RunLoop.main)) { _ in model.changed() }
                 .onChange(of: phase) { _, new in
-                    if new == .active { model.authorized = EventProvider.authorized; model.reload() } else { model.flush() }
+                    if new == .active { model.authorized = EventProvider.authorized; model.remindersAuthorized = EventProvider.remindersAuthorized; model.reload() } else { model.flush() }
                 }
                 .onOpenURL { url in
                     if url.host() == "day", let t = Double(url.lastPathComponent) {

@@ -10,6 +10,8 @@ struct DemoScreen: View {
         switch name {
         case "estilo": NavigationStack { StyleEditor(id: model.library.widgetStyleID) }
         case "ajustes": SettingsView()
+        case "recordatorios": RemindersView()
+        case "recordatorio": NewItemView(day: model.selected, reminder: true)
         case "xl": page { three(.widgetDefault, 0) }
         case "xl2": page { three(custom("Aurora", .gradient, .rounded, .circle), 1) }
         case "xl3": page { three(custom("Crema", .solid, .serif, .square), 2) }

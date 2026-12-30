@@ -272,7 +272,6 @@ struct CalendarStyle: Codable, Hashable, Identifiable {
         var s = CalendarStyle()
         s.id = UUID(uuidString: "00000000-0000-4000-8000-000000000001")!
         s.name = "App"
-        s.darkPalette = Theme.named("Claro")
         s.backgroundKind = .gradient
         s.gradientAngle = 193.7
         s.fontKind = .rounded

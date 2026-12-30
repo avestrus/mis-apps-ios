@@ -30,6 +30,7 @@ struct EventEditor: View {
     let event: CalEvent?
     let day: Date
     var startAt: Date? = nil
+    var kind: Binding<Bool>? = nil
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
 
@@ -53,6 +54,7 @@ struct EventEditor: View {
     @State private var error: String?
     @State private var loadedRepeat = Repeat.never
     @State private var loadedUntil: Date?
+    @State private var loadedDates: (start: Date, end: Date, allDay: Bool)?
     @FocusState private var titleFocused: Bool
 
     private static let alarmOptions: [(Int, String)] = [
@@ -78,7 +80,7 @@ struct EventEditor: View {
                     }
                     Section {
                         Toggle("Todo el día", isOn: $allDay)
-                        DatePicker("Empieza", selection: $start, displayedComponents: allDay ? .date : [.date, .hourAndMinute])
+                        DatePicker("Empieza", selection: movedStart, displayedComponents: allDay ? .date : [.date, .hourAndMinute])
                         DatePicker("Termina", selection: $end, in: start..., displayedComponents: allDay ? .date : [.date, .hourAndMinute])
                         Picker("Repetir", selection: $repeats) {
                             ForEach(Repeat.allCases.filter { $0 != .custom || loadedRepeat == .custom }) { Text($0.label).tag($0) }
@@ -131,6 +133,7 @@ struct EventEditor: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancelar") { dismiss() } }
+                if let kind { ToolbarItem(placement: .principal) { KindPicker(reminder: kind) } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Guardar") { if original?.hasRecurrenceRules == true { askSave = true } else { save(.thisEvent) } }
                         .disabled(readOnly || title.trimmingCharacters(in: .whitespaces).isEmpty)
@@ -148,7 +151,14 @@ struct EventEditor: View {
         }
         .onAppear(perform: load)
         .onChange(of: look) { if let event { model.setLook(look, for: event.title) } }
-        .onChange(of: start) { old, new in end = end.addingTimeInterval(new.timeIntervalSince(old)) }
+    }
+
+    /// Al mover el inicio a mano se mantiene la duración. Cargar un evento no pasa por aquí, así que no altera sus horas.
+    private var movedStart: Binding<Date> {
+        Binding(get: { start }, set: { new in
+            end = end.addingTimeInterval(new.timeIntervalSince(start))
+            start = new
+        })
     }
 
     private var calendarColor: Color {
@@ -170,6 +180,7 @@ struct EventEditor: View {
             allDay = e.isAllDay
             start = e.startDate
             end = e.endDate
+            loadedDates = (start, end, allDay)
             calendarID = e.calendar?.calendarIdentifier ?? ""
             location = e.location ?? ""
             url = e.url?.absoluteString ?? ""
@@ -193,7 +204,7 @@ struct EventEditor: View {
                     EventProvider.events(from: Date().addingTimeInterval(-200 * 86400), to: Date(), library: library)
                 }.value
                 var seen = Set<String>()
-                suggestions = past.reversed().filter { !$0.isHoliday && seen.insert($0.title).inserted }
+                suggestions = past.reversed().filter { !$0.isHoliday && !$0.isReminder && seen.insert($0.title).inserted }
             }
         }
     }
@@ -206,15 +217,18 @@ struct EventEditor: View {
         if calendars.contains(where: { $0.calendarIdentifier == s.calendarID }) { calendarID = s.calendarID }
         let length = s.end.timeIntervalSince(s.start)
         if !s.allDay { start = cal.date(bySettingHour: cal.component(.hour, from: s.start), minute: cal.component(.minute, from: s.start), second: 0, of: start) ?? start }
-        DispatchQueue.main.async { end = start.addingTimeInterval(length) }
+        end = start.addingTimeInterval(length)
     }
 
     private func save(_ span: EKSpan) {
         let e = original ?? EKEvent(eventStore: EventProvider.store)
         e.title = title
-        e.isAllDay = allDay
-        e.startDate = start
-        e.endDate = max(start, end)
+        // Las fechas solo se escriben si han cambiado.
+        if loadedDates.map({ $0 != (start, end, allDay) }) ?? true {
+            e.isAllDay = allDay
+            e.startDate = start
+            e.endDate = max(start, end)
+        }
         if let c = EventProvider.store.calendar(withIdentifier: calendarID) { e.calendar = c }
         e.location = location.isEmpty ? nil : location
         e.url = url.isEmpty ? nil : URL(string: url)

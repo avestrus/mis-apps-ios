@@ -7,8 +7,8 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "1.3"
-    CURRENT_PROJECT_VERSION: "5"
+    MARKETING_VERSION: "1.4"
+    CURRENT_PROJECT_VERSION: "6"
     TARGETED_DEVICE_FAMILY: "1,2"
     CODE_SIGN_ENTITLEMENTS: Almanaque.entitlements
 targets:
@@ -31,6 +31,7 @@ targets:
           UIApplicationSupportsMultipleScenes: false
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationPortraitUpsideDown]
         NSCalendarsFullAccessUsageDescription: Almanaque muestra y edita los eventos de tus calendarios.
+        NSRemindersFullAccessUsageDescription: Almanaque muestra y edita tus recordatorios junto a los eventos.
         CFBundleURLTypes:
           - CFBundleURLName: com.avestrus.almanaque
             CFBundleURLSchemes: [almanaque]
@@ -50,5 +51,6 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         NSCalendarsFullAccessUsageDescription: Almanaque muestra los eventos de tus calendarios.
+        NSRemindersFullAccessUsageDescription: Almanaque muestra y edita tus recordatorios junto a los eventos.
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension

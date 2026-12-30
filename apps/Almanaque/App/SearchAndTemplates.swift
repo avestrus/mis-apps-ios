@@ -121,10 +121,11 @@ private struct TemplateEditor: View {
 struct CalendarPicker: View {
     let title: String
     @Binding var selection: String
+    var type = EKEntityType.event
     var body: some View {
         Picker(title, selection: $selection) {
             Text("Por defecto").tag("")
-            ForEach(EventProvider.store.calendars(for: .event).filter(\.allowsContentModifications), id: \.calendarIdentifier) { Text($0.title).tag($0.calendarIdentifier) }
+            ForEach(EventProvider.store.calendars(for: type).filter(\.allowsContentModifications), id: \.calendarIdentifier) { Text($0.title).tag($0.calendarIdentifier) }
         }
     }
 }

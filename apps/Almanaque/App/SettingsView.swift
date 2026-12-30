@@ -46,6 +46,12 @@ struct SettingsView: View {
                     Toggle("Formato de 24 horas", isOn: $model.library.use24h)
                 }
                 Section {
+                    Toggle("Mostrar en el calendario", isOn: $model.library.showReminders)
+                    if model.library.showReminders { Toggle("Mostrar los completados", isOn: $model.library.showCompleted) }
+                    NavigationLink("Listas visibles") { CalendarsView(type: .reminder) }
+                    CalendarPicker(title: "Lista para recordatorios nuevos", selection: $model.library.defaultList, type: .reminder)
+                } header: { Text("Recordatorios") } footer: { Text("Son los mismos de la app Recordatorios: lo que cambies aquí cambia también allí.") }
+                Section {
                     Picker("Empieza", selection: $model.library.timelineStart) { ForEach(0..<24, id: \.self) { Text(hour($0)).tag($0) } }
                     Picker("Termina", selection: $model.library.timelineEnd) {
                         ForEach((model.library.timelineStart + 1)...30, id: \.self) { Text(hour($0)).tag($0) }
@@ -54,6 +60,7 @@ struct SettingsView: View {
                 Section {
                     LabeledContent("Conexión con los widgets", value: SharedStore.isShared ? "Correcta" : "No disponible")
                     LabeledContent("Acceso a calendarios", value: model.authorized ? "Permitido" : "Denegado")
+                    LabeledContent("Acceso a recordatorios", value: model.remindersAuthorized ? "Permitido" : "Denegado")
                 } header: { Text("Estado") } footer: {
                     if !SharedStore.isShared { Text("Los widgets no recibirán tus estilos. Instala la app con SideStore conservando sus extensiones; dentro de LiveContainer no funcionan los widgets.") }
                 }
@@ -62,6 +69,7 @@ struct SettingsView: View {
             .toolbar { Button("Listo") { dismiss() } }
         }
         .onChange(of: model.library.hiddenCalendars) { model.reload() }
+        .onChange(of: [model.library.showReminders, model.library.showCompleted]) { model.reload() }
         .onChange(of: model.library.timelineStart) { _, start in model.library.timelineEnd = max(model.library.timelineEnd, start + 1) }
     }
 
@@ -76,10 +84,11 @@ struct SettingsView: View {
 }
 
 struct CalendarsView: View {
+    var type = EKEntityType.event
     @Environment(AppModel.self) private var model
 
     var body: some View {
-        let bySource = Dictionary(grouping: EventProvider.store.calendars(for: .event), by: { $0.source?.title ?? "Otros" })
+        let bySource = Dictionary(grouping: EventProvider.store.calendars(for: type), by: { $0.source?.title ?? "Otros" })
         List {
             ForEach(bySource.keys.sorted(), id: \.self) { source in
                 Section(source) {
@@ -94,21 +103,21 @@ struct CalendarsView: View {
                                 }
                             }
                             Spacer()
-                            Button {
+                            if type == .event { Button {
                                 if model.library.holidayCalendars.isEmpty {
                                     model.library.holidayCalendars = EventProvider.store.calendars(for: .event).filter { EventProvider.isHolidayCalendar($0, model.library) }.map(\.calendarIdentifier)
                                 }
                                 toggle(id, \.holidayCalendars)
                                 model.reload()
                             } label: { Image(systemName: holiday ? "star.fill" : "star").foregroundStyle(holiday ? .red : .secondary) }
-                                .accessibilityLabel("Marcar como festivos")
+                                .accessibilityLabel("Marcar como festivos") }
                         }.buttonStyle(.borderless)
                     }
                 }
             }
-            Section {} footer: { Text("La estrella marca los calendarios de festivos: sus días se resaltan. Las cuentas de iCloud, Google u Outlook se añaden en Ajustes del iPhone → Apps → Calendario.") }
+            if type == .event { Section {} footer: { Text("La estrella marca los calendarios de festivos: sus días se resaltan. Las cuentas de iCloud, Google u Outlook se añaden en Ajustes del iPhone → Apps → Calendario.") } }
         }
-        .navigationTitle("Calendarios")
+        .navigationTitle(type == .event ? "Calendarios" : "Listas")
     }
 
     private func toggle(_ id: String, _ key: WritableKeyPath<Library, [String]>) {

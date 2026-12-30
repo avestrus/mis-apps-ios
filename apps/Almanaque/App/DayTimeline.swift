@@ -41,7 +41,7 @@ struct DayTimeline: View {
     /// Los que se solapan se reparten en columnas.
     private var blocks: [Block] {
         let all = timed.map { Block(event: $0, from: max(clock($0.start), Double(first)), to: min(clock($0.end), Double(last))) }
-            .filter { $0.from < Double(last) && $0.to >= $0.from && clock($0.event.end) > Double(first) }
+            .filter { $0.from < Double(last) && $0.to >= $0.from && (clock($0.event.end) > Double(first) || $0.event.start == $0.event.end && $0.to >= Double(first)) }
             .sorted { ($0.from, -$0.to) < ($1.from, -$1.to) }
         var out: [Block] = [], group: [Block] = [], ends: [Double] = []
         func close() {
@@ -131,8 +131,9 @@ struct DayTimeline: View {
             HStack(alignment: .top, spacing: 7) {
                 e.color.color.frame(width: 4)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text(e.title.isEmpty ? "Sin título" : e.title).font(style.font(size, max(5, style.eventWeight)))
-                    Text("\(Fmt.time(e.start, model.library)) – \(Fmt.time(e.end, model.library))" + (e.location.isEmpty ? "" : " · " + e.location))
+                    (Text(e.isReminder ? "\(Image(systemName: e.completed ? "checkmark.circle.fill" : "circle")) " : "") + Text(e.title.isEmpty ? "Sin título" : e.title).strikethrough(e.completed))
+                        .font(style.font(size, max(5, style.eventWeight)))
+                    Text(Fmt.span(e, model.library) + (e.location.isEmpty ? "" : " · " + e.location))
                         .font(style.font(size * 0.8, 3)).opacity(0.75)
                 }
                 .lineLimit(1)
