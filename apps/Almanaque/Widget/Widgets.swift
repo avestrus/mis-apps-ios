@@ -1,4 +1,5 @@
 import AppIntents
+import EventKit
 import SwiftUI
 import WidgetKit
 
@@ -63,6 +64,45 @@ enum ScreenChoice: String, AppEnum {
     ]
 }
 
+/// Un calendario o una lista de recordatorios.
+struct CalendarEntity: AppEntity {
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Calendarios"
+    static let defaultQuery = CalendarQuery()
+    let id: String
+    let name: String
+    let detail: String
+    var displayRepresentation: DisplayRepresentation { DisplayRepresentation(title: "\(name)", subtitle: "\(detail)") }
+}
+
+struct CalendarQuery: EntityQuery {
+    private var all: [CalendarEntity] {
+        var out: [CalendarEntity] = []
+        if EventProvider.authorized {
+            out += EventProvider.store.calendars(for: .event).map { CalendarEntity(id: $0.calendarIdentifier, name: $0.title, detail: $0.source?.title ?? "") }
+        }
+        if EventProvider.remindersAuthorized {
+            out += EventProvider.store.calendars(for: .reminder).map { CalendarEntity(id: $0.calendarIdentifier, name: $0.title, detail: L("Recordatorios")) }
+        }
+        return out
+    }
+    func entities(for identifiers: [String]) async throws -> [CalendarEntity] { all.filter { identifiers.contains($0.id) } }
+    func suggestedEntities() async throws -> [CalendarEntity] { all }
+}
+
+extension Library {
+    /// Solo lo elegido en un widget, aunque en la app esté oculto. Sin elegir nada, lo mismo que en la app.
+    func showing(only chosen: [CalendarEntity]?) -> Library {
+        guard let chosen, !chosen.isEmpty else { return self }
+        let ids = Set(chosen.map(\.id))
+        let lists = EventProvider.store.calendars(for: .reminder).map(\.calendarIdentifier)
+        let calendars = EventProvider.store.calendars(for: .event).map(\.calendarIdentifier)
+        var copy = self
+        copy.hiddenCalendars = (calendars + lists).filter { !ids.contains($0) }
+        copy.showReminders = lists.contains { ids.contains($0) }
+        return copy
+    }
+}
+
 struct MetricEntity: AppEntity {
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Métrica"
     static let defaultQuery = MetricQuery()
@@ -90,6 +130,7 @@ struct MetricIntent: WidgetConfigurationIntent {
 
 struct ThreeMonthsIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Tres meses"
+    @Parameter(title: "Calendarios") var calendars: [CalendarEntity]?
     @Parameter(title: "Estilo") var style: StyleEntity?
     @Parameter(title: "Fondo transparente") var backdrop: BackdropEntity?
     @Parameter(title: "Pantalla", default: .automatic) var screen: ScreenChoice
@@ -100,6 +141,7 @@ struct ThreeMonthsIntent: WidgetConfigurationIntent {
 
 struct MonthIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Mes"
+    @Parameter(title: "Calendarios") var calendars: [CalendarEntity]?
     @Parameter(title: "Estilo") var style: StyleEntity?
     @Parameter(title: "Fondo transparente") var backdrop: BackdropEntity?
     @Parameter(title: "Pantalla", default: .automatic) var screen: ScreenChoice
@@ -108,6 +150,7 @@ struct MonthIntent: WidgetConfigurationIntent {
 
 struct AgendaIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Agenda"
+    @Parameter(title: "Calendarios") var calendars: [CalendarEntity]?
     @Parameter(title: "Estilo") var style: StyleEntity?
     @Parameter(title: "Fondo transparente") var backdrop: BackdropEntity?
     @Parameter(title: "Pantalla", default: .automatic) var screen: ScreenChoice
@@ -115,6 +158,7 @@ struct AgendaIntent: WidgetConfigurationIntent {
 
 struct WeekIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Semana"
+    @Parameter(title: "Calendarios") var calendars: [CalendarEntity]?
     @Parameter(title: "Estilo") var style: StyleEntity?
     @Parameter(title: "Fondo transparente") var backdrop: BackdropEntity?
     @Parameter(title: "Pantalla", default: .automatic) var screen: ScreenChoice
@@ -123,6 +167,8 @@ struct WeekIntent: WidgetConfigurationIntent {
 
 struct DayIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Día"
+    @Parameter(title: "Calendarios") var calendars: [CalendarEntity]?
+    @Parameter(title: "Mostrar mis actividades", default: true) var activities: Bool
     @Parameter(title: "Estilo") var style: StyleEntity?
     @Parameter(title: "Fondo transparente") var backdrop: BackdropEntity?
     @Parameter(title: "Pantalla", default: .automatic) var screen: ScreenChoice
@@ -132,11 +178,13 @@ protocol StyledIntent: WidgetConfigurationIntent {
     var style: StyleEntity? { get }
     var backdrop: BackdropEntity? { get }
     var screen: ScreenChoice { get }
+    var calendars: [CalendarEntity]? { get }
     /// El widget marca la hora actual y se redibuja a menudo.
     static var followsClock: Bool { get }
 }
 extension StyledIntent {
     static var followsClock: Bool { false }
+    var calendars: [CalendarEntity]? { nil }
     func background(_ library: Library) -> BackdropView? {
         library.backdrops.first { $0.id.uuidString == backdrop?.id }.map { BackdropView(backdrop: $0, side: ScreenSide(rawValue: screen.rawValue)) }
     }
@@ -168,7 +216,7 @@ struct Provider<I: StyledIntent>: AppIntentTimelineProvider {
         let cal = Calendar.current
         let from = cal.date(byAdding: .day, value: -7, to: MonthMath.add(-1, to: date))!
         let to = cal.date(byAdding: .day, value: 14, to: MonthMath.add(2, to: date))!
-        return Entry(date: date, intent: intent, library: library, events: EventProvider.events(from: from, to: to, library: library))
+        return Entry(date: date, intent: intent, library: library, events: EventProvider.events(from: from, to: to, library: library.showing(only: intent.calendars)))
     }
 
     func placeholder(in context: Context) -> Entry { Entry(date: Date(), intent: I(), library: .initial, events: []) }
@@ -292,10 +340,17 @@ struct WeekEntryView: View {
 struct DayEntryView: View {
     let entry: CalendarEntry<DayIntent>
     @Environment(\.widgetFamily) private var family
+
+    private var library: Library {
+        var copy = entry.library
+        if !entry.intent.activities { copy.routine.enabled = false }
+        return copy
+    }
+
     var body: some View {
         let s = entry.style
         Styled(style: s, backdrop: entry.intent.background(entry.library)) { palette in
-            DayBlockView(date: entry.date, library: entry.library, style: s, palette: palette, events: entry.events,
+            DayBlockView(date: entry.date, library: library, style: s, palette: palette, events: entry.events,
                          window: family == .systemLarge ? 10 : nil)
         }
         .widgetURL(Fmt.link(Calendar.current.startOfDay(for: entry.date)))
