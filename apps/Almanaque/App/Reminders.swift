@@ -20,7 +20,7 @@ struct KindPicker: View {
     @Binding var reminder: Bool
     var body: some View {
         Picker("Tipo", selection: $reminder) { Text("Evento").tag(false); Text("Recordatorio").tag(true) }
-            .pickerStyle(.segmented).frame(maxWidth: 230)
+            .pickerStyle(.segmented).listRowBackground(Color.clear).listRowInsets(EdgeInsets())
     }
 }
 
@@ -63,6 +63,7 @@ struct ReminderEditor: View {
     var body: some View {
         NavigationStack {
             Form {
+                if let kind { KindPicker(reminder: kind) }
                 if !model.remindersAuthorized { RemindersAccess() }
                 Section {
                     TextField("Título", text: $title).font(.title3).focused($titleFocused)
@@ -96,7 +97,6 @@ struct ReminderEditor: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancelar") { dismiss() } }
-                if let kind { ToolbarItem(placement: .principal) { KindPicker(reminder: kind) } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Guardar", action: save).disabled(!model.remindersAuthorized || title.trimmingCharacters(in: .whitespaces).isEmpty)
                 }

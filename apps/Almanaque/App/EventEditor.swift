@@ -69,6 +69,7 @@ struct EventEditor: View {
     var body: some View {
         NavigationStack {
             Form {
+                if let kind { KindPicker(reminder: kind) }
                 Group {
                     Section {
                         TextField("Título", text: $title).font(.title3).focused($titleFocused)
@@ -133,7 +134,6 @@ struct EventEditor: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button("Cancelar") { dismiss() } }
-                if let kind { ToolbarItem(placement: .principal) { KindPicker(reminder: kind) } }
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Guardar") { if original?.hasRecurrenceRules == true { askSave = true } else { save(.thisEvent) } }
                         .disabled(readOnly || title.trimmingCharacters(in: .whitespaces).isEmpty)
