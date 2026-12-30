@@ -12,7 +12,7 @@ extension EventProvider {
     private static func fetch(_ predicate: NSPredicate) -> [CalEvent] {
         let box = Box(), done = DispatchSemaphore(value: 0)
         store.fetchReminders(matching: predicate) { found in
-            box.items = (found ?? []).map(convert)
+            box.items = (found ?? []).map { convert($0) }
             done.signal()
         }
         return done.wait(timeout: .now() + 8) == .success ? box.items : []
