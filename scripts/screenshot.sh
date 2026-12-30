@@ -22,6 +22,14 @@ while read -r name args; do
   # shellcheck disable=SC2086
   xcrun simctl launch --terminate-running-process "$udid" "$id" $args
   sleep $espera; espera=5
+  # Una captura casi vacía pesa muy poco: se espera más y, si sigue así, se mira qué hace la app.
+  for intento in 1 2 3; do
+    xcrun simctl io "$udid" screenshot --display=1 "$out/prueba.png" 2>/dev/null
+    [ "$(stat -f %z "$out/prueba.png")" -lt 200000 ] || break
+    echo "$name: pantalla vacía, intento $intento"
+    if [ "$intento" = 3 ]; then sample "$app" 2 2>/dev/null | grep -A60 'Call graph' | cut -c1-200 || true; else sleep 12; fi
+  done
+  rm -f "$out/prueba.png"
   # El iPhone Duo tiene dos pantallas: 1 = exterior, 3 = interior.
   xcrun simctl io "$udid" screenshot --display=1 "$out/$app-$name.png"
   xcrun simctl io "$udid" screenshot --display=3 "$out/$app-$name-interior.png" || true

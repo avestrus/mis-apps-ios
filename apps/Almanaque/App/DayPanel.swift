@@ -53,14 +53,16 @@ struct DayPanel: View {
         VStack(alignment: .leading, spacing: 4) {
             header
             ScrollView(.horizontal) {
-                HStack(spacing: 0) {
-                    ForEach(DayPage.allCases) { page in
-                        content(page).containerRelativeFrame(.horizontal).id(page)
+                // Igual que los meses: la identidad debe ser la propia página para que arranque en la elegida.
+                LazyHStack(spacing: 0) {
+                    ForEach(DayPage.allCases, id: \.self) { page in
+                        content(page).containerRelativeFrame(.horizontal)
                     }
                 }
                 .scrollTargetLayout()
             }
             .scrollTargetBehavior(.paging)
+            .defaultScrollAnchor(.center, for: .initialOffset)
             .scrollPosition(id: Binding(get: { model.page }, set: { if let new = $0 { model.page = new } }))
             .scrollIndicators(.hidden)
             .clipped()

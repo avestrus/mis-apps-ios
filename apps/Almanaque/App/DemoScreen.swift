@@ -14,6 +14,7 @@ struct DemoScreen: View {
         case "plantilla": RoutineView(day: model.selected).onAppear { routine() }
         case "rutina": MonthScreen().onAppear { routine() }
         case "eventos": MonthScreen().onAppear { routine(); model.page = .events }
+        case "calendario": MonthScreen().task { try? await Task.sleep(for: .seconds(2)); model.show(.events) }
         case "pendientes": MonthScreen().onAppear { routine(); model.page = .reminders }
         case "rutina2": opened().onAppear { routine() }
         case "recordatorio": NewItemView(day: model.selected, reminder: true)
