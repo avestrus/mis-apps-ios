@@ -17,6 +17,9 @@ final class AppModel {
     var sheet: AppSheet?
     /// Ventana que se ve bajo la fecha.
     var page = DayPage.events
+    /// Hay un bloque levantado con el dedo.
+    var dragging = false
+    var notice: MoveNotice?
     /// Panel para mover los márgenes viendo el calendario.
     var adjusting = false
     @ObservationIgnored private var saveTask: Task<Void, Never>?
@@ -93,10 +96,11 @@ final class AppModel {
             changed()
             return
         }
-        if library.done.removeValue(forKey: e.id) == nil { library.done[e.id] = e.start }
-        // Las marcas antiguas no hacen falta.
-        let limit = Date().addingTimeInterval(-60 * 86400)
-        library.done = library.done.filter { $0.value > limit }
+        // El historial se conserva entero: servirá para las rachas y las métricas.
+        if library.done.removeValue(forKey: e.id) == nil {
+            library.done[e.id] = e.start
+            library.doneTitles[e.id] = e.title
+        } else { library.doneTitles[e.id] = nil }
     }
 
     func setLook(_ look: EventLook, for title: String) {

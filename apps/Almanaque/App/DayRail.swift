@@ -1,24 +1,5 @@
 import SwiftUI
 
-/// Convierte fechas en horas del día elegido (pasada la medianoche sigue en 24, 25…).
-struct DayClock {
-    let day: Date
-
-    func hour(_ d: Date) -> Double {
-        let cal = Calendar.current
-        let days = cal.dateComponents([.day], from: day, to: cal.startOfDay(for: d)).day ?? 0
-        let c = cal.dateComponents([.hour, .minute], from: d)
-        return Double(days * 24 + (c.hour ?? 0)) + Double(c.minute ?? 0) / 60
-    }
-
-    func date(_ hour: Double) -> Date {
-        let cal = Calendar.current
-        let minutes = Int((hour * 60).rounded())
-        let base = cal.date(byAdding: .day, value: minutes / 1440, to: day)!
-        return cal.date(bySettingHour: minutes % 1440 / 60, minute: minutes % 60, second: 0, of: base) ?? base
-    }
-}
-
 /// Resumen vertical del día, en la franja bajo la hora y la batería del iPhone Duo.
 struct DayRail: View {
     @Environment(AppModel.self) private var model
@@ -111,7 +92,7 @@ struct DayRail: View {
     }
 
     private func segment(_ s: Stop, _ now: Date?, _ icon: Double, _ axis: Double) -> some View {
-        let e = s.events[0], past = s.isPast(now), progress = s.progress(now)
+        let e = s.events[0], past = s.isPast(now) && s.events[0].completed, progress = s.progress(now)
         // Cabe entre el borde y el evento en curso, que es algo mayor.
         let right = axis - icon * 0.6 - 3
         let side = min(max(12, right - 2), icon * 0.75)

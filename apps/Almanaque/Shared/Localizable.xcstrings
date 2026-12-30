@@ -4466,6 +4466,53 @@
     }
    }
   },
+  "Deshacer": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Desfés"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Widerrufen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Undo"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Deshacer"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Annuler"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Annulla"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Desfazer"
+     }
+    }
+   }
+  },
   "Disposición": {
    "extractionState": "manual",
    "localizations": {
@@ -6201,6 +6248,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Este dia"
+     }
+    }
+   }
+  },
+  "Este evento no se puede mover": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aquest esdeveniment no es pot moure"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dieses Ereignis kann nicht verschoben werden"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "This event can’t be moved"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este evento no se puede mover"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cet événement ne peut pas être déplacé"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Questo evento non si può spostare"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este evento não pode ser movido"
      }
     }
    }
@@ -8034,6 +8128,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "A faixa por baixo da hora e da bateria. Se “Dia completo” estiver desligado, usa as horas da linha temporal."
+     }
+    }
+   }
+  },
+  "La semana actual con tus eventos.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La setmana actual amb els teus esdeveniments."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die aktuelle Woche mit deinen Ereignissen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "This week with your events."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La semana actual con tus eventos."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La semaine en cours avec vos événements."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La settimana in corso con i tuoi eventi."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A semana atual com os teus eventos."
      }
     }
    }
@@ -10153,6 +10294,53 @@
     }
    }
   },
+  "Movido a las %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mogut a les %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verschoben auf %@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Moved to %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Movido a las %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Déplacé à %@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Spostato alle %@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Movido para as %@"
+     }
+    }
+   }
+  },
   "Muy fina": {
    "extractionState": "manual",
    "localizations": {
@@ -11042,6 +11230,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Não foi possível importar o tipo de letra"
+     }
+    }
+   }
+  },
+  "No se ha podido mover": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No s’ha pogut moure"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verschieben nicht möglich"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Couldn’t move it"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No se ha podido mover"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Déplacement impossible"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Impossibile spostare"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não foi possível mover"
      }
     }
    }
@@ -13584,6 +13819,53 @@
     }
    }
   },
+  "Semana": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Setmana"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Woche"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Week"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semana"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semaine"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Settimana"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Semana"
+     }
+    }
+   }
+  },
   "Seminegrita": {
    "extractionState": "manual",
    "localizations": {
@@ -13960,49 +14242,49 @@
     }
    }
   },
-  "Solo existe en DUAL: no aparece en Calendario, en Recordatorios ni en los widgets.": {
+  "Solo existe en DUAL: no aparece en Calendario ni en Recordatorios. De los widgets, solo sale en el del día.": {
    "extractionState": "manual",
    "localizations": {
     "ca": {
      "stringUnit": {
       "state": "translated",
-      "value": "Només existeix a DUAL: no apareix a Calendari, a Recordatoris ni als ginys."
+      "value": "Només existeix a DUAL: no apareix a Calendari ni a Recordatoris. Dels ginys, només surt al del dia."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Existiert nur in DUAL: erscheint weder in Kalender noch in Erinnerungen oder Widgets."
+      "value": "Existiert nur in DUAL: erscheint weder in Kalender noch in Erinnerungen. Von den Widgets zeigt sie nur das Tages-Widget."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "It lives only in DUAL: it doesn’t appear in Calendar, Reminders or widgets."
+      "value": "It lives only in DUAL: it doesn’t appear in Calendar or Reminders. Of the widgets, only the Day one shows it."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Solo existe en DUAL: no aparece en Calendario, en Recordatorios ni en los widgets."
+      "value": "Solo existe en DUAL: no aparece en Calendario ni en Recordatorios. De los widgets, solo sale en el del día."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "N’existe que dans DUAL : n’apparaît ni dans Calendrier, ni dans Rappels, ni dans les widgets."
+      "value": "N’existe que dans DUAL : n’apparaît ni dans Calendrier ni dans Rappels. Parmi les widgets, seul celui du jour l’affiche."
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Esiste solo in DUAL: non appare in Calendario, in Promemoria né nei widget."
+      "value": "Esiste solo in DUAL: non appare in Calendario né in Promemoria. Tra i widget, la mostra solo quello del giorno."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Só existe no DUAL: não aparece no Calendário, nos Lembretes nem nos widgets."
+      "value": "Só existe no DUAL: não aparece no Calendário nem nos Lembretes. Dos widgets, só o do dia a mostra."
      }
     }
    }
@@ -15037,6 +15319,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "O teu dia"
+     }
+    }
+   }
+  },
+  "Tu día por horas, con eventos y actividades.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El teu dia per hores, amb esdeveniments i activitats."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Tag nach Stunden, mit Ereignissen und Aktivitäten."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your day by the hour, with events and activities."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu día por horas, con eventos y actividades."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Votre journée heure par heure, avec événements et activités."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La tua giornata ora per ora, con eventi e attività."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O teu dia hora a hora, com eventos e atividades."
      }
     }
    }

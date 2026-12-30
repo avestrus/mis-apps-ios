@@ -26,6 +26,17 @@ struct DemoScreen: View {
         case "xl2": page { three(custom("Aurora", .gradient, .rounded, .circle), 1) }
         case "xl3": page { three(custom("Crema", .solid, .serif, .square), 2) }
         case "widgets": page { widgets }
+        case "semana": page { VStack(spacing: 16) {
+            frame(.widgetDefault, 345, 160) { WeekBlock(date: Date(), style: .widgetDefault, palette: CalendarStyle.widgetDefault.palette, events: events, display: .titles) }
+            frame(.widgetDefault, 345, 360) { DayBlockView(date: Date(), library: demoLibrary, style: .widgetDefault, palette: CalendarStyle.widgetDefault.palette, events: events, window: 10) }
+        } }
+        case "dia": page { frame(.widgetDefault, 345, 560) { DayBlockView(date: Date(), library: demoLibrary, style: .widgetDefault, palette: CalendarStyle.widgetDefault.palette, events: events) } }
+        // Entrenar movido a mano y encima de Estudiar.
+        case "movido": MonthScreen().task {
+            routine(); hours(); model.page = .day
+            try? await Task.sleep(for: .seconds(2))
+            if let e = model.activities(model.selected).first(where: { $0.title == "Entrenar" }) { model.move(e, by: -60) }
+        }
         // Pantalla interior del Duo, reducida para que quepa en la exterior.
         case "abierto": opened()
         case "abierto2": opened().onAppear { structured() }
@@ -42,14 +53,18 @@ struct DemoScreen: View {
         }.ignoresSafeArea()
     }
 
-    private func routine() {
+    private func routine() { model.library.routine = sample }
+
+    private var demoLibrary: Library { var l = model.library; l.routine = sample; return l }
+
+    private var sample: Routine {
         func make(_ title: String, _ minutes: Int, _ i: Int, _ days: [Int] = Array(1...7), at: Int? = nil) -> Activity {
             Activity(title: title, minutes: minutes, look: EventLook(color: Activity.colors[i]), days: days, fixed: at)
         }
         var r = Routine()
         r.since = Calendar.current.startOfDay(for: Date()).addingTimeInterval(-7 * 86400)
         r.activities = [make("Trabajar", 420, 0), make("Estudiar", 180, 1), make("Entrenar", 90, 4), make("Leer", 45, 3, at: 23 * 60)]
-        model.library.routine = r
+        return r
     }
 
     /// Las pantallas anteriores pueden haber dejado guardada la vista «Ruta».

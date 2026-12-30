@@ -61,6 +61,7 @@ struct DayPanel: View {
                 .scrollTargetLayout()
             }
             .scrollTargetBehavior(.paging)
+            .scrollDisabled(model.dragging)
             .scrollPosition(id: Binding(get: { model.page }, set: { if let new = $0 { model.page = new } }))
             .scrollIndicators(.hidden)
             .clipped()
@@ -288,16 +289,5 @@ struct DayPanel: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .contentShape(Rectangle())
-    }
-}
-
-/// Medio panel: redondeado por fuera y casi recto junto al pliegue.
-struct DualShape: Shape {
-    let radius: Double
-    let leading: Bool
-    func path(in rect: CGRect) -> Path {
-        let r: CGFloat = min(CGFloat(radius), rect.height / 2), inner: CGFloat = min(3, r)
-        return UnevenRoundedRectangle(topLeadingRadius: leading ? r : inner, bottomLeadingRadius: leading ? r : inner,
-                                      bottomTrailingRadius: leading ? inner : r, topTrailingRadius: leading ? inner : r, style: .continuous).path(in: rect)
     }
 }

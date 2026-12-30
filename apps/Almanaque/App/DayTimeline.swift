@@ -8,14 +8,21 @@ struct DayTimeline: View {
     /// Con el iPhone cerrado marca lo que ya ha pasado y se abre en la hora actual.
     var closed = false
 
-    private struct Block: Identifiable {
-        let event: CalEvent
-        let from: Double
-        let to: Double
-        var column = 0
-        var columns = 1
-        var id: String { event.id }
+    private struct Drag {
+        let block: DayBlock
+        let startY: Double
+        var y: Double
+        /// Lo que se ha desplazado la lista sola durante el arrastre.
+        var scrolled = 0.0
     }
+
+    /// Posición de la lista; es una clase para no redibujar en cada paso.
+    private final class Offset { var y = 0.0 }
+
+    @State private var drag: Drag?
+    @State private var dropped = Date.distantPast
+    @State private var offset = Offset()
+    @State private var position = ScrollPosition()
 
     private var first: Int { model.library.timelineStart }
     private var last: Int { max(model.library.timelineEnd, first + 1) }
@@ -27,61 +34,10 @@ struct DayTimeline: View {
         return cal.date(bySettingHour: hour % 24, minute: 0, second: 0, of: day) ?? day
     }
 
-    /// Hora de reloj dentro del día elegido; pasada la medianoche sigue en 24, 25…
-    private func clock(_ d: Date) -> Double {
-        let cal = Calendar.current
-        let days = cal.dateComponents([.day], from: dayStart, to: cal.startOfDay(for: d)).day ?? 0
-        let c = cal.dateComponents([.hour, .minute], from: d)
-        return Double(days * 24 + (c.hour ?? 0)) + Double(c.minute ?? 0) / 60
-    }
+    private func clock(_ d: Date) -> Double { DayClock(day: dayStart).hour(d) }
 
-    private var timed: [CalEvent] {
-        let from = dayStart, to = max(date(at: last), date(at: 24))
-        return (model.events + model.activities(model.selected)).filter { !$0.allDay && $0.start < to && ($0.end > from || $0.start == from) }
-    }
-
-    /// Los que se solapan se reparten en columnas.
-    private var blocks: [Block] {
-        let low = Double(first), high = Double(last)
-        var all: [Block] = []
-        for e in timed {
-            let start = clock(e.start), end = clock(e.end)
-            // Un recordatorio no dura nada: basta con que su hora esté dentro.
-            let inside = e.end > e.start ? end > low : start >= low
-            guard start < high, inside else { continue }
-            all.append(Block(event: e, from: max(start, low), to: max(min(end, high), max(start, low))))
-        }
-        all.sort { $0.from != $1.from ? $0.from < $1.from : $0.to > $1.to }
-        var out: [Block] = [], group: [Block] = [], limit = -Double.infinity
-        for b in all {
-            if b.from >= limit { out += columns(group); group = [] }
-            group.append(b)
-            limit = max(limit, Self.bottom(b))
-        }
-        return out + columns(group)
-    }
-
-    /// Media hora es lo mínimo que se dibuja.
-    private static func bottom(_ b: Block) -> Double { max(b.to, b.from + 0.5) }
-
-    /// Reparte en columnas lo que coincide: primero la planificación y a su derecha los eventos.
-    private func columns(_ group: [Block]) -> [Block] {
-        var out: [Block] = [], used = 0
-        for activities in [true, false] {
-            var ends: [Double] = []
-            for var b in group where b.event.isActivity == activities {
-                if let free = ends.firstIndex(where: { $0 <= b.from }) {
-                    b.column = used + free
-                    ends[free] = Self.bottom(b)
-                } else {
-                    b.column = used + ends.count
-                    ends.append(Self.bottom(b))
-                }
-                out.append(b)
-            }
-            used += ends.count
-        }
-        return out.map { var b = $0; b.columns = used; return b }
+    private var blocks: [DayBlock] {
+        DayBlock.blocks(model.events + model.activities(model.selected), day: dayStart, first: first, last: last)
     }
 
     /// Todo el día, y también lo que queda fuera de las horas visibles, para que no se pierda nada.
@@ -101,43 +57,55 @@ struct DayTimeline: View {
                 let gutter = size * (model.library.use24h ? 3.3 : 4.6)
                 let pad = size
                 let hourH = max(size * 2.6, (geo.size.height - pad * 2) / hours)
-                ScrollViewReader { proxy in
-                    ScrollView {
-                        ZStack(alignment: .topLeading) {
-                            VStack(spacing: 0) {
-                                ForEach(first..<last, id: \.self) { h in slot(h, size, gutter).frame(height: hourH, alignment: .top).id(h) }
-                                line(last, size, gutter).frame(height: 0, alignment: .top)
-                            }
-                            TimelineView(.everyMinute) { t in
-                                ZStack(alignment: .topLeading) {
-                                    if closed { pastShade(clock(t.date), hourH, geo.size.width) }
-                                    ForEach(blocks) { b in
-                                        let w = max(0, geo.size.width - gutter) / Double(b.columns)
-                                        let h = max(size * 1.3, (b.to - b.from) * hourH) - 2
-                                        block(b, size, past: isPast(b.event, t.date), short: h < size * 1.7)
-                                            .frame(width: max(0, w - 3), height: h)
-                                            .offset(x: gutter + w * Double(b.column), y: (b.from - Double(first)) * hourH + 1)
-                                    }
+                ScrollView {
+                    ZStack(alignment: .topLeading) {
+                        VStack(spacing: 0) {
+                            ForEach(first..<last, id: \.self) { h in slot(h, size, gutter).frame(height: hourH, alignment: .top).id(h) }
+                            line(last, size, gutter).frame(height: 0, alignment: .top)
+                        }
+                        TimelineView(.everyMinute) { t in
+                            ZStack(alignment: .topLeading) {
+                                if closed { pastShade(clock(t.date), hourH, geo.size.width) }
+                                ForEach(blocks) { b in
+                                    let w = max(0, geo.size.width - gutter) / Double(b.columns)
+                                    let h = max(size * 1.3, (b.to - b.from) * hourH) - 2
+                                    let lifted = drag?.block.id == b.id
+                                    let from = lifted ? hour(hourH) : b.from
+                                    block(b, size, h, moved: from - b.from, past: isPast(b.event, t.date))
+                                        .frame(width: max(0, w - 3), height: h)
+                                        .scaleEffect(lifted ? 1.04 : 1)
+                                        .shadow(color: .black.opacity(lifted ? 0.3 : 0), radius: lifted ? 10 : 0, y: lifted ? 5 : 0)
+                                        .simultaneousGesture(HoldDrag { state, y in held(b, state, y, hourH, geo.frame(in: .global)) })
+                                        .offset(x: gutter + w * Double(b.column), y: (from - Double(first)) * hourH + 1)
+                                        .zIndex(lifted ? 1 : 0)
                                 }
                             }
-                            TimelineView(.everyMinute) { t in nowLine(t.date, hourH, gutter, geo.size.width, size) }
-                                .allowsHitTesting(false)
                         }
-                        .padding(.top, pad)
-                        // Sitio para los botones que flotan sobre las horas.
-                        .padding(.bottom, closed ? 56 : pad)
+                        TimelineView(.everyMinute) { t in nowLine(t.date, hourH, gutter, geo.size.width, size) }
+                            .allowsHitTesting(false)
+                        if drag != nil { dropTime(hourH, gutter, size) }
                     }
-                    .scrollIndicators(.hidden)
-                    .scrollBounceBehavior(.basedOnSize)
-                    .onChange(of: model.selected, initial: true) {
-                        if let hour = opening { proxy.scrollTo(hour, anchor: .top) }
-                    }
-                    .onChange(of: model.page) {
-                        if closed, model.page == .day, let hour = opening { proxy.scrollTo(hour, anchor: .top) }
-                    }
+                    .padding(.top, pad)
+                    // Sitio para los botones que flotan sobre las horas.
+                    .padding(.bottom, closed ? 56 : pad)
+                }
+                .scrollIndicators(.hidden)
+                .scrollDisabled(drag != nil)
+                .scrollPosition($position)
+                .onScrollGeometryChange(for: Double.self) { Double($0.contentOffset.y + $0.contentInsets.top) } action: { _, new in
+                    if drag == nil { offset.y = new }
+                }
+                .scrollBounceBehavior(.basedOnSize)
+                .onChange(of: model.selected, initial: true) {
+                    if let hour = opening { position.scrollTo(y: Double(hour - first) * hourH) }
+                }
+                .onChange(of: model.page) {
+                    if closed, model.page == .day, let hour = opening { position.scrollTo(y: Double(hour - first) * hourH) }
                 }
             }
         }
+        .overlay(alignment: .bottomLeading) { NoticeView(palette: palette).padding(.bottom, 7) }
+        .sensoryFeedback(.impact(weight: .medium), trigger: drag?.block.id) { old, new in old == nil && new != nil }
         .foregroundStyle(palette.text.color)
     }
 
@@ -150,8 +118,8 @@ struct DayTimeline: View {
     }
 
     private func isPast(_ e: CalEvent, _ now: Date) -> Bool {
-        // Un recordatorio sin hacer sigue pendiente aunque haya pasado su hora.
-        closed && isToday && e.end <= now && !(e.isReminder && !e.completed)
+        // Lo que se puede marcar y sigue sin hacer no se apaga aunque haya pasado su hora.
+        closed && isToday && e.end <= now && (e.completed || !(e.isReminder || e.isActivity))
     }
 
     @ViewBuilder private func pastShade(_ now: Double, _ hourH: Double, _ width: Double) -> some View {
@@ -182,22 +150,99 @@ struct DayTimeline: View {
         .accessibilityLabel("Nuevo evento a las \(Fmt.time(date(at: hour), model.library))")
     }
 
-    private func block(_ b: Block, _ size: Double, past: Bool, short: Bool) -> some View {
-        let e = b.event
+    private func block(_ b: DayBlock, _ size: Double, _ h: Double, moved: Double, past: Bool) -> some View {
+        var e = b.event
+        e.start += moved * 3600
+        e.end += moved * 3600
         let checks = closed && (e.isReminder || e.isActivity)
-        return Button { model.sheet = .edit(e) } label: {
-            eventBlock(e, size, checks, short)
-                .clipped()
-                .contentShape(Rectangle())
+        let short = h < size * 1.7
+        return eventBlock(e, size, h, checks, short)
+            .clipped()
+            .contentShape(Rectangle())
+            .onTapGesture {
+                // Al soltar un bloque no debe abrirse.
+                if drag == nil && Date().timeIntervalSince(dropped) > 0.4 { model.sheet = .edit(b.event) }
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(.isButton)
+            .overlay(alignment: .topTrailing) {
+                if checks { check(b.event, size, short).visualEffect { v, g in v.offset(y: Self.stick(g, h)) } }
+            }
+            .saturation(past ? 0.5 : 1)
+            .opacity(past ? 0.45 : 1)
+    }
+
+    /// El título de un bloque largo baja con la lista mientras quede bloque a la vista.
+    nonisolated private static func stick(_ g: GeometryProxy, _ h: Double) -> Double {
+        let y = Double(g.frame(in: .scrollView(axis: .vertical)).minY)
+        return min(max(0, -y), max(0, h - Double(g.size.height)))
+    }
+
+    // MARK: Arrastrar
+
+    /// Hora a la que quedaría el bloque levantado, de cinco en cinco minutos.
+    private func hour(_ hourH: Double) -> Double {
+        guard let drag else { return 0 }
+        let b = drag.block
+        let delta = ((drag.y - drag.startY + drag.scrolled) / hourH * 12).rounded() / 12
+        return min(max(b.from + delta, Double(first)), max(Double(first), Double(last) - (b.to - b.from)))
+    }
+
+    private func held(_ b: DayBlock, _ state: UIGestureRecognizer.State, _ y: Double, _ hourH: Double, _ area: CGRect) {
+        switch state {
+        case .began:
+            guard model.canMove(b.event) else { model.show(MoveNotice(text: L("Este evento no se puede mover"))); return }
+            withAnimation(.snappy(duration: 0.2)) { drag = Drag(block: b, startY: y, y: y) }
+            model.dragging = true
+            autoscroll(hourH, area)
+        case .changed:
+            drag?.y = y
+        case .ended:
+            guard drag != nil else { return }
+            let minutes = Int(((hour(hourH) - b.from) * 60).rounded())
+            finish()
+            model.move(b.event, by: minutes)
+        default:
+            finish()
         }
-        .buttonStyle(.plain)
-        .overlay(alignment: .topTrailing) { if checks { check(e, size, short) } }
-        .saturation(past ? 0.5 : 1)
-        .opacity(past ? 0.45 : 1)
+    }
+
+    private func finish() {
+        if drag != nil { dropped = Date() }
+        drag = nil
+        model.dragging = false
+    }
+
+    /// Con el dedo cerca del borde, la lista avanza sola.
+    private func autoscroll(_ hourH: Double, _ area: CGRect) {
+        let content = Double(last - first) * hourH + 13 * style.eventScale + (closed ? 56 : 13 * style.eventScale)
+        let limit = max(0, content - Double(area.height))
+        Task {
+            while let d = drag {
+                try? await Task.sleep(for: .milliseconds(16))
+                guard abs(d.y - d.startY) > 8 else { continue }
+                let step = d.y < Double(area.minY) + 40 ? -5.0 : d.y > Double(area.maxY) - 40 ? 5.0 : 0
+                let target = min(max(0, offset.y + step), limit)
+                guard step != 0, target != offset.y, drag != nil else { continue }
+                drag?.scrolled += target - offset.y
+                offset.y = target
+                position.scrollTo(y: target)
+            }
+        }
+    }
+
+    private func dropTime(_ hourH: Double, _ gutter: Double, _ size: Double) -> some View {
+        let h = hour(hourH)
+        return Text(Fmt.time(DayClock(day: dayStart).date(h), model.library)).font(style.font(size * 0.9, 7)).foregroundStyle(palette.selectionText.color)
+            .lineLimit(1).minimumScaleFactor(0.6)
+            .frame(width: gutter - 4, height: size * 1.6)
+            .background(palette.selection.color, in: Capsule())
+            .offset(y: (h - Double(first)) * hourH - size * 0.8)
+            .allowsHitTesting(false)
     }
 
     /// Eventos en color sólido; recordatorios y rutinas, en tono suave.
-    private func eventBlock(_ e: CalEvent, _ size: Double, _ checks: Bool, _ short: Bool) -> some View {
+    private func eventBlock(_ e: CalEvent, _ size: Double, _ h: Double, _ checks: Bool, _ short: Bool) -> some View {
         let radius = max(9, style.cornerRadius)
         let soft = e.isReminder || e.isActivity
         let left = e.isActivity ? 0.32 : 1.0
@@ -206,6 +251,7 @@ struct DayTimeline: View {
             Image(systemName: icon(e)).font(.system(size: size * 0.85, weight: .semibold))
                 .foregroundStyle(e.isActivity ? palette.text.color : e.color.ink)
                 .frame(width: size * 1.9, height: size * (short ? 1.2 : 1.7))
+                .visualEffect { v, g in v.offset(y: Self.stick(g, h)) }
                 .frame(maxHeight: .infinity, alignment: .top)
                 .background(e.color.color.opacity(left), in: DualShape(radius: radius, leading: true))
                 .background(palette.card.color, in: DualShape(radius: radius, leading: true))
@@ -219,6 +265,7 @@ struct DayTimeline: View {
             }
             .lineLimit(1)
             .padding(.vertical, short ? 0 : 2).padding(.leading, 7).padding(.trailing, checks ? size * 2 : 7)
+            .visualEffect { v, g in v.offset(y: Self.stick(g, h)) }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .foregroundStyle(soft ? palette.text.color : e.color.ink)
             .background(e.color.color.opacity(right), in: DualShape(radius: radius, leading: false))

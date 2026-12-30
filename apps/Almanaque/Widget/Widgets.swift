@@ -58,7 +58,25 @@ struct AgendaIntent: WidgetConfigurationIntent {
     @Parameter(title: "Estilo") var style: StyleEntity?
 }
 
-protocol StyledIntent: WidgetConfigurationIntent { var style: StyleEntity? { get } }
+struct WeekIntent: WidgetConfigurationIntent {
+    static let title: LocalizedStringResource = "Semana"
+    @Parameter(title: "Estilo") var style: StyleEntity?
+    @Parameter(title: "Eventos", default: .style) var display: DisplayChoice
+}
+
+struct DayIntent: WidgetConfigurationIntent {
+    static let title: LocalizedStringResource = "Día"
+    @Parameter(title: "Estilo") var style: StyleEntity?
+}
+
+protocol StyledIntent: WidgetConfigurationIntent {
+    var style: StyleEntity? { get }
+    /// El widget marca la hora actual y se redibuja a menudo.
+    static var followsClock: Bool { get }
+}
+extension StyledIntent { static var followsClock: Bool { false } }
+extension WeekIntent: StyledIntent {}
+extension DayIntent: StyledIntent { static var followsClock: Bool { true } }
 extension ThreeMonthsIntent: StyledIntent {}
 extension MonthIntent: StyledIntent {}
 extension AgendaIntent: StyledIntent {}
@@ -94,6 +112,12 @@ struct Provider<I: StyledIntent>: AppIntentTimelineProvider {
         let first = entry(now, configuration)
         let midnight = Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: now))!
         let next = Entry(date: midnight, intent: configuration, library: first.library, events: first.events)
+        if I.followsClock {
+            // Dos horas de entradas, una cada diez minutos, para que avance la línea de la hora.
+            let steps = (1...12).map { now.addingTimeInterval(Double($0) * 600) }
+            let later = steps.map { Entry(date: $0, intent: configuration, library: first.library, events: first.events) }
+            return Timeline(entries: [first] + later, policy: .after(steps[11]))
+        }
         // Se refresca al acabar el próximo evento, a medianoche o, como mucho, en una hora.
         let refresh = first.events.map(\.end).filter { $0 > now }.min() ?? midnight
         return Timeline(entries: [first, next], policy: .after(min(max(refresh, now.addingTimeInterval(900)), now.addingTimeInterval(3600))))
@@ -181,7 +205,54 @@ struct AgendaEntryView: View {
     }
 }
 
+struct WeekEntryView: View {
+    let entry: CalendarEntry<WeekIntent>
+    var body: some View {
+        let s = entry.style
+        Styled(style: s) { palette in
+            WeekBlock(date: entry.date, style: s, palette: palette, events: entry.events, display: entry.intent.display.resolve(s), links: true)
+        }
+    }
+}
+
+struct DayEntryView: View {
+    let entry: CalendarEntry<DayIntent>
+    @Environment(\.widgetFamily) private var family
+    var body: some View {
+        let s = entry.style
+        Styled(style: s) { palette in
+            DayBlockView(date: entry.date, library: entry.library, style: s, palette: palette, events: entry.events,
+                         window: family == .systemLarge ? 10 : nil)
+        }
+        .widgetURL(Fmt.link(Calendar.current.startOfDay(for: entry.date)))
+    }
+}
+
 // MARK: - Widgets
+
+struct WeekWidget: Widget {
+    var body: some WidgetConfiguration {
+        AppIntentConfiguration(kind: "Week", intent: WeekIntent.self, provider: Provider<WeekIntent>()) {
+            WeekEntryView(entry: $0)
+        }
+        .configurationDisplayName("Semana")
+        .description("La semana actual con tus eventos.")
+        .supportedFamilies([.systemMedium, .systemLarge, .systemExtraLarge])
+        .contentMarginsDisabled()
+    }
+}
+
+struct DayWidget: Widget {
+    var body: some WidgetConfiguration {
+        AppIntentConfiguration(kind: "Day", intent: DayIntent.self, provider: Provider<DayIntent>()) {
+            DayEntryView(entry: $0)
+        }
+        .configurationDisplayName("Día")
+        .description("Tu día por horas, con eventos y actividades.")
+        .supportedFamilies([.systemExtraLargePortrait, .systemLarge])
+        .contentMarginsDisabled()
+    }
+}
 
 struct ThreeMonthsWidget: Widget {
     var body: some WidgetConfiguration {
@@ -224,6 +295,8 @@ struct AlmanaqueWidgets: WidgetBundle {
     var body: some Widget {
         ThreeMonthsWidget()
         MonthWidget()
+        WeekWidget()
+        DayWidget()
         AgendaWidget()
     }
 }

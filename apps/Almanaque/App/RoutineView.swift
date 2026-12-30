@@ -6,29 +6,10 @@ extension AppModel {
     /// Eventos y actividades de la plantilla, para las vistas de un día.
     func itemsOn(_ day: Date) -> [CalEvent] { (eventsOn(day) + activities(day)).sorted(by: EventProvider.order) }
 
-    private func plan(_ day: Date) -> (slots: [Routine.Slot], left: [Activity]) {
-        let routine = library.routine
-        guard routine.enabled, let since = routine.since, day >= since || routine.overrides[Routine.key(day)] != nil else { return ([], []) }
-        let list = routine.list(on: day)
-        guard !list.isEmpty else { return ([], []) }
-        // Los eventos no la mueven: si coinciden, se ven uno al lado del otro.
-        return routine.place(list)
-    }
-
-    func activities(_ day: Date) -> [CalEvent] {
-        let slots = plan(day).slots
-        guard !slots.isEmpty else { return [] }
-        let clock = DayClock(day: Calendar.current.startOfDay(for: day))
-        let done = Set(library.routine.done[Routine.key(day)] ?? [])
-        return slots.map { s in
-            CalEvent(eventID: s.id.uuidString, title: s.activity.title, start: clock.date(Double(s.start) / 60), end: clock.date(Double(s.end) / 60),
-                     allDay: false, color: s.activity.color, calendarID: "", location: "", isHoliday: false, symbol: s.activity.symbol,
-                     completed: done.contains(s.id), notes: s.clash ? L("Coincide con otro evento") : "", isActivity: true)
-        }
-    }
+    func activities(_ day: Date) -> [CalEvent] { library.activities(day) }
 
     /// Las que no tienen hueco en ese día.
-    func unplaced(_ day: Date) -> [Activity] { plan(day).left }
+    func unplaced(_ day: Date) -> [Activity] { library.plan(day).left }
 
     /// Las actividades de madrugada pertenecen al día elegido, no al de su fecha.
     func toggleActivity(_ e: CalEvent) {
@@ -36,6 +17,7 @@ extension AppModel {
         let key = Routine.key(selected)
         var ids = library.routine.done[key] ?? []
         if let i = ids.firstIndex(of: id) { ids.remove(at: i) } else { ids.append(id) }
+        library.routine.names[id.uuidString] = e.title
         library.routine.done[key] = ids.isEmpty ? nil : ids
     }
 
@@ -102,7 +84,7 @@ struct RoutineView: View {
                         Toggle("Usar cada día", isOn: $model.library.routine.enabled)
                         hourPicker("Empieza", \.start, 0...(23 * 60))
                         hourPicker("Termina", \.end, 60...(30 * 60))
-                    } header: { Text("Tu día") } footer: { Text("Solo existe en DUAL: no aparece en Calendario, en Recordatorios ni en los widgets.") }
+                    } header: { Text("Tu día") } footer: { Text("Solo existe en DUAL: no aparece en Calendario ni en Recordatorios. De los widgets, solo sale en el del día.") }
                 }
                 Section {
                     if !onlyDay { WeekdayChips(calendar: model.library.appStyle.calendar, isOn: { $0 == weekday }) { weekday = $0 } }
@@ -360,7 +342,12 @@ private struct ActivityEditor: View {
     }
 
     private func check() -> String? {
-        if onlyDay { return routine.problem(adding: activity, to: others).map { text($0, nil) } }
+        if onlyDay {
+            // En un día suelto dos actividades pueden coincidir: se ven una al lado de la otra.
+            guard let p = routine.problem(adding: activity, to: others) else { return nil }
+            if case .clash = p { return nil }
+            return text(p, nil)
+        }
         for d in activity.days {
             if let p = routine.problem(adding: activity, to: others.filter { $0.days.contains(d) }) { return text(p, d) }
         }

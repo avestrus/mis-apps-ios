@@ -27,6 +27,8 @@ struct Routine: Codable, Hashable {
     var overrides: [String: [Activity]] = [:]
     /// Lo hecho cada día. Se conserva entero para poder contar rachas.
     var done: [String: [UUID]] = [:]
+    /// Nombre de cada actividad hecha, para que el historial se entienda aunque se borre de la plantilla.
+    var names: [String: String] = [:]
     /// Primer día en que se usa la plantilla.
     var since: Date?
 

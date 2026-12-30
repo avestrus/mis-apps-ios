@@ -22,6 +22,8 @@ struct Library: Codable, Hashable {
     var looks: [String: EventLook] = [:]
     /// Eventos marcados como hechos (identificador de la aparición → fecha).
     var done: [String: Date] = [:]
+    /// Título de cada evento marcado como hecho, para el historial.
+    var doneTitles: [String: String] = [:]
     var routine = Routine()
 
     static var initial: Library {

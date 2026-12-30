@@ -1,4 +1,5 @@
 rutina -demo -screen rutina -AppleLanguages (es) -AppleLocale es_ES
-eventos -demo -screen eventos -AppleLanguages (es) -AppleLocale es_ES
+movido -demo -screen movido -AppleLanguages (es) -AppleLocale es_ES
 horas2 -demo -screen horas2 -AppleLanguages (es) -AppleLocale es_ES
-cerrado2 -demo -screen cerrado2 -AppleLanguages (es) -AppleLocale es_ES
+semana -demo -screen semana -AppleLanguages (es) -AppleLocale es_ES
+dia -demo -screen dia -AppleLanguages (es) -AppleLocale es_ES
