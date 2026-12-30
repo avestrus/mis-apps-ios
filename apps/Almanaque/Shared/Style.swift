@@ -224,7 +224,7 @@ struct CalendarStyle: Codable, Hashable, Identifiable {
 
     var eventDisplay = EventDisplay.titles
     var eventFill = true
-    var dimPast = false
+    var dimPast = true
     var dimSideMonths = false
     var padding = 14.0
 

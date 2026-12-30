@@ -124,7 +124,10 @@ struct DayRail: View {
         let right = axis - icon * 0.6 - 3
         let side = beside ? min(max(12, right - 2), icon * 0.75) : icon
         let width = past ? 5 : side
-        return Button { if model.page == .day { model.sheet = .edit(e) } else { model.show(.day) } } label: {
+        return Button {
+            // Lo que ya ha pasado no se edita desde la línea.
+            if model.page != .day { model.show(.day) } else if e.end > Date() { model.sheet = .edit(e) }
+        } label: {
             Capsule().fill(e.color.color.opacity(0.22))
                 .background(palette.card.color, in: Capsule())
                 .overlay(alignment: .top) { if let progress { e.color.color.opacity(0.4).frame(height: s.height * progress) } }
@@ -211,6 +214,8 @@ struct DayRail: View {
         // El evento en curso es algo mayor.
         let side = running ? icon * 1.2 : icon
         let x = axis + icon / 2 + 6
+        // Lo que ya ha pasado no se edita desde la línea.
+        let open = stop.events.filter { $0.end > Date() }
         return ZStack(alignment: .topLeading) {
             if style.railHours && !hidesHour {
                 // La hora se encoge antes que cortarse en el borde de la pantalla.
@@ -225,11 +230,13 @@ struct DayRail: View {
                 if model.page != .day {
                     // La primera pulsación enseña el día; la siguiente abre el evento.
                     Button { model.show(.day) } label: { badge(stop, side, now) }
-                } else if stop.events.count == 1 {
-                    Button { model.sheet = .edit(e) } label: { badge(stop, side, now) }
+                } else if open.isEmpty {
+                    badge(stop, side, now)
+                } else if open.count == 1 {
+                    Button { model.sheet = .edit(open[0]) } label: { badge(stop, side, now) }
                 } else {
                     Menu {
-                        ForEach(stop.events) { e in
+                        ForEach(open) { e in
                             Button { model.sheet = .edit(e) } label: { Label("\(Fmt.time(e.start, model.library)) \(e.title)", systemImage: e.symbol) }
                         }
                     } label: { badge(stop, side, now) }

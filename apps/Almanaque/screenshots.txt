@@ -1,4 +1,3 @@
-linea -demo -screen linea -AppleLanguages (es) -AppleLocale es_ES
 eventos -demo -screen eventos -AppleLanguages (es) -AppleLocale es_ES
-movido -demo -screen movido -AppleLanguages (es) -AppleLocale es_ES
-pendientes -demo -screen pendientes -AppleLanguages (es) -AppleLocale es_ES
+linea -demo -screen linea -AppleLanguages (es) -AppleLocale es_ES
+xl -demo -screen xl -AppleLanguages (es) -AppleLocale es_ES

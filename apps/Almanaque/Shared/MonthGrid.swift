@@ -218,8 +218,7 @@ struct WeekRow: View {
     }
 
     private func isFaded(_ s: Segment) -> Bool {
-        s.event.completed || (ctx.style.dimPast && s.event.end < ctx.today)
-            || ctx.focus == nil && (s.from...s.to).allSatisfy { !cal.isDate(days[$0], equalTo: month, toGranularity: .month) }
+        s.event.completed || (ctx.style.dimPast && s.event.lastDay < ctx.today)
     }
 
     @ViewBuilder private func tapArea(_ day: Date) -> some View {
@@ -271,7 +270,8 @@ private struct DayCell: View {
             Spacer(minLength: 0)
         }
         .background { cellMark(isMarked, isToday) }
-        .opacity(inMonth ? (style.dimPast && day < ctx.today && !isMarked ? 0.45 : 1) : 0.3)
+        // Se atenúa lo que ya ha pasado, no los días de otros meses.
+        .opacity(style.dimPast && day < ctx.today && !isMarked ? 0.45 : 1)
         .overlay(alignment: .leading) {
             if style.gridLines { p.secondary.color.opacity(0.3).frame(width: 0.5) }
         }

@@ -12,7 +12,7 @@ struct Library: Codable, Hashable {
     var defaultCalendar = ""
     var use24h = Library.localeUses24h
     /// Versión del diseño, para adaptar una sola vez los estilos anteriores.
-    var design = 1
+    var design = 2
     var showReminders = true
     var showCompleted = true
     var defaultList = ""
@@ -93,6 +93,11 @@ enum SharedStore {
                     new["id"] = "00000000-0000-4000-8000-000000000003"
                     all.append(new)
                 }
+            }
+            // Desde la 2.7.1 se atenúan los días pasados en lugar de los de otros meses.
+            if (saved["design"] as? Int ?? 0) < 2 {
+                for i in all.indices { all[i]["dimPast"] = true }
+                saved["design"] = 2
             }
             saved["styles"] = all
         }
