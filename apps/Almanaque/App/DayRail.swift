@@ -9,6 +9,9 @@ struct DayRail: View {
     /// Altura que ocupa el bloque de estado del sistema en esta pantalla.
     let statusHeight: Double
 
+    /// Final del bloque de estado si el sistema lo ha alargado, por ejemplo con actividades en directo.
+    @State private var statusEnd = 0.0
+
     private struct Stop: Identifiable {
         var events: [CalEvent]
         var y: Double
@@ -38,7 +41,7 @@ struct DayRail: View {
         let icon = style.railIconSize
         GeometryReader { geo in
             let axis = geo.size.width / 2 - (style.railHours ? 11 : 0) + screen.railShift
-            let top = statusHeight + screen.railTop
+            let top = max(statusHeight, statusEnd) + screen.railTop
             // Distancia fija bajo el bloque de estado; los márgenes guardados se miden desde aquí.
             let lineTop = top + icon + 22
             let length = max(60, geo.size.height - lineTop - 58 - screen.railBottom)
@@ -65,10 +68,12 @@ struct DayRail: View {
                     let showsNow = isToday && place > 0 && place < length
                     let up = style.railMode == .minimal ? icon / 2 : 0
                     ZStack(alignment: .topLeading) {
-                        ForEach(segments(clock, length)) { s in
-                            segment(s, date, icon, axis).offset(y: lineTop + s.y)
+                        let marks = stops(clock, length, date)
+                        let tracks = tracks(segments(clock, length), marks, up)
+                        ForEach(tracks) { t in
+                            segment(t.stop, date, icon, axis, beside: t.beside).offset(y: lineTop + t.stop.y)
                         }
-                        ForEach(stops(clock, length, date)) { stop in
+                        ForEach(marks) { stop in
                             // La hora de un evento cede el sitio a la hora actual si coinciden.
                             let covered = showsNow && abs(stop.y - up + icon / 2 - place) < 13
                             marker(stop, icon, tint, axis, geo.size.width, date, hidesHour: covered)
@@ -79,9 +84,43 @@ struct DayRail: View {
                 }
             }
         }
+        .task {
+            while !Task.isCancelled {
+                let end = Self.statusBottom()
+                if end != statusEnd { withAnimation(.smooth) { statusEnd = end } }
+                try? await Task.sleep(for: .seconds(2))
+            }
+        }
     }
 
-    /// Las rutinas van a la izquierda de la línea, para no taparse con los eventos.
+    /// Solo cuenta si el sistema da la zona de estado como un bloque a la derecha.
+    static func statusBottom() -> Double {
+        guard let scene = UIApplication.shared.connectedScenes.compactMap({ $0 as? UIWindowScene }).first(where: { $0.activationState == .foregroundActive }),
+              let frame = scene.statusBarManager?.statusBarFrame else { return 0 }
+        let width = scene.coordinateSpace.bounds.width
+        guard frame.width < width / 2, frame.minX > width / 2, frame.maxY < 420 else { return 0 }
+        return Double(frame.maxY)
+    }
+
+    private struct Track: Identifiable {
+        let stop: Stop
+        let beside: Bool
+        var id: String { stop.id }
+    }
+
+    /// Las rutinas van sobre la línea; solo la que coincide con un evento u otra rutina se aparta a su lado.
+    private func tracks(_ segments: [Stop], _ marks: [Stop], _ up: Double) -> [Track] {
+        var out: [Track] = [], free = 0.0
+        for s in segments.sorted(by: { $0.y < $1.y }) {
+            let end = s.y + s.height
+            let hit = marks.contains { m in m.y - up < end && m.y - up + m.height > s.y }
+            let beside = hit || s.y < free
+            if !beside { free = end }
+            out.append(Track(stop: s, beside: beside))
+        }
+        return out
+    }
+
     private func segments(_ clock: DayClock, _ length: Double) -> [Stop] {
         let scale = length / (to - from)
         return model.activities(model.selected).compactMap { e in
@@ -91,11 +130,11 @@ struct DayRail: View {
         }
     }
 
-    private func segment(_ s: Stop, _ now: Date?, _ icon: Double, _ axis: Double) -> some View {
+    private func segment(_ s: Stop, _ now: Date?, _ icon: Double, _ axis: Double, beside: Bool) -> some View {
         let e = s.events[0], past = s.isPast(now) && s.events[0].completed, progress = s.progress(now)
         // Cabe entre el borde y el evento en curso, que es algo mayor.
         let right = axis - icon * 0.6 - 3
-        let side = min(max(12, right - 2), icon * 0.75)
+        let side = beside ? min(max(12, right - 2), icon * 0.75) : icon
         let width = past ? 5 : side
         return Button { if model.page == .day { model.sheet = .edit(e) } else { model.show(.day) } } label: {
             Capsule().fill(e.color.color.opacity(0.22))
@@ -113,7 +152,7 @@ struct DayRail: View {
                 .frame(width: side).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .offset(x: right - side)
+        .offset(x: beside ? right - side : axis - side / 2)
         .accessibilityLabel("\(e.title), \(Fmt.time(e.start, model.library))")
     }
 

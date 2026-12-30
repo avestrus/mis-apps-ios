@@ -44,6 +44,17 @@ struct DemoScreen: View {
                 Metric(kind: .goal, activityID: r.activities[2].id.uuidString, target: 4, color: r.activities[2].color), Metric(kind: .year),
             ]
         }
+        // Mañana: rutinas sobre la línea y una que coincide con un evento.
+        case "linea": MonthScreen().task {
+            routine(); hours(); model.page = .day
+            model.selected = Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: Date()))!
+        }
+        .overlay(alignment: .bottomLeading) {
+            TimelineView(.periodic(from: .now, by: 1)) { _ in
+                let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first
+                Text(verbatim: "\(String(describing: scene?.statusBarManager?.statusBarFrame)) \(DayRail.statusBottom())").font(.caption2)
+            }
+        }
         case "transparente": NavigationStack { BackdropsView() }
         case "dia": page { frame(.widgetDefault, 345, 560) { DayBlockView(date: Date(), library: demoLibrary, style: .widgetDefault, palette: CalendarStyle.widgetDefault.palette, events: events) } }
         // Entrenar movido a mano y encima de Estudiar.
