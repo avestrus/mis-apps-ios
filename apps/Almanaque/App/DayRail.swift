@@ -45,6 +45,7 @@ struct DayRail: View {
         GeometryReader { geo in
             let axis = geo.size.width / 2 - (style.railHours ? 11 : 0) + screen.railShift
             let top = statusHeight + screen.railTop
+            // Distancia fija bajo el bloque de estado; los márgenes guardados se miden desde aquí.
             let lineTop = top + icon + 22
             let length = max(60, geo.size.height - lineTop - 58 - screen.railBottom)
             let isToday = Calendar.current.isDateInToday(model.selected)
@@ -63,8 +64,6 @@ struct DayRail: View {
                     }
                 }
                 .allowsHitTesting(false)
-
-                menu(icon, clock).offset(x: axis - icon / 2, y: top)
 
                 ForEach(stops(clock, length)) { stop in
                     marker(stop, icon, tint, axis)
@@ -164,34 +163,5 @@ struct DayRail: View {
             .shadow(color: .black.opacity(0.12), radius: 2, y: 1)
             .opacity(done ? 0.6 : 1)
             .contentShape(Rectangle())
-    }
-
-    /// Sol de día y luna de noche. Al tocarlo: eventos de todo el día y aspecto del resumen.
-    private func menu(_ icon: Double, _ clock: DayClock) -> some View {
-        let hour = Calendar.current.component(.hour, from: Date())
-        let night = Calendar.current.isDateInToday(model.selected) && (hour < 7 || hour >= 20)
-        let allDay = model.eventsOn(model.selected).filter(\.allDay)
-        return Menu {
-            if !allDay.isEmpty {
-                Section("Todo el día") {
-                    ForEach(allDay) { e in Button { model.sheet = .edit(e) } label: { Label(e.title, systemImage: e.symbol) } }
-                }
-            }
-            Picker("Aspecto", selection: Binding(
-                get: { style.railMode },
-                set: { new in if let i = model.library.styles.firstIndex(where: { $0.id == style.id }) { model.library.styles[i].railMode = new } })) {
-                ForEach(RailMode.allCases) { Text($0.label).tag($0) }
-            }
-            Button("Ajustar márgenes", systemImage: "slider.horizontal.below.rectangle") { model.adjusting = true }
-        } label: {
-            Circle().fill(night ? RGBA(0x5B5FC7).color : RGBA(0xFFA63D).color)
-                .overlay { Image(systemName: night ? "moon.fill" : "sun.max.fill").font(.system(size: icon * 0.5, weight: .semibold)).foregroundStyle(.white) }
-                .frame(width: icon, height: icon)
-                .overlay(alignment: .topTrailing) {
-                    if !allDay.isEmpty { Circle().fill(allDay[0].color.color).stroke(.white, lineWidth: 1).frame(width: 9, height: 9).offset(x: 2, y: -2) }
-                }
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Resumen del día")
     }
 }
