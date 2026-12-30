@@ -19,6 +19,7 @@ struct DemoScreen: View {
         case "eventos": MonthScreen().onAppear { routine(); model.page = .events }
         case "calendario": MonthScreen().task { try? await Task.sleep(for: .seconds(2)); model.show(.events) }
         case "pendientes": MonthScreen().onAppear { routine(); model.page = .reminders }
+        case "horas2": opened().onAppear { routine(); hours(); model.page = .day }
         case "rutina2": opened().onAppear { routine(); model.page = .day }
         case "recordatorio": NewItemView(day: model.selected, reminder: true)
         case "xl": page { three(.widgetDefault, 0) }
@@ -49,6 +50,13 @@ struct DemoScreen: View {
         r.since = Calendar.current.startOfDay(for: Date()).addingTimeInterval(-7 * 86400)
         r.activities = [make("Trabajar", 420, 0), make("Estudiar", 180, 1), make("Entrenar", 90, 4), make("Leer", 45, 3, at: 23 * 60)]
         model.library.routine = r
+    }
+
+    /// Las pantallas anteriores pueden haber dejado guardada la vista «Ruta».
+    private func hours() {
+        guard let i = model.library.styles.firstIndex(where: { $0.id == model.library.appStyleID }) else { return }
+        model.library.styles[i].dayViewClosed = .cards
+        model.library.styles[i].dayViewOpen = .hours
     }
 
     private func structured() {

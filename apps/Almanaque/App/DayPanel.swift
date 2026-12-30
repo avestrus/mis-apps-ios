@@ -229,7 +229,7 @@ struct DayPanel: View {
     }
 
     private func button(_ event: CalEvent, showsDate: Bool = false) -> some View {
-        Button { model.sheet = .edit(event) } label: { if event.isActivity { activityRow(event) } else { row(event, showsDate) } }
+        Button { model.sheet = .edit(event) } label: { row(event, showsDate) }
             .buttonStyle(.plain)
             .contextMenu {
                 if !event.isReminder && !event.isActivity {
@@ -241,28 +241,6 @@ struct DayPanel: View {
                     Button("Eliminar", systemImage: "trash", role: .destructive) { deleting = event }
                 }
             }
-    }
-
-    /// Las rutinas van sin tarjeta: solo una línea fina, porque se pueden mover.
-    private func activityRow(_ e: CalEvent) -> some View {
-        HStack(spacing: 10) {
-            Text(Fmt.time(e.start, model.library)).font(style.font(size * 0.85, 4)).foregroundStyle(palette.secondary.color)
-                .lineLimit(1).minimumScaleFactor(0.7)
-                .frame(width: size * (model.library.use24h ? 2.8 : 4.2), alignment: .leading)
-            Capsule().fill(e.color.color).frame(width: 3)
-            Text(e.title).font(style.font(size * 0.95, 4)).strikethrough(e.completed).lineLimit(1)
-            Text(Fmt.length(Int(e.end.timeIntervalSince(e.start) / 60))).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color).lineLimit(1)
-            Spacer(minLength: 0)
-            Button { withAnimation { model.toggleDone(e) } } label: {
-                Image(systemName: e.completed ? "checkmark.circle.fill" : "circle").font(.system(size: size * 1.35)).foregroundStyle(e.color.color)
-                    .padding(.horizontal, 5).contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel(e.completed ? "Marcar como pendiente" : "Marcar como hecho")
-        }
-        .padding(.horizontal, 12).padding(.vertical, 5)
-        .fixedSize(horizontal: false, vertical: true)
-        .contentShape(Rectangle())
     }
 
     /// Tarjeta en dos paneles, como el iPhone abierto: la hora en el color del evento y el contenido al otro lado del pliegue.
@@ -277,11 +255,12 @@ struct DayPanel: View {
                 }
             }
             .lineLimit(1).minimumScaleFactor(0.7)
-            .foregroundStyle(e.color.ink)
+            .foregroundStyle(e.isActivity ? palette.text.color : e.color.ink)
             .padding(.horizontal, 12).padding(.vertical, 11)
             .frame(width: size * (model.library.use24h ? 2.8 : 4.2) + 24, alignment: .leading)
             .frame(maxHeight: .infinity)
-            .background(e.color.color, in: DualShape(radius: outer, leading: true))
+            // Las actividades de la plantilla van en tono más suave que los eventos.
+            .background(e.color.color.opacity(e.isActivity ? 0.3 : 1), in: DualShape(radius: outer, leading: true))
             HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(e.title.isEmpty ? L("Sin título") : e.title).font(style.font(size, max(style.eventWeight, 4))).strikethrough(e.completed)
@@ -292,7 +271,7 @@ struct DayPanel: View {
                     if !e.location.isEmpty { Text(e.location).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color).lineLimit(1) }
                 }
                 Spacer(minLength: 0)
-                if e.isReminder {
+                if e.isReminder || e.isActivity {
                     Button { withAnimation { model.toggleDone(e) } } label: {
                         Image(systemName: e.completed ? "checkmark.circle.fill" : "circle").font(.system(size: size * 1.5)).foregroundStyle(e.color.color)
                             .padding(.horizontal, 4).contentShape(Rectangle())
@@ -305,7 +284,7 @@ struct DayPanel: View {
             }
             .padding(.horizontal, 12).padding(.vertical, 11)
             .frame(maxHeight: .infinity)
-            .background(palette.card.color, in: DualShape(radius: outer, leading: false))
+            .background(palette.card.color.opacity(e.isActivity ? 0.55 : 1), in: DualShape(radius: outer, leading: false))
         }
         .fixedSize(horizontal: false, vertical: true)
         .contentShape(Rectangle())

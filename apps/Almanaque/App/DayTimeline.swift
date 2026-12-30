@@ -52,19 +52,36 @@ struct DayTimeline: View {
             all.append(Block(event: e, from: max(start, low), to: max(min(end, high), max(start, low))))
         }
         all.sort { $0.from != $1.from ? $0.from < $1.from : $0.to > $1.to }
-        var out: [Block] = [], group: [Block] = [], ends: [Double] = []
-        func close() {
-            out += group.map { var b = $0; b.columns = ends.count; return b }
-            group = []; ends = []
-        }
-        for var b in all {
-            if let limit = ends.max(), b.from >= limit { close() }
-            let end = max(b.to, b.from + 0.5)
-            if let free = ends.firstIndex(where: { $0 <= b.from }) { b.column = free; ends[free] = end } else { b.column = ends.count; ends.append(end) }
+        var out: [Block] = [], group: [Block] = [], limit = -Double.infinity
+        for b in all {
+            if b.from >= limit { out += columns(group); group = [] }
             group.append(b)
+            limit = max(limit, Self.bottom(b))
         }
-        close()
-        return out
+        return out + columns(group)
+    }
+
+    /// Media hora es lo mínimo que se dibuja.
+    private static func bottom(_ b: Block) -> Double { max(b.to, b.from + 0.5) }
+
+    /// Reparte en columnas lo que coincide: primero la planificación y a su derecha los eventos.
+    private func columns(_ group: [Block]) -> [Block] {
+        var out: [Block] = [], used = 0
+        for activities in [true, false] {
+            var ends: [Double] = []
+            for var b in group where b.event.isActivity == activities {
+                if let free = ends.firstIndex(where: { $0 <= b.from }) {
+                    b.column = used + free
+                    ends[free] = Self.bottom(b)
+                } else {
+                    b.column = used + ends.count
+                    ends.append(Self.bottom(b))
+                }
+                out.append(b)
+            }
+            used += ends.count
+        }
+        return out.map { var b = $0; b.columns = used; return b }
     }
 
     /// Todo el día, y también lo que queda fuera de las horas visibles, para que no se pierda nada.
@@ -96,8 +113,9 @@ struct DayTimeline: View {
                                     if closed { pastShade(clock(t.date), hourH, geo.size.width) }
                                     ForEach(blocks) { b in
                                         let w = max(0, geo.size.width - gutter) / Double(b.columns)
-                                        block(b, size, past: isPast(b.event, t.date))
-                                            .frame(width: max(0, w - 3), height: max(size * 1.7, (b.to - b.from) * hourH - 2))
+                                        let h = max(size * 1.3, (b.to - b.from) * hourH) - 2
+                                        block(b, size, past: isPast(b.event, t.date), short: h < size * 1.7)
+                                            .frame(width: max(0, w - 3), height: h)
                                             .offset(x: gutter + w * Double(b.column), y: (b.from - Double(first)) * hourH + 1)
                                     }
                                 }
@@ -164,66 +182,54 @@ struct DayTimeline: View {
         .accessibilityLabel("Nuevo evento a las \(Fmt.time(date(at: hour), model.library))")
     }
 
-    private func block(_ b: Block, _ size: Double, past: Bool) -> some View {
+    private func block(_ b: Block, _ size: Double, past: Bool, short: Bool) -> some View {
         let e = b.event
         let checks = closed && (e.isReminder || e.isActivity)
         return Button { model.sheet = .edit(e) } label: {
-            Group {
-                if e.isActivity { routineBlock(e, size, checks) } else { eventBlock(e, size, checks) }
-            }
-            .clipped()
-            .contentShape(Rectangle())
+            eventBlock(e, size, checks, short)
+                .clipped()
+                .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .overlay(alignment: .topTrailing) { if checks { check(e, size) } }
+        .overlay(alignment: .topTrailing) { if checks { check(e, size, short) } }
         .saturation(past ? 0.5 : 1)
         .opacity(past ? 0.45 : 1)
     }
 
-    /// Lo que hay que cumplir: bloque sólido. Los recordatorios, con el panel derecho suave.
-    private func eventBlock(_ e: CalEvent, _ size: Double, _ checks: Bool) -> some View {
+    /// Eventos en color sólido; recordatorios y rutinas, en tono suave.
+    private func eventBlock(_ e: CalEvent, _ size: Double, _ checks: Bool, _ short: Bool) -> some View {
         let radius = max(9, style.cornerRadius)
-        let tint = e.isReminder ? palette.text.color : e.color.ink
+        let soft = e.isReminder || e.isActivity
+        let left = e.isActivity ? 0.32 : 1.0
+        let right = e.isActivity ? 0.14 : e.isReminder ? 0.26 : 1.0
         return HStack(alignment: .top, spacing: 2) {
-            Image(systemName: icon(e)).font(.system(size: size * 0.85, weight: .semibold)).foregroundStyle(e.color.ink)
-                .frame(height: size * 1.7)
-                .frame(width: size * 1.9)
+            Image(systemName: icon(e)).font(.system(size: size * 0.85, weight: .semibold))
+                .foregroundStyle(e.isActivity ? palette.text.color : e.color.ink)
+                .frame(width: size * 1.9, height: size * (short ? 1.2 : 1.7))
                 .frame(maxHeight: .infinity, alignment: .top)
-                .background(e.color.color, in: DualShape(radius: radius, leading: true))
-            texts(e, size, checks)
-                .foregroundStyle(tint)
-                .background(e.color.color.opacity(e.isReminder ? 0.26 : 1), in: DualShape(radius: radius, leading: false))
-                .background(palette.card.color, in: DualShape(radius: radius, leading: false))
+                .background(e.color.color.opacity(left), in: DualShape(radius: radius, leading: true))
+                .background(palette.card.color, in: DualShape(radius: radius, leading: true))
+            VStack(alignment: .leading, spacing: 1) {
+                Text(e.title.isEmpty ? L("Sin título") : e.title)
+                    .font(style.font(size, max(5, style.eventWeight))).strikethrough(e.completed)
+                if !short {
+                    Text(Fmt.span(e, model.library) + (e.location.isEmpty ? "" : " · " + e.location))
+                        .font(style.font(size * 0.8, 3)).opacity(0.75)
+                }
+            }
+            .lineLimit(1)
+            .padding(.vertical, short ? 0 : 2).padding(.leading, 7).padding(.trailing, checks ? size * 2 : 7)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .foregroundStyle(soft ? palette.text.color : e.color.ink)
+            .background(e.color.color.opacity(right), in: DualShape(radius: radius, leading: false))
+            .background(palette.card.color, in: DualShape(radius: radius, leading: false))
         }
     }
 
-    /// Lo que se puede mover: sin relleno y con borde discontinuo.
-    private func routineBlock(_ e: CalEvent, _ size: Double, _ checks: Bool) -> some View {
-        let shape = RoundedRectangle(cornerRadius: max(9, style.cornerRadius), style: .continuous)
-        return HStack(alignment: .top, spacing: 2) {
-            Image(systemName: icon(e)).font(.system(size: size * 0.85, weight: .medium)).foregroundStyle(e.color.color)
-                .frame(width: size * 1.9, height: size * 1.7)
-            texts(e, size, checks)
-        }
-        .overlay { shape.strokeBorder(e.color.color.opacity(0.8), style: StrokeStyle(lineWidth: 1.3, dash: [5, 4])) }
-    }
-
-    private func texts(_ e: CalEvent, _ size: Double, _ checks: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
-            Text(e.title.isEmpty ? L("Sin título") : e.title)
-                .font(style.font(size, e.isActivity ? 4 : max(5, style.eventWeight))).strikethrough(e.completed)
-            Text(Fmt.span(e, model.library) + (e.location.isEmpty ? "" : " · " + e.location))
-                .font(style.font(size * 0.8, 3)).opacity(0.75)
-        }
-        .lineLimit(1)
-        .padding(.vertical, 2).padding(.leading, 7).padding(.trailing, checks ? size * 2 : 7)
-        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-    }
-
-    private func check(_ e: CalEvent, _ size: Double) -> some View {
+    private func check(_ e: CalEvent, _ size: Double, _ short: Bool) -> some View {
         Button { withAnimation { model.toggleDone(e) } } label: {
             Image(systemName: e.completed ? "checkmark.circle.fill" : "circle").font(.system(size: size * 1.2)).foregroundStyle(e.color.color)
-                .frame(width: size * 2.4, height: size * 1.7).contentShape(Rectangle())
+                .frame(width: size * 2.4, height: size * (short ? 1.2 : 1.7)).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
         .accessibilityLabel(e.completed ? "Marcar como pendiente" : "Marcar como hecho")
@@ -251,7 +257,7 @@ struct DayTimeline: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .overlay(alignment: .trailing) { if closed && e.isReminder { check(e, size) } }
+        .overlay(alignment: .trailing) { if closed && e.isReminder { check(e, size, false) } }
     }
 
     @ViewBuilder private func nowLine(_ date: Date, _ hourH: Double, _ gutter: Double, _ width: Double, _ size: Double) -> some View {

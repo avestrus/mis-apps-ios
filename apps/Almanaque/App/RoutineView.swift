@@ -11,14 +11,8 @@ extension AppModel {
         guard routine.enabled, let since = routine.since, day >= since || routine.overrides[Routine.key(day)] != nil else { return ([], []) }
         let list = routine.list(on: day)
         guard !list.isEmpty else { return ([], []) }
-        let clock = DayClock(day: Calendar.current.startOfDay(for: day))
-        let from = clock.date(Double(routine.start) / 60), to = clock.date(Double(routine.end) / 60)
-        var busy: [ClosedRange<Int>] = []
-        for e in events where e.start < to && e.end > from && !e.allDay && !e.isReminder && e.end > e.start {
-            let a = Int((clock.hour(e.start) * 60).rounded()), b = Int((clock.hour(e.end) * 60).rounded())
-            if b > routine.start && a < routine.end && b > a { busy.append(a...b) }
-        }
-        return routine.place(list, busy: busy)
+        // Los eventos no la mueven: si coinciden, se ven uno al lado del otro.
+        return routine.place(list)
     }
 
     func activities(_ day: Date) -> [CalEvent] {
@@ -33,7 +27,7 @@ extension AppModel {
         }
     }
 
-    /// Las que hoy no caben por culpa de los eventos.
+    /// Las que no tienen hueco en ese día.
     func unplaced(_ day: Date) -> [Activity] { plan(day).left }
 
     /// Las actividades de madrugada pertenecen al día elegido, no al de su fecha.
@@ -91,7 +85,6 @@ struct RoutineView: View {
     var body: some View {
         @Bindable var model = model
         let current = list
-        // Al editar un día suelto se tienen en cuenta sus eventos.
         let times = placedTimes(current)
         let sorted = chronological(current, times)
         let missing = Set(onlyDay ? model.unplaced(day).map(\.id) : [])
@@ -327,7 +320,7 @@ private struct ActivityEditor: View {
                 Section {
                     Toggle("Hora concreta", isOn: Binding(get: { activity.fixed != nil }, set: { activity.fixed = $0 ? routine.start : nil }))
                     if activity.fixed != nil { DatePicker("Empieza", selection: time, displayedComponents: .hourAndMinute) }
-                } footer: { Text("Sin hora concreta, DUAL la coloca en el primer hueco y la mueve si tienes un evento.") }
+                } footer: { Text("Sin hora concreta, DUAL la coloca en el primer hueco libre de tu plantilla.") }
                 if !onlyDay {
                     Section("Días") {
                         WeekdayChips(calendar: model.library.appStyle.calendar, isOn: { activity.days.contains($0) }) { d in

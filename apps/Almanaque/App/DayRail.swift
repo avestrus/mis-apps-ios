@@ -85,7 +85,7 @@ struct DayRail: View {
                     let up = style.railMode == .minimal ? icon / 2 : 0
                     ZStack(alignment: .topLeading) {
                         ForEach(segments(clock, length)) { s in
-                            segment(s, date, axis).offset(y: lineTop + s.y)
+                            segment(s, date, icon, axis).offset(y: lineTop + s.y)
                         }
                         ForEach(stops(clock, length, date)) { stop in
                             // La hora de un evento cede el sitio a la hora actual si coinciden.
@@ -100,7 +100,7 @@ struct DayRail: View {
         }
     }
 
-    /// Las rutinas son tramos finos de color sobre la propia línea.
+    /// Las rutinas van a la izquierda de la línea, para no taparse con los eventos.
     private func segments(_ clock: DayClock, _ length: Double) -> [Stop] {
         let scale = length / (to - from)
         return model.activities(model.selected).compactMap { e in
@@ -110,14 +110,29 @@ struct DayRail: View {
         }
     }
 
-    private func segment(_ s: Stop, _ now: Date?, _ axis: Double) -> some View {
-        let e = s.events[0], past = s.isPast(now) || e.completed
+    private func segment(_ s: Stop, _ now: Date?, _ icon: Double, _ axis: Double) -> some View {
+        let e = s.events[0], past = s.isPast(now), progress = s.progress(now)
+        // Cabe entre el borde y el evento en curso, que es algo mayor.
+        let right = axis - icon * 0.6 - 3
+        let side = min(max(12, right - 2), icon * 0.75)
+        let width = past ? 5 : side
         return Button { if model.page == .day { model.sheet = .edit(e) } else { model.show(.day) } } label: {
-            Capsule().fill(e.color.color).frame(width: past ? 4 : 7, height: s.height).opacity(past ? 0.45 : 1)
-                .frame(width: 26).contentShape(Rectangle())
+            Capsule().fill(e.color.color.opacity(0.22))
+                .background(palette.card.color, in: Capsule())
+                .overlay(alignment: .top) { if let progress { e.color.color.opacity(0.4).frame(height: s.height * progress) } }
+                .clipShape(Capsule())
+                .overlay { Capsule().strokeBorder(e.color.color, lineWidth: 1.3) }
+                .overlay {
+                    if !past && s.height >= side * 0.85 {
+                        Image(systemName: e.completed ? "checkmark" : e.symbol).font(.system(size: side * 0.5, weight: .semibold)).foregroundStyle(e.color.color)
+                    }
+                }
+                .frame(width: width, height: s.height)
+                .opacity(past || e.completed ? 0.5 : 1)
+                .frame(width: side).contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .offset(x: axis - 13)
+        .offset(x: right - side)
         .accessibilityLabel("\(e.title), \(Fmt.time(e.start, model.library))")
     }
 

@@ -36,7 +36,7 @@ struct StructuredDay<Actions: View>: View {
             if a >= Double(first) { start() }
             if startShown && a - cursor >= 0.25 { out.append(.gap(from: cursor, to: a)) }
             let previous = events.prefix(while: { $0.id != e.id })
-            out.append(.event(e, overlaps: previous.contains { $0.end > e.start }))
+            out.append(.event(e, overlaps: previous.contains { $0.end > e.start && !$0.isActivity && !e.isActivity }))
             cursor = max(cursor, b)
         }
         start()
@@ -133,14 +133,14 @@ struct StructuredDay<Actions: View>: View {
         let progress: Double = e.end <= now || hours == 0 ? (e.start <= now ? 1 : 0) : min(max(now.timeIntervalSince(e.start) / e.end.timeIntervalSince(e.start), 0), 1)
         let running = progress > 0 && progress < 1
         return HStack(spacing: 12) {
-            Capsule().fill(e.color.color.opacity(e.isActivity ? 0 : running ? 0.45 : 1))
+            Capsule().fill(e.color.color.opacity(e.isActivity ? 0.2 : running ? 0.45 : 1))
                 .overlay(alignment: .top) {
                     // La cápsula del evento en curso se va llenando.
                     if running { GeometryReader { g in e.color.color.opacity(e.isActivity ? 0.35 : 1).frame(height: g.size.height * progress) } }
                 }
                 .clipShape(Capsule())
                 .overlay { Image(systemName: e.symbol).font(.system(size: size * 1.2, weight: .semibold)).foregroundStyle(e.isActivity ? e.color.color : .white) }
-                .overlay { if e.isActivity { Capsule().strokeBorder(e.color.color.opacity(0.8), style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])) } }
+                .overlay { if e.isActivity { Capsule().strokeBorder(e.color.color.opacity(0.7), lineWidth: 1.5) } }
                 .frame(width: pill, height: min(size * 10, max(pill, hours * size * 2.8)))
             Button { model.sheet = .edit(e) } label: {
                 VStack(alignment: .leading, spacing: 2) {

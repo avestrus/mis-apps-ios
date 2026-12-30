@@ -13725,49 +13725,49 @@
     }
    }
   },
-  "Sin hora concreta, DUAL la coloca en el primer hueco y la mueve si tienes un evento.": {
+  "Sin hora concreta, DUAL la coloca en el primer hueco libre de tu plantilla.": {
    "extractionState": "manual",
    "localizations": {
     "ca": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sense hora concreta, DUAL la posa al primer forat i la mou si tens un esdeveniment."
+      "value": "Sense hora concreta, DUAL la posa al primer forat lliure de la teva plantilla."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ohne feste Uhrzeit legt DUAL sie in die erste freie Lücke und verschiebt sie bei Ereignissen."
+      "value": "Ohne feste Uhrzeit legt DUAL sie in die erste freie Lücke deiner Vorlage."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Without a set time, DUAL puts it in the first free slot and moves it if you have an event."
+      "value": "Without a set time, DUAL puts it in the first free slot of your template."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sin hora concreta, DUAL la coloca en el primer hueco y la mueve si tienes un evento."
+      "value": "Sin hora concreta, DUAL la coloca en el primer hueco libre de tu plantilla."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sans heure fixe, DUAL la place dans le premier créneau et la déplace si vous avez un événement."
+      "value": "Sans heure fixe, DUAL la place dans le premier créneau libre de votre modèle."
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Senza un’ora precisa, DUAL la mette nel primo spazio libero e la sposta se hai un evento."
+      "value": "Senza un’ora precisa, DUAL la mette nel primo spazio libero del tuo modello."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sem hora definida, o DUAL coloca-a no primeiro espaço livre e move-a se tiveres um evento."
+      "value": "Sem hora definida, o DUAL coloca-a no primeiro espaço livre do teu modelo."
      }
     }
    }

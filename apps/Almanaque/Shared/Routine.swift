@@ -53,8 +53,8 @@ struct Routine: Codable, Hashable {
     }
 
     /// Las de hora concreta no se mueven; las demás van en orden al primer hueco libre.
-    func place(_ list: [Activity], busy: [ClosedRange<Int>] = []) -> (slots: [Slot], left: [Activity]) {
-        var slots: [Slot] = [], left: [Activity] = [], taken = busy
+    func place(_ list: [Activity]) -> (slots: [Slot], left: [Activity]) {
+        var slots: [Slot] = [], left: [Activity] = [], taken: [ClosedRange<Int>] = []
         for a in list {
             guard let at = a.fixed else { continue }
             let clash = taken.contains { $0.lowerBound < at + a.minutes && $0.upperBound > at }
