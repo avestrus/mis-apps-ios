@@ -12,6 +12,7 @@ struct CalEvent: Identifiable, Hashable {
     var calendarID: String
     var location: String
     var isHoliday: Bool
+    var symbol = "calendar"
 
     var id: String { "\(eventID)-\(start.timeIntervalSince1970)" }
 
@@ -33,13 +34,13 @@ enum EventProvider {
     }
 
     static func events(from: Date, to: Date, library: Library) -> [CalEvent] {
-        if isDemo { return demoEvents().filter { $0.end > from && $0.start < to } }
+        if isDemo { return demoEvents().filter { $0.end > from && $0.start < to }.map { dress($0, library) } }
         guard authorized else { return [] }
         let calendars = store.calendars(for: .event).filter { !library.hiddenCalendars.contains($0.calendarIdentifier) }
         guard !calendars.isEmpty else { return [] }
         let holidays = Set(calendars.filter { isHolidayCalendar($0, library) }.map(\.calendarIdentifier))
         return store.events(matching: store.predicateForEvents(withStart: from, end: to, calendars: calendars))
-            .map { convert($0, holidays: holidays) }
+            .map { dress(convert($0, holidays: holidays), library) }
             .sorted(by: order)
     }
 
@@ -48,6 +49,15 @@ enum EventProvider {
         return CalEvent(eventID: e.eventIdentifier ?? UUID().uuidString, title: e.title ?? "", start: e.startDate, end: e.endDate,
                         allDay: e.isAllDay, color: RGBA(UIColor(cgColor: e.calendar?.cgColor ?? UIColor.systemBlue.cgColor)),
                         calendarID: id, location: e.location ?? "", isHoliday: holidays.contains(id))
+    }
+
+    /// Añade el símbolo y, si el usuario ha elegido uno, el color propio.
+    static func dress(_ event: CalEvent, _ library: Library) -> CalEvent {
+        var e = event
+        let look = library.looks[EventIcon.key(e.title)]
+        e.symbol = look.flatMap { $0.symbol.isEmpty ? nil : $0.symbol } ?? EventIcon.automatic(e.title, holiday: e.isHoliday)
+        if let color = look?.color { e.color = color }
+        return e
     }
 
     static func order(_ a: CalEvent, _ b: CalEvent) -> Bool {

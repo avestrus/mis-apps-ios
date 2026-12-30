@@ -15,9 +15,28 @@ struct DemoScreen: View {
         case "xl3": page { three(custom("Crema", .solid, .serif, .square), 2) }
         case "widgets": page { widgets }
         // Pantalla interior del Duo, reducida para que quepa en la exterior.
-        case "abierto": MonthScreen().safeAreaPadding(.trailing, 95).frame(width: 951, height: 669).scaleEffect(0.48).frame(width: 456, height: 321)
+        case "abierto": opened()
+        case "abierto2": opened().onAppear { structured() }
+        case "cerrado2": MonthScreen().onAppear { structured() }
+        case "margenes": MonthScreen().onAppear { model.adjusting = true }
         default: MonthScreen()
         }
+    }
+
+    private func opened() -> some View {
+        ZStack {
+            Color.gray
+            MonthScreen().safeAreaPadding(.trailing, 95).frame(width: 951, height: 669).clipped().scaleEffect(0.48).frame(width: 456, height: 321)
+        }.ignoresSafeArea()
+    }
+
+    private func structured() {
+        guard let i = model.library.styles.firstIndex(where: { $0.id == model.library.appStyleID }) else { return }
+        model.library.styles[i].palette = Theme.named("Atardecer")
+        model.library.styles[i].backgroundKind = .gradient
+        model.library.styles[i].railMode = .structured
+        model.library.styles[i].dayViewClosed = .structured
+        model.library.styles[i].dayViewOpen = .structured
     }
 
     private var events: [CalEvent] { EventProvider.demoEvents() }

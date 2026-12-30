@@ -24,6 +24,9 @@ struct Library: Codable, Hashable {
     /// Horas que abarca la línea temporal; más de 24 significa que sigue en la madrugada siguiente.
     var timelineStart = 8
     var timelineEnd = 24
+    var looks: [String: EventLook] = [:]
+    /// Eventos marcados como hechos (identificador de la aparición → fecha).
+    var done: [String: Date] = [:]
     var templates: [EventTemplate] = []
 
     static var initial: Library {
@@ -72,12 +75,28 @@ enum SharedStore {
               var saved = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return .initial }
         // Completa con valores por defecto lo que falte, para no perder ajustes al añadir opciones nuevas.
         if let styles = saved["styles"] as? [[String: Any]], let base = json(CalendarStyle()) {
-            saved["styles"] = styles.map { base.merging($0) { $1 } }
+            saved["styles"] = styles.map { merge(base, migrate($0)) }
         }
-        if let base = json(Library.initial) { saved = base.merging(saved) { $1 } }
+        if let base = json(Library.initial) { saved = merge(base, saved) }
         guard let merged = try? JSONSerialization.data(withJSONObject: saved),
               let library = try? JSONDecoder().decode(Library.self, from: merged), !library.styles.isEmpty else { return .initial }
         return library
+    }
+
+    private static func merge(_ base: [String: Any], _ new: [String: Any]) -> [String: Any] {
+        base.merging(new) { old, new in
+            if let old = old as? [String: Any], let new = new as? [String: Any] { return merge(old, new) }
+            return new
+        }
+    }
+
+    /// Hasta la 1.1.1 los márgenes eran comunes a las dos pantallas.
+    private static func migrate(_ style: [String: Any]) -> [String: Any] {
+        guard style["closed"] == nil, let top = style["appTopMargin"], let side = style["appSideMargin"] else { return style }
+        var out = style
+        out["closed"] = ["top": top, "side": side]
+        out["open"] = ["top": top, "side": side]
+        return out
     }
 
     static func save(_ library: Library) {

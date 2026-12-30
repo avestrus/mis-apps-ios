@@ -139,6 +139,33 @@ enum EventDisplay: String, Option {
     var label: String { switch self { case .titles: "Títulos"; case .dots: "Puntos"; case .underline: "Subrayado"; case .none: "Ocultar" } }
 }
 
+enum RailMode: String, Option {
+    case minimal, structured, hidden
+    var label: String { switch self { case .minimal: "Minimalista"; case .structured: "Cápsulas"; case .hidden: "Oculto" } }
+}
+
+enum ClosedDayView: String, Option {
+    case cards, structured
+    var label: String { switch self { case .cards: "Tarjetas"; case .structured: "Structured" } }
+}
+
+enum OpenDayView: String, Option {
+    case hours, structured
+    var label: String { switch self { case .hours: "Horas"; case .structured: "Structured" } }
+}
+
+/// Márgenes de la app en una de las dos pantallas del iPhone Duo.
+struct ScreenLayout: Codable, Hashable {
+    var top = 0.0
+    var side = 20.0
+    /// Parte de la altura que ocupa el calendario.
+    var split = 0.62
+    var dayTop = 14.0
+    var railTop = 0.0
+    var railBottom = 0.0
+    var railShift = 0.0
+}
+
 // MARK: - Estilo
 
 struct CalendarStyle: Codable, Hashable, Identifiable {
@@ -185,11 +212,33 @@ struct CalendarStyle: Codable, Hashable, Identifiable {
     var dimPast = false
     var dimSideMonths = false
     var padding = 14.0
-    var appTopMargin = 0.0
-    var appSideMargin = 20.0
+
+    // Pantalla de la app, con valores propios para el iPhone cerrado y abierto.
+    var closed = ScreenLayout()
+    var open = ScreenLayout()
+
+    var dayViewClosed = ClosedDayView.cards
+    var dayViewOpen = OpenDayView.hours
+
+    var railMode = RailMode.minimal
+    var railFullDay = true
+    var railHours = true
+    var railIconSize = 27.0
+    var railTextScale = 1.0
+    var railLineWidth = 1.0
+    var railAutoColor = true
+    var railColor = RGBA(0xFFFFFF)
 
     func palette(_ scheme: ColorScheme) -> Palette {
         useDarkPalette && scheme == .dark ? darkPalette : palette
+    }
+
+    /// Blanco sobre fondos de color y el color del texto sobre fondos muy claros.
+    func railTint(_ p: Palette) -> Color {
+        guard railAutoColor else { return railColor.color }
+        func light(_ c: RGBA) -> Double { 0.299 * c.r + 0.587 * c.g + 0.114 * c.b }
+        let value = backgroundKind == .gradient ? (light(p.background) + light(p.background2)) / 2 : light(p.background)
+        return value > 0.82 ? p.text.color : .white
     }
 
     static let weights: [Font.Weight] = [.ultraLight, .thin, .light, .regular, .medium, .semibold, .bold, .heavy, .black]

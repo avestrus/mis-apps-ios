@@ -12,6 +12,8 @@ final class AppModel {
     var events: [CalEvent] = []
     var authorized = EventProvider.authorized
     var sheet: AppSheet?
+    /// Panel para mover los márgenes viendo el calendario.
+    var adjusting = false
     @ObservationIgnored private var saveTask: Task<Void, Never>?
     @ObservationIgnored private var loadTask: Task<Void, Never>?
 
@@ -63,6 +65,22 @@ final class AppModel {
     }
 
     func eventsOn(_ day: Date) -> [CalEvent] { events.filter { $0.covers(day) } }
+
+    func isDone(_ e: CalEvent) -> Bool { library.done[e.id] != nil }
+
+    func toggleDone(_ e: CalEvent) {
+        if library.done.removeValue(forKey: e.id) == nil { library.done[e.id] = e.start }
+        // Las marcas antiguas no hacen falta.
+        let limit = Date().addingTimeInterval(-60 * 86400)
+        library.done = library.done.filter { $0.value > limit }
+    }
+
+    func setLook(_ look: EventLook, for title: String) {
+        let key = EventIcon.key(title)
+        guard !key.isEmpty, (library.looks[key] ?? EventLook()) != look else { return }
+        library.looks[key] = look == EventLook() ? nil : look
+        reload()
+    }
 
     func delete(_ event: CalEvent, future: Bool) {
         guard let e = EventProvider.original(of: event) else { return }

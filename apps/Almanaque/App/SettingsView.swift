@@ -33,6 +33,10 @@ struct SettingsView: View {
                         var s = CalendarStyle(); s.name = "Estilo \(model.library.styles.count + 1)"
                         model.library.styles.append(s)
                     }
+                    Button("Ajustar márgenes en pantalla", systemImage: "slider.horizontal.below.rectangle") {
+                        model.adjusting = true
+                        dismiss()
+                    }
                 } header: { Text("Mis estilos") } footer: {
                     Text("Toca un estilo para cambiar sus colores, fondo, fuentes y tamaños. En cada widget puedes elegir uno distinto: mantenlo pulsado y toca «Editar widget».")
                 }
@@ -136,6 +140,7 @@ struct StyleForm: View {
     @State private var editDark = false
     @State private var preview = 0
     @State private var photo: PhotosPickerItem?
+    @State private var copied = false
 
     private var palette: Binding<Palette> { editDark && style.useDarkPalette ? $style.darkPalette : $style.palette }
 
@@ -151,6 +156,18 @@ struct StyleForm: View {
                 titleSection
                 days
                 eventsSection
+                daySection
+                railSection
+                layout("Márgenes con el iPhone cerrado", $style.closed, open: false)
+                layout("Márgenes con el iPhone abierto", $style.open, open: true)
+                Section {
+                    Button(copied ? "Copiado" : "Copiar todos los valores", systemImage: copied ? "checkmark" : "doc.on.doc") {
+                        let encoder = JSONEncoder()
+                        encoder.outputFormatting = [.sortedKeys]
+                        UIPasteboard.general.string = (try? encoder.encode(style)).flatMap { String(data: $0, encoding: .utf8) }
+                        copied = true
+                    }
+                } footer: { Text("Copia este estilo como texto para fijarlo más adelante como predeterminado.") }
             }
         }
         .navigationBarTitleDisplayMode(.inline)
@@ -298,9 +315,42 @@ struct StyleForm: View {
             choice("Mostrar eventos como", $style.eventDisplay)
             Toggle("Rellenar los de todo el día", isOn: $style.eventFill)
             Toggle("Atenuar el mes pasado y el siguiente", isOn: $style.dimSideMonths)
-            slider("Margen superior en la app", $style.appTopMargin, -50...60, "%+.0f")
-            slider("Margen lateral en la app", $style.appSideMargin, 8...44, "%.0f")
             slider("Margen del widget", $style.padding, 4...30, "%.0f")
+        }
+    }
+
+    private var daySection: some View {
+        Section("Vista del día") {
+            choice("iPhone cerrado", $style.dayViewClosed)
+            choice("iPhone abierto", $style.dayViewOpen)
+        }
+    }
+
+    private var railSection: some View {
+        Section {
+            choice("Aspecto", $style.railMode)
+            if style.railMode != .hidden {
+                Toggle("Día completo (00 – 24)", isOn: $style.railFullDay)
+                Toggle("Mostrar las horas", isOn: $style.railHours)
+                slider("Tamaño de los símbolos", $style.railIconSize, 18...40, "%.0f")
+                slider("Tamaño de las horas", $style.railTextScale, 0.7...1.6, "%.2f×")
+                slider("Grosor de la línea", $style.railLineWidth, 0.5...5, "%.1f")
+                Toggle("Color automático", isOn: $style.railAutoColor)
+                if !style.railAutoColor {
+                    ColorPicker("Color de la línea y las horas", selection: Binding(get: { style.railColor.color }, set: { style.railColor = RGBA($0) }))
+                }
+            }
+        } header: { Text("Resumen lateral") } footer: {
+            Text("La franja bajo la hora y la batería. Si «Día completo» está apagado, usa las horas de la línea temporal.")
+        }
+    }
+
+    private func layout(_ title: String, _ screen: Binding<ScreenLayout>, open: Bool) -> some View {
+        Section(title) {
+            ForEach(LayoutControl.all.filter { open || !$0.openOnly }) { c in
+                slider(c.label, screen[dynamicMember: c.key], c.range, c.format)
+            }
+            Button("Restablecer") { screen.wrappedValue = ScreenLayout() }
         }
     }
 

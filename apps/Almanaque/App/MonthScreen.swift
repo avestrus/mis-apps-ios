@@ -12,8 +12,10 @@ struct MonthScreen: View {
         let p = style.palette(scheme)
         GeometryReader { geo in
             let wide = geo.size.width > 600
-            let top = topMargin(geo, wide: wide) + style.appTopMargin
-            let left: CGFloat? = wide ? (geo.size.width - style.appSideMargin - 24) * 0.47 : nil
+            let screen = wide ? style.open : style.closed
+            let insets = geo.safeAreaInsets
+            let top = topMargin(geo, wide: wide) + screen.top
+            let left: CGFloat? = wide ? (geo.size.width - screen.side - 24) * 0.47 : nil
             HStack(spacing: 24) {
                 VStack(spacing: 8) {
                     VStack(spacing: 6) {
@@ -21,19 +23,40 @@ struct MonthScreen: View {
                         WeekdayHeader(style: style, palette: p, size: 10 * style.weekdayScale)
                         pager(style, p)
                     }
-                    .frame(height: max(200, (geo.size.height - top) * 0.62))
-                    DayPanel(style: style, palette: p)
+                    .frame(height: max(180, (geo.size.height - top) * screen.split))
+                    if !wide && style.dayViewClosed == .structured {
+                        StructuredDay(style: style, palette: p, showsActions: true)
+                    } else {
+                        DayPanel(style: style, palette: p)
+                    }
                 }
                 .padding(.top, max(0, top))
                 .frame(width: left)
                 if wide {
-                    DayTimeline(style: style, palette: p)
-                        .padding(.top, 14)
+                    Group {
+                        if style.dayViewOpen == .structured {
+                            StructuredDay(style: style, palette: p, showsActions: false)
+                        } else {
+                            DayTimeline(style: style, palette: p)
+                        }
+                    }
+                    .padding(.top, max(0, screen.dayTop))
                 }
             }
-            .padding(.leading, style.appSideMargin)
+            .padding(.leading, screen.side)
             // El hueco de la hora y la batería ya separa el contenido del borde derecho.
-            .padding(.trailing, geo.safeAreaInsets.trailing > 30 ? 10 : style.appSideMargin)
+            .padding(.trailing, insets.trailing > 30 ? 10 : screen.side)
+            .overlay(alignment: .topLeading) {
+                // El resumen del día ocupa la franja libre bajo la hora y la batería.
+                if insets.trailing > 30 && style.railMode != .hidden {
+                    DayRail(style: style, palette: p, screen: screen, statusHeight: wide ? 116 : 170)
+                        .frame(width: insets.trailing, height: geo.size.height + insets.top + insets.bottom)
+                        .offset(x: geo.size.width, y: -insets.top)
+                }
+            }
+            .overlay {
+                if model.adjusting { AdjustPanel(wide: wide, hasRail: insets.trailing > 30 && style.railMode != .hidden) }
+            }
         }
         .background { StyleBackground(style: style, palette: p).ignoresSafeArea() }
         .tint(p.selection.color)

@@ -47,6 +47,7 @@ struct EventEditor: View {
     @State private var until = Date()
     @State private var alarms: Set<Int> = []
     @State private var suggestions: [CalEvent] = []
+    @State private var look = EventLook()
     @State private var askSave = false
     @State private var askDelete = false
     @State private var error: String?
@@ -111,6 +112,14 @@ struct EventEditor: View {
                 }
                 .disabled(readOnly)
                 Section {
+                    NavigationLink { LookPicker(look: $look, title: title) } label: {
+                        LabeledContent("Símbolo y color") {
+                            Image(systemName: look.symbol.isEmpty ? EventIcon.automatic(title, holiday: event?.isHoliday ?? false) : look.symbol)
+                                .foregroundStyle(look.color?.color ?? calendarColor)
+                        }
+                    }
+                } footer: { Text("Se aplica a todos los eventos con este mismo título.") }
+                Section {
                     if let link = URL(string: url), link.scheme?.hasPrefix("http") == true { Link("Abrir enlace", destination: link) }
                     if !location.isEmpty, let q = location.addingPercentEncoding(withAllowedCharacters: .alphanumerics), let maps = URL(string: "https://maps.apple.com/?q=\(q)") {
                         Link("Ver en Mapas", destination: maps)
@@ -138,7 +147,12 @@ struct EventEditor: View {
             .alert("No se ha podido guardar", isPresented: Binding(get: { error != nil }, set: { if !$0 { error = nil } })) {} message: { Text(error ?? "") }
         }
         .onAppear(perform: load)
+        .onChange(of: look) { if let event { model.setLook(look, for: event.title) } }
         .onChange(of: start) { old, new in end = end.addingTimeInterval(new.timeIntervalSince(old)) }
+    }
+
+    private var calendarColor: Color {
+        calendars.first { $0.calendarIdentifier == calendarID }.map { Color(cgColor: $0.cgColor) } ?? event?.color.color ?? .accentColor
     }
 
     private var matches: [CalEvent] {
@@ -149,6 +163,7 @@ struct EventEditor: View {
     private func load() {
         guard original == nil, calendarID.isEmpty else { return }
         let cal = Calendar.current
+        if let event { look = model.library.looks[EventIcon.key(event.title)] ?? EventLook() }
         if let event, let e = EventProvider.original(of: event) {
             original = e
             title = e.title ?? ""
@@ -213,6 +228,7 @@ struct EventEditor: View {
         }
         do {
             try EventProvider.store.save(e, span: span)
+            if look != EventLook() { model.setLook(look, for: title) }
             model.go(to: start)
             model.changed()
             dismiss()
@@ -225,6 +241,46 @@ struct EventEditor: View {
     private func remove(_ future: Bool) {
         if let event { model.delete(event, future: future) }
         dismiss()
+    }
+}
+
+struct LookPicker: View {
+    @Binding var look: EventLook
+    let title: String
+
+    var body: some View {
+        let tint = look.color?.color ?? .accentColor
+        Form {
+            Section("Color") {
+                Toggle("Color propio", isOn: Binding(get: { look.color != nil }, set: { look.color = $0 ? RGBA(0xF2545B) : nil }))
+                if look.color != nil {
+                    ColorPicker("Color", selection: Binding(get: { tint }, set: { look.color = RGBA($0) }), supportsOpacity: false)
+                }
+            }
+            Section("Símbolo") {
+                Button { look.symbol = "" } label: {
+                    HStack {
+                        Label("Automático", systemImage: EventIcon.automatic(title))
+                        Spacer()
+                        if look.symbol.isEmpty { Image(systemName: "checkmark") }
+                    }
+                }
+                LazyVGrid(columns: [GridItem(.adaptive(minimum: 46))], spacing: 10) {
+                    ForEach(EventIcon.choices, id: \.self) { s in
+                        Button { look.symbol = s } label: {
+                            Image(systemName: s).font(.system(size: 19))
+                                .foregroundStyle(look.symbol == s ? Color.white : Color.primary)
+                                .frame(width: 44, height: 44)
+                                .background(look.symbol == s ? tint : Color.secondary.opacity(0.12), in: Circle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel(s)
+                    }
+                }
+                .padding(.vertical, 6)
+            }
+        }
+        .navigationTitle("Símbolo y color")
     }
 }
 
