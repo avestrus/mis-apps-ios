@@ -35,7 +35,7 @@ struct DayTimeline: View {
 
     private var timed: [CalEvent] {
         let from = dayStart, to = max(date(at: last), date(at: 24))
-        return model.events.filter { !$0.allDay && $0.start < to && ($0.end > from || $0.start == from) }
+        return (model.events + model.activities(model.selected)).filter { !$0.allDay && $0.start < to && ($0.end > from || $0.start == from) }
     }
 
     /// Los que se solapan se reparten en columnas.
@@ -68,7 +68,7 @@ struct DayTimeline: View {
     /// Todo el día, y también lo que queda fuera de las horas visibles, para que no se pierda nada.
     private var strip: [CalEvent] {
         let shown = Set(blocks.map(\.id))
-        return model.eventsOn(model.selected).filter { $0.allDay || !shown.contains($0.id) }
+        return model.itemsOn(model.selected).filter { $0.allDay || !shown.contains($0.id) }
     }
 
     var body: some View {
@@ -136,11 +136,11 @@ struct DayTimeline: View {
         let radius = max(9, style.cornerRadius)
         return Button { model.sheet = .edit(e) } label: {
             HStack(alignment: .top, spacing: 2) {
-                Image(systemName: icon(e)).font(.system(size: size * 0.85, weight: .semibold)).foregroundStyle(e.color.ink)
+                Image(systemName: icon(e)).font(.system(size: size * 0.85, weight: .semibold)).foregroundStyle(e.isActivity ? palette.text.color : e.color.ink)
                     .frame(height: size * 1.7)
                     .frame(width: size * 1.9)
                     .frame(maxHeight: .infinity, alignment: .top)
-                    .background(e.color.color, in: DualShape(radius: radius, leading: true))
+                    .background(e.color.color.opacity(e.isActivity ? 0.32 : 1), in: DualShape(radius: radius, leading: true))
                 VStack(alignment: .leading, spacing: 1) {
                     Text(e.title.isEmpty ? L("Sin título") : e.title).font(style.font(size, max(5, style.eventWeight))).strikethrough(e.completed)
                     Text(Fmt.span(e, model.library) + (e.location.isEmpty ? "" : " · " + e.location))
@@ -149,8 +149,8 @@ struct DayTimeline: View {
                 .lineLimit(1)
                 .padding(.vertical, 2).padding(.horizontal, 7)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
-                .background(e.color.color.opacity(0.26), in: DualShape(radius: radius, leading: false))
-                .background(palette.card.color, in: DualShape(radius: radius, leading: false))
+                .background(e.color.color.opacity(e.isActivity ? 0.1 : 0.26), in: DualShape(radius: radius, leading: false))
+                .background(palette.card.color.opacity(e.isActivity ? 0.5 : 1), in: DualShape(radius: radius, leading: false))
             }
             .clipped()
             .contentShape(Rectangle())

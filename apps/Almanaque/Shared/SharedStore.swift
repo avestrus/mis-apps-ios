@@ -3,16 +3,6 @@ import SwiftUI
 import UIKit
 import CoreText
 
-struct EventTemplate: Codable, Hashable, Identifiable {
-    var id = UUID()
-    var title = ""
-    var allDay = false
-    var startMinutes = 9 * 60
-    var durationMinutes = 60
-    var calendarID = ""
-    var location = ""
-}
-
 struct Library: Codable, Hashable {
     var styles: [CalendarStyle]
     var appStyleID: UUID
@@ -32,7 +22,7 @@ struct Library: Codable, Hashable {
     var looks: [String: EventLook] = [:]
     /// Eventos marcados como hechos (identificador de la aparición → fecha).
     var done: [String: Date] = [:]
-    var templates: [EventTemplate] = []
+    var routine = Routine()
 
     static var initial: Library {
         let app = CalendarStyle.appDefault, widget = CalendarStyle.widgetDefault

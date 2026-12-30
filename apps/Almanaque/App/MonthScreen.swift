@@ -65,9 +65,9 @@ struct MonthScreen: View {
             switch sheet {
             case .settings: SettingsView()
             case .search: SearchView()
-            case .templates: TemplatesView(day: model.selected)
+            case .routine(let e, let onlyDay): RoutineView(day: model.selected, open: e?.eventID, onlyDay: onlyDay)
             case .edit(let e): if let e {
-                    if e.isReminder { ReminderEditor(item: e, day: model.selected) } else { EventEditor(event: e, day: model.selected) }
+                    if e.isReminder { ReminderEditor(item: e, day: model.selected) } else if e.isActivity { RoutineView(day: model.selected, open: e.eventID, onlyDay: true) } else { EventEditor(event: e, day: model.selected) }
                 } else {
                     NewItemView(day: model.selected)
                 }
@@ -97,8 +97,11 @@ struct MonthScreen: View {
             }
             .lineLimit(1).minimumScaleFactor(0.5)
             .frame(maxWidth: .infinity, alignment: style.titleAlignment.alignment)
+            .contentShape(Rectangle())
+            .onTapGesture { withAnimation { model.go(to: Date()) } }
+            .accessibilityAddTraits(.isButton)
+            .accessibilityHint("Ir a hoy")
             button("magnifyingglass", "Buscar") { model.sheet = .search }
-            button("calendar", "Ir a hoy") { withAnimation { model.go(to: Date()) } }
             button("gearshape", "Ajustes") { model.sheet = .settings }
         }
         .foregroundStyle(p.text.color)
@@ -158,15 +161,19 @@ struct DayPanel: View {
                         }.font(style.font(size, 3))
                     }
                 }
-                ForEach(model.eventsOn(day)) { event in
+                UnplacedNote(style: style, palette: palette)
+                ForEach(model.itemsOn(day)) { event in
                     Button { model.sheet = .edit(event) } label: { row(event, size) }
                         .buttonStyle(.plain)
                         .contextMenu {
-                            if !event.isReminder {
+                            if !event.isReminder && !event.isActivity {
                                 Button("Copiar a otros días", systemImage: "doc.on.doc") { model.sheet = .copy(event) }
-                                Button("Guardar como plantilla", systemImage: "square.and.arrow.down") { saveTemplate(event) }
                             }
-                            Button("Eliminar", systemImage: "trash", role: .destructive) { deleting = event }
+                            if event.isActivity {
+                                Button("Quitar de este día", systemImage: "minus.circle", role: .destructive) { model.removeActivity(event) }
+                            } else {
+                                Button("Eliminar", systemImage: "trash", role: .destructive) { deleting = event }
+                            }
                         }
                 }
                 HStack(spacing: 6) {
@@ -179,9 +186,9 @@ struct DayPanel: View {
                     Button { model.sheet = .reminders } label: {
                         card { Image(systemName: "checklist").font(.system(size: size)) }
                     }.accessibilityLabel("Recordatorios")
-                    Button { model.sheet = .templates } label: {
-                        card { Image(systemName: "list.bullet.rectangle.portrait").font(.system(size: size)) }
-                    }.accessibilityLabel("Plantillas")
+                    Button { model.sheet = .routine(nil, onlyDay: false) } label: {
+                        card { Image(systemName: "calendar.day.timeline.left").font(.system(size: size)) }
+                    }.accessibilityLabel("Plantilla del día")
                 }
                 .buttonStyle(.plain)
                 .disabled(!model.authorized)
@@ -197,13 +204,6 @@ struct DayPanel: View {
                 Button("Eliminar este y los siguientes", role: .destructive) { model.delete(event, future: true) }
             }
         }
-    }
-
-    private func saveTemplate(_ e: CalEvent) {
-        let cal = Calendar.current
-        model.library.templates.append(EventTemplate(
-            title: e.title, allDay: e.allDay, startMinutes: cal.component(.hour, from: e.start) * 60 + cal.component(.minute, from: e.start),
-            durationMinutes: max(5, Int(e.end.timeIntervalSince(e.start) / 60)), calendarID: e.calendarID, location: e.location))
     }
 
     private var outer: Double { max(14, style.cornerRadius) }
@@ -224,11 +224,12 @@ struct DayPanel: View {
                 }
             }
             .lineLimit(1).minimumScaleFactor(0.7)
-            .foregroundStyle(e.color.ink)
+            .foregroundStyle(e.isActivity ? palette.text.color : e.color.ink)
             .padding(.horizontal, 12).padding(.vertical, 11)
             .frame(width: size * (model.library.use24h ? 2.8 : 4.2) + 24, alignment: .leading)
             .frame(maxHeight: .infinity)
-            .background(e.color.color, in: DualShape(radius: outer, leading: true))
+            // Las actividades de la plantilla van en trazo más suave que los eventos.
+            .background(e.color.color.opacity(e.isActivity ? 0.3 : 1), in: DualShape(radius: outer, leading: true))
             HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(e.title.isEmpty ? L("Sin título") : e.title).font(style.font(size, max(style.eventWeight, 4))).strikethrough(e.completed)
@@ -236,7 +237,7 @@ struct DayPanel: View {
                     if !e.location.isEmpty { Text(e.location).font(style.font(size * 0.8, 3)).foregroundStyle(palette.secondary.color).lineLimit(1) }
                 }
                 Spacer(minLength: 0)
-                if e.isReminder {
+                if e.isReminder || e.isActivity {
                     Button { withAnimation { model.toggleDone(e) } } label: {
                         Image(systemName: e.completed ? "checkmark.circle.fill" : "circle").font(.system(size: size * 1.5)).foregroundStyle(e.color.color)
                             .padding(.horizontal, 4).contentShape(Rectangle())
@@ -249,7 +250,7 @@ struct DayPanel: View {
             }
             .padding(.horizontal, 12).padding(.vertical, 11)
             .frame(maxHeight: .infinity)
-            .background(palette.card.color, in: DualShape(radius: outer, leading: false))
+            .background(palette.card.color.opacity(e.isActivity ? 0.55 : 1), in: DualShape(radius: outer, leading: false))
         }
         .fixedSize(horizontal: false, vertical: true)
         .contentShape(Rectangle())

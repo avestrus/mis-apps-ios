@@ -1,6 +1,53 @@
 {
  "sourceLanguage": "en",
  "strings": {
+  "%@ de %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ de %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ von %@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ of %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ de %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ sur %@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ di %@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%@ de %@"
+     }
+    }
+   }
+  },
   "%@ libres": {
    "extractionState": "manual",
    "localizations": {
@@ -518,6 +565,53 @@
     }
    }
   },
+  "A esa hora ya tienes otra actividad.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A aquesta hora ja tens una altra activitat."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zu dieser Zeit hast du schon eine Aktivität."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "You already have another activity at that time."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A esa hora ya tienes otra actividad."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vous avez déjà une autre activité à cette heure."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A quell’ora hai già un’altra attività."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A essa hora já tens outra atividade."
+     }
+    }
+   }
+  },
   "A la hora": {
    "extractionState": "manual",
    "localizations": {
@@ -749,6 +843,100 @@
      "stringUnit": {
       "state": "translated",
       "value": "Acesso aos lembretes"
+     }
+    }
+   }
+  },
+  "Actividad": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Activitat"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aktivität"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Activity"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Actividad"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Activité"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Attività"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Atividade"
+     }
+    }
+   }
+  },
+  "Actividades": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Activitats"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aktivitäten"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Activities"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Actividades"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Activités"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Attività"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Atividades"
      }
     }
    }
@@ -1642,6 +1830,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Alertas"
+     }
+    }
+   }
+  },
+  "Añadir actividad": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Afegeix una activitat"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aktivität hinzufügen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Add activity"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Añadir actividad"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajouter une activité"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aggiungi attività"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adicionar atividade"
      }
     }
    }
@@ -4560,49 +4795,49 @@
     }
    }
   },
-  "Duración: %lld h %lld min": {
+  "Duración": {
    "extractionState": "manual",
    "localizations": {
     "ca": {
      "stringUnit": {
       "state": "translated",
-      "value": "Durada: %lld h %lld min"
+      "value": "Durada"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Dauer: %lld Std. %lld Min."
+      "value": "Dauer"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Duration: %lld h %lld min"
+      "value": "Duration"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Duración: %lld h %lld min"
+      "value": "Duración"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Durée : %lld h %lld min"
+      "value": "Durée"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Durata: %lld h %lld min"
+      "value": "Durata"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Duração: %lld h %lld min"
+      "value": "Duração"
      }
     }
    }
@@ -4936,6 +5171,53 @@
     }
    }
   },
+  "Editar actividad": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Edita l’activitat"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aktivität bearbeiten"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Edit activity"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Editar actividad"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Modifier l’activité"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Modifica attività"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Editar atividade"
+     }
+    }
+   }
+  },
   "Editar evento": {
    "extractionState": "manual",
    "localizations": {
@@ -5214,6 +5496,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Apagar"
+     }
+    }
+   }
+  },
+  "Eliminar actividad": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elimina l’activitat"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aktivität löschen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Delete activity"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eliminar actividad"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Supprimer l’activité"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elimina attività"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Apagar atividade"
      }
     }
    }
@@ -5637,6 +5966,100 @@
      "stringUnit": {
       "state": "translated",
       "value": "Em maiúsculas"
+     }
+    }
+   }
+  },
+  "Esa hora queda fuera de tu día.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aquesta hora queda fora del teu dia."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diese Uhrzeit liegt außerhalb deines Tages."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "That time is outside your day."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esa hora queda fuera de tu día."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cette heure est en dehors de votre journée."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quell’ora è fuori dalla tua giornata."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Essa hora fica fora do teu dia."
+     }
+    }
+   }
+  },
+  "Ese día solo quedan %@ libres.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aquell dia només queden %@ lliures."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "An diesem Tag sind nur noch %@ frei."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Only %@ left that day."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ese día solo quedan %@ libres."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il ne reste que %@ ce jour-là."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quel giorno restano solo %@."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nesse dia só restam %@ livres."
      }
     }
    }
@@ -6816,53 +7239,6 @@
     }
    }
   },
-  "Guardar como plantilla": {
-   "extractionState": "manual",
-   "localizations": {
-    "ca": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Desa com a plantilla"
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Als Vorlage sichern"
-     }
-    },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Save as template"
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Guardar como plantilla"
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Enregistrer comme modèle"
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Salva come modello"
-     }
-    },
-    "pt": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Guardar como modelo"
-     }
-    }
-   }
-  },
   "Guardar este y los siguientes": {
    "extractionState": "manual",
    "localizations": {
@@ -7047,6 +7423,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Hora"
+     }
+    }
+   }
+  },
+  "Hora concreta": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hora concreta"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Feste Uhrzeit"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Set time"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hora concreta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Heure fixe"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ora precisa"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hora definida"
      }
     }
    }
@@ -8320,6 +8743,53 @@
     }
    }
   },
+  "Mantén pulsada una actividad y arrástrala para cambiar el orden. Las que tienen hora concreta no se mueven.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mantén premuda una activitat i arrossega-la per canviar-ne l’ordre. Les que tenen hora concreta no es mouen."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Halte eine Aktivität gedrückt und ziehe sie, um sie umzuordnen. Aktivitäten mit fester Uhrzeit bleiben stehen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Touch and hold an activity and drag it to reorder. Those with a set time don’t move."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mantén pulsada una actividad y arrástrala para cambiar el orden. Las que tienen hora concreta no se mueven."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Maintenez le doigt sur une activité et faites-la glisser pour la réordonner. Celles à heure fixe ne bougent pas."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tieni premuta un’attività e trascinala per riordinarla. Quelle a un’ora precisa non si spostano."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mantém premida uma atividade e arrasta-a para mudar a ordem. As que têm hora definida não se movem."
+     }
+    }
+   }
+  },
   "Mar": {
    "extractionState": "manual",
    "localizations": {
@@ -9162,6 +9632,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Minimalista"
+     }
+    }
+   }
+  },
+  "Minutos": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Minuts"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Minuten"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Minutes"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Minutos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Minutes"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Minuti"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Minutos"
      }
     }
    }
@@ -10106,6 +10623,147 @@
     }
    }
   },
+  "No cabe este día": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No hi cap aquest dia"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Passt an diesem Tag nicht"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Doesn’t fit this day"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No cabe este día"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ne tient pas ce jour"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Non c’è spazio questo giorno"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não cabe neste dia"
+     }
+    }
+   }
+  },
+  "No cabe. Día: %@. Tiempo libre: %@.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No hi cap. Dia: %@. Temps lliure: %@."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Passt nicht. Tag: %@. Freie Zeit: %@."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "It doesn’t fit. Day: %@. Free time: %@."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No cabe. Día: %@. Tiempo libre: %@."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pas assez de temps. Jour : %@. Temps libre : %@."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Non c’è spazio. Giorno: %@. Tempo libero: %@."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não cabe. Dia: %@. Tempo livre: %@."
+     }
+    }
+   }
+  },
+  "No caben este día: %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No caben aquest dia: %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Passt an diesem Tag nicht: %@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Don’t fit this day: %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No caben este día: %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sans créneau ce jour : %@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Senza spazio questo giorno: %@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não cabem neste dia: %@"
+     }
+    }
+   }
+  },
   "No disponible": {
    "extractionState": "manual",
    "localizations": {
@@ -10153,49 +10811,49 @@
     }
    }
   },
-  "No se ha podido crear el evento": {
+  "No queda un hueco seguido de %@. Cambia la duración o las horas concretas.": {
    "extractionState": "manual",
    "localizations": {
     "ca": {
      "stringUnit": {
       "state": "translated",
-      "value": "No s’ha pogut crear l’esdeveniment"
+      "value": "No queda cap forat seguit de %@. Canvia la durada o les hores concretes."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Ereignis konnte nicht erstellt werden"
+      "value": "Keine durchgehende Lücke von %@. Ändere die Dauer oder die festen Uhrzeiten."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Couldn’t create the event"
+      "value": "There’s no continuous free slot of %@. Change the duration or the set times."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "No se ha podido crear el evento"
+      "value": "No queda un hueco seguido de %@. Cambia la duración o las horas concretas."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Impossible de créer l’événement"
+      "value": "Aucun créneau continu de %@. Modifiez la durée ou les heures fixes."
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Impossibile creare l’evento"
+      "value": "Non c’è uno spazio continuo di %@. Cambia la durata o le ore precise."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Não foi possível criar o evento"
+      "value": "Não há um espaço seguido de %@. Muda a duração ou as horas definidas."
      }
     }
    }
@@ -10290,6 +10948,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Não foi possível importar o tipo de letra"
+     }
+    }
+   }
+  },
+  "No se puede añadir": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No es pot afegir"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hinzufügen nicht möglich"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Can’t add it"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No se puede añadir"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajout impossible"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Impossibile aggiungerla"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não é possível adicionar"
      }
     }
    }
@@ -10435,49 +11140,49 @@
     }
    }
   },
-  "Nueva plantilla": {
+  "Nueva actividad": {
    "extractionState": "manual",
    "localizations": {
     "ca": {
      "stringUnit": {
       "state": "translated",
-      "value": "Plantilla nova"
+      "value": "Activitat nova"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Neue Vorlage"
+      "value": "Neue Aktivität"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "New template"
+      "value": "New activity"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Nueva plantilla"
+      "value": "Nueva actividad"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Nouveau modèle"
+      "value": "Nouvelle activité"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Nuovo modello"
+      "value": "Nuova attività"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Novo modelo"
+      "value": "Nova atividade"
      }
     }
    }
@@ -11234,6 +11939,53 @@
     }
    }
   },
+  "Otros días": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Altres dies"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Andere Tage"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Other days"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Otros días"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Autres jours"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Altri giorni"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Outros dias"
+     }
+    }
+   }
+  },
   "Papel": {
    "extractionState": "manual",
    "localizations": {
@@ -11469,49 +12221,49 @@
     }
    }
   },
-  "Plantillas": {
+  "Plantilla del día": {
    "extractionState": "manual",
    "localizations": {
     "ca": {
      "stringUnit": {
       "state": "translated",
-      "value": "Plantilles"
+      "value": "Plantilla del dia"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Vorlagen"
+      "value": "Tagesvorlage"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Templates"
+      "value": "Day template"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Plantillas"
+      "value": "Plantilla del día"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Modèles"
+      "value": "Modèle de journée"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Modelli"
+      "value": "Modello del giorno"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Modelos"
+      "value": "Modelo do dia"
      }
     }
    }
@@ -11794,6 +12546,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Faltam %@"
+     }
+    }
+   }
+  },
+  "Quitar de este día": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Treu d’aquest dia"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Von diesem Tag entfernen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remove from this day"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quitar de este día"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Retirer de ce jour"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rimuovi da questo giorno"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Retirar deste dia"
      }
     }
    }
@@ -12832,6 +13631,53 @@
     }
    }
   },
+  "Sin hora concreta, DUAL la coloca en el primer hueco y la mueve si tienes un evento.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sense hora concreta, DUAL la posa al primer forat i la mou si tens un esdeveniment."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ohne feste Uhrzeit legt DUAL sie in die erste freie Lücke und verschiebt sie bei Ereignissen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Without a set time, DUAL puts it in the first free slot and moves it if you have an event."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sin hora concreta, DUAL la coloca en el primer hueco y la mueve si tienes un evento."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sans heure fixe, DUAL la place dans le premier créneau et la déplace si vous avez un événement."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Senza un’ora precisa, DUAL la mette nel primo spazio libero e la sposta se hai un evento."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sem hora definida, o DUAL coloca-a no primeiro espaço livre e move-a se tiveres um evento."
+     }
+    }
+   }
+  },
   "Sin resultados": {
    "extractionState": "manual",
    "localizations": {
@@ -12969,6 +13815,100 @@
      "stringUnit": {
       "state": "translated",
       "value": "Sistema"
+     }
+    }
+   }
+  },
+  "Solo %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Només %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nur %@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Only %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Solo %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seulement %@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Solo %@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Só %@"
+     }
+    }
+   }
+  },
+  "Solo existe en DUAL: no aparece en Calendario, en Recordatorios ni en los widgets.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Només existeix a DUAL: no apareix a Calendari, a Recordatoris ni als ginys."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Existiert nur in DUAL: erscheint weder in Kalender noch in Erinnerungen oder Widgets."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "It lives only in DUAL: it doesn’t appear in Calendar, Reminders or widgets."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Solo existe en DUAL: no aparece en Calendario, en Recordatorios ni en los widgets."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "N’existe que dans DUAL : n’apparaît ni dans Calendrier, ni dans Rappels, ni dans les widgets."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Esiste solo in DUAL: non appare in Calendario, in Promemoria né nei widget."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Só existe no DUAL: não aparece no Calendário, nos Lembretes nem nos widgets."
      }
     }
    }
@@ -13819,53 +14759,6 @@
     }
    }
   },
-  "Toca una plantilla para añadirla al %@. Desliza a la derecha para editarla.": {
-   "extractionState": "manual",
-   "localizations": {
-    "ca": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Toca una plantilla per afegir-la al %@. Llisca a la dreta per editar-la."
-     }
-    },
-    "de": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tippe auf eine Vorlage, um sie am %@ einzufügen. Zum Bearbeiten nach rechts wischen."
-     }
-    },
-    "en": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tap a template to add it to %@. Swipe right to edit it."
-     }
-    },
-    "es": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Toca una plantilla para añadirla al %@. Desliza a la derecha para editarla."
-     }
-    },
-    "fr": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Touchez un modèle pour l’ajouter au %@. Balayez vers la droite pour le modifier."
-     }
-    },
-    "it": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Tocca un modello per aggiungerlo al %@. Scorri a destra per modificarlo."
-     }
-    },
-    "pt": {
-     "stringUnit": {
-      "state": "translated",
-      "value": "Toca num modelo para o adicionar a %@. Desliza para a direita para o editar."
-     }
-    }
-   }
-  },
   "Todas": {
    "extractionState": "manual",
    "localizations": {
@@ -14003,6 +14896,100 @@
      "stringUnit": {
       "state": "translated",
       "value": "Três meses"
+     }
+    }
+   }
+  },
+  "Tu día": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "El teu dia"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Tag"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your day"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tu día"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Votre journée"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La tua giornata"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O teu dia"
+     }
+    }
+   }
+  },
+  "Tus actividades no caben en ese horario.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les teves activitats no caben en aquest horari."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Deine Aktivitäten passen nicht in diese Zeiten."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your activities don’t fit in those hours."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tus actividades no caben en ese horario."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vos activités ne tiennent pas dans ces horaires."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Le tue attività non rientrano in quell’orario."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "As tuas atividades não cabem nesse horário."
      }
     }
    }
@@ -14289,6 +15276,53 @@
     }
    }
   },
+  "Usar cada día": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fes servir cada dia"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jeden Tag verwenden"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Use every day"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Usar cada día"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Utiliser chaque jour"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Usa ogni giorno"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Usar todos os dias"
+     }
+    }
+   }
+  },
   "Velo del color de fondo": {
    "extractionState": "manual",
    "localizations": {
@@ -14567,6 +15601,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Pré-visualização"
+     }
+    }
+   }
+  },
+  "Volver a la plantilla": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Torna a la plantilla"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zurück zur Vorlage"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Back to the template"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Volver a la plantilla"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Revenir au modèle"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Torna al modello"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Voltar ao modelo"
      }
     }
    }

@@ -28,7 +28,7 @@ struct StructuredDay: View {
     private func items(_ clock: DayClock) -> [Item] {
         let first = model.library.timelineStart, last = max(model.library.timelineEnd, first + 1)
         let limit = clock.date(Double(max(last, 24)))
-        let events = model.events.filter { !$0.allDay && $0.start < limit && ($0.end > model.selected || $0.start == model.selected) }.sorted { $0.start < $1.start }
+        let events = (model.events + model.activities(model.selected)).filter { !$0.allDay && $0.start < limit && ($0.end > model.selected || $0.start == model.selected) }.sorted { $0.start < $1.start }
         var out: [Item] = [], cursor = Double(first), startShown = false
         func start() { if !startShown { out.append(.edge(first, start: true)); startShown = true } }
         for e in events {
@@ -51,6 +51,7 @@ struct StructuredDay: View {
         let allDay = model.eventsOn(model.selected).filter(\.allDay)
         VStack(alignment: .leading, spacing: 8) {
             if showsActions { header }
+            UnplacedNote(style: style, palette: palette)
             ScrollView {
                 VStack(alignment: .leading, spacing: 0) {
                     ForEach(allDay) { allDayRow($0) }
@@ -78,8 +79,8 @@ struct StructuredDay: View {
             Spacer(minLength: 0)
             Button { model.sheet = .reminders } label: { Image(systemName: "checklist").frame(width: 36, height: 36).background(palette.card.color, in: Circle()) }
                 .accessibilityLabel("Recordatorios")
-            Button { model.sheet = .templates } label: { Image(systemName: "list.bullet.rectangle.portrait").frame(width: 36, height: 36).background(palette.card.color, in: Circle()) }
-                .accessibilityLabel("Plantillas")
+            Button { model.sheet = .routine(nil, onlyDay: false) } label: { Image(systemName: "calendar.day.timeline.left").frame(width: 36, height: 36).background(palette.card.color, in: Circle()) }
+                .accessibilityLabel("Plantilla del día")
             Button { model.sheet = .edit(nil) } label: {
                 Image(systemName: "plus").fontWeight(.bold).foregroundStyle(palette.selectionText.color).frame(width: 36, height: 36).background(palette.selection.color, in: Circle())
             }
@@ -150,13 +151,14 @@ struct StructuredDay: View {
         let progress: Double = e.end <= now || hours == 0 ? (e.start <= now ? 1 : 0) : min(max(now.timeIntervalSince(e.start) / e.end.timeIntervalSince(e.start), 0), 1)
         let running = progress > 0 && progress < 1
         return HStack(spacing: 12) {
-            Capsule().fill(e.color.color.opacity(running ? 0.45 : 1))
+            Capsule().fill(e.color.color.opacity(e.isActivity ? 0.2 : running ? 0.45 : 1))
                 .overlay(alignment: .top) {
                     // La cápsula del evento en curso se va llenando.
-                    if running { GeometryReader { g in e.color.color.frame(height: g.size.height * progress) } }
+                    if running { GeometryReader { g in e.color.color.opacity(e.isActivity ? 0.35 : 1).frame(height: g.size.height * progress) } }
                 }
                 .clipShape(Capsule())
-                .overlay { Image(systemName: e.symbol).font(.system(size: size * 1.2, weight: .semibold)).foregroundStyle(.white) }
+                .overlay { Image(systemName: e.symbol).font(.system(size: size * 1.2, weight: .semibold)).foregroundStyle(e.isActivity ? e.color.color : .white) }
+                .overlay { if e.isActivity { Capsule().strokeBorder(e.color.color.opacity(0.7), lineWidth: 1.5) } }
                 .frame(width: pill, height: min(size * 10, max(pill, hours * size * 2.8)))
             Button { model.sheet = .edit(e) } label: {
                 VStack(alignment: .leading, spacing: 2) {

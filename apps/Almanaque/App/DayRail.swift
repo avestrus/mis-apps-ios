@@ -78,7 +78,7 @@ struct DayRail: View {
         let icon = style.railIconSize, scale = length / (to - from)
         let capsules = style.railMode == .structured
         var out: [Stop] = []
-        for e in model.eventsOn(model.selected).filter({ !$0.allDay }).sorted(by: { $0.start < $1.start }) {
+        for e in model.itemsOn(model.selected).filter({ !$0.allDay }).sorted(by: { $0.start < $1.start }) {
             let a = max(clock.hour(e.start), from), b = min(clock.hour(e.end), to)
             guard a < to, b >= from, b >= a else { continue }
             let y = capsules ? min((a - from) * scale, length - icon) : (a - from) * scale
@@ -148,9 +148,10 @@ struct DayRail: View {
     private func badge(_ stop: Stop, _ icon: Double) -> some View {
         let e = stop.events[0]
         let done = stop.events.allSatisfy { model.isDone($0) }
-        return Capsule().fill(e.color.color)
+        return Capsule().fill(e.isActivity ? palette.card.color : e.color.color)
+            .overlay { if e.isActivity { Capsule().strokeBorder(e.color.color, lineWidth: 1.5) } }
             .overlay {
-                Image(systemName: done ? "checkmark" : e.symbol).font(.system(size: icon * 0.48, weight: .semibold)).foregroundStyle(.white)
+                Image(systemName: done ? "checkmark" : e.symbol).font(.system(size: icon * 0.48, weight: .semibold)).foregroundStyle(e.isActivity ? e.color.color : .white)
             }
             .frame(width: icon, height: max(icon, stop.height))
             .overlay(alignment: .topTrailing) {

@@ -18,6 +18,8 @@ struct CalEvent: Identifiable, Hashable {
     var notes = ""
     /// Falso en los recordatorios sin fecha, que no salen en el calendario.
     var hasDate = true
+    /// Actividad de la plantilla diaria de DUAL.
+    var isActivity = false
 
     var id: String { "\(eventID)-\(start.timeIntervalSince1970)" }
 
@@ -77,7 +79,7 @@ enum EventProvider {
 
     /// Recupera el evento original; en los repetidos, la aparición concreta.
     static func original(of event: CalEvent) -> EKEvent? {
-        guard !event.isReminder else { return nil }
+        guard !event.isReminder, !event.isActivity else { return nil }
         let p = store.predicateForEvents(withStart: event.start.addingTimeInterval(-1), end: max(event.end, event.start.addingTimeInterval(1)), calendars: nil)
         return store.events(matching: p).first { $0.eventIdentifier == event.eventID && $0.startDate == event.start }
             ?? store.event(withIdentifier: event.eventID)
@@ -131,6 +133,10 @@ enum Fmt {
     /// «10:00 – 11:00», o solo la hora si no dura nada.
     static func span(_ e: CalEvent, _ library: Library) -> String {
         e.end <= e.start ? time(e.start, library) : "\(time(e.start, library)) – \(time(e.end, library))"
+    }
+    static func length(_ minutes: Int) -> String {
+        if minutes < 60 { return "\(minutes) min" }
+        return minutes % 60 == 0 ? "\(minutes / 60) h" : "\(minutes / 60) h \(minutes % 60) min"
     }
     static func link(_ day: Date) -> URL { URL(string: "almanaque://day/\(Int(day.timeIntervalSince1970))")! }
 }

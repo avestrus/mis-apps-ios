@@ -1,9 +1,7 @@
 mes -demo -AppleLanguages (es) -AppleLocale es_ES
-abierto -demo -screen abierto -AppleLanguages (es) -AppleLocale es_ES
-recordatorios -demo -screen recordatorios -AppleLanguages (es) -AppleLocale es_ES
 recordatorio -demo -screen recordatorio -AppleLanguages (es) -AppleLocale es_ES
-xl -demo -screen xl -AppleLanguages (es) -AppleLocale es_ES
-widgets -demo -screen widgets -AppleLanguages (es) -AppleLocale es_ES
-ajustes -demo -screen ajustes -AppleLanguages (es) -AppleLocale es_ES
+plantilla -demo -screen plantilla -AppleLanguages (es) -AppleLocale es_ES
+rutina -demo -screen rutina -AppleLanguages (es) -AppleLocale es_ES
+rutina2 -demo -screen rutina2 -AppleLanguages (es) -AppleLocale es_ES
 cerrado2 -demo -screen cerrado2 -AppleLanguages (es) -AppleLocale es_ES
-ingles -demo -screen ajustes -AppleLanguages (en) -AppleLocale en_US
+xl -demo -screen xl -AppleLanguages (es) -AppleLocale es_ES

@@ -11,6 +11,9 @@ struct DemoScreen: View {
         case "estilo": NavigationStack { StyleEditor(id: model.library.widgetStyleID) }
         case "ajustes": SettingsView()
         case "recordatorios": RemindersView()
+        case "plantilla": RoutineView(day: model.selected).onAppear { routine() }
+        case "rutina": MonthScreen().onAppear { routine() }
+        case "rutina2": opened().onAppear { routine() }
         case "recordatorio": NewItemView(day: model.selected, reminder: true)
         case "xl": page { three(.widgetDefault, 0) }
         case "xl2": page { three(custom("Aurora", .gradient, .rounded, .circle), 1) }
@@ -30,6 +33,16 @@ struct DemoScreen: View {
             Color.gray
             MonthScreen().frame(width: 951, height: 669).clipped().scaleEffect(0.48).frame(width: 456, height: 321)
         }.ignoresSafeArea()
+    }
+
+    private func routine() {
+        func make(_ title: String, _ minutes: Int, _ i: Int, _ days: [Int] = Array(1...7), at: Int? = nil) -> Activity {
+            Activity(title: title, minutes: minutes, look: EventLook(color: Activity.colors[i]), days: days, fixed: at)
+        }
+        var r = Routine()
+        r.since = Calendar.current.startOfDay(for: Date()).addingTimeInterval(-7 * 86400)
+        r.activities = [make("Trabajar", 420, 0), make("Estudiar", 180, 1), make("Entrenar", 90, 4), make("Leer", 45, 3, at: 23 * 60)]
+        model.library.routine = r
     }
 
     private func structured() {

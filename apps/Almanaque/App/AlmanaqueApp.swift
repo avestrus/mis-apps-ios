@@ -74,9 +74,10 @@ final class AppModel {
 
     func eventsOn(_ day: Date) -> [CalEvent] { events.filter { $0.covers(day) } }
 
-    func isDone(_ e: CalEvent) -> Bool { e.isReminder ? e.completed : library.done[e.id] != nil }
+    func isDone(_ e: CalEvent) -> Bool { e.isReminder || e.isActivity ? e.completed : library.done[e.id] != nil }
 
     func toggleDone(_ e: CalEvent) {
+        if e.isActivity { return toggleActivity(e) }
         if e.isReminder {
             guard let r = EventProvider.originalReminder(of: e) else { return }
             r.isCompleted.toggle()
@@ -108,20 +109,6 @@ final class AppModel {
         changed()
     }
 
-    @discardableResult
-    func add(_ t: EventTemplate, on day: Date) -> Bool {
-        let e = EKEvent(eventStore: EventProvider.store)
-        e.title = t.title
-        e.location = t.location.isEmpty ? nil : t.location
-        e.isAllDay = t.allDay
-        e.startDate = t.allDay ? day : Calendar.current.date(byAdding: .minute, value: t.startMinutes, to: day)!
-        e.endDate = t.allDay ? day : e.startDate.addingTimeInterval(Double(t.durationMinutes) * 60)
-        e.calendar = writableCalendar(t.calendarID)
-        let ok = (try? EventProvider.store.save(e, span: .thisEvent)) != nil
-        changed()
-        return ok
-    }
-
     func reminderList() -> EKCalendar? {
         guard remindersAuthorized else { return nil }
         if !library.defaultList.isEmpty, let c = EventProvider.store.calendar(withIdentifier: library.defaultList), c.allowsContentModifications { return c }
@@ -137,10 +124,10 @@ final class AppModel {
 }
 
 enum AppSheet: Identifiable {
-    case settings, search, templates, reminders, edit(CalEvent?), new(Date), copy(CalEvent)
+    case settings, search, routine(CalEvent?, onlyDay: Bool), reminders, edit(CalEvent?), new(Date), copy(CalEvent)
     var id: String {
         switch self {
-        case .settings: "settings"; case .search: "search"; case .templates: "templates"; case .reminders: "reminders"
+        case .settings: "settings"; case .search: "search"; case .routine(let e, _): "routine" + (e?.id ?? ""); case .reminders: "reminders"
         case .edit(let e): "edit" + (e?.id ?? ""); case .copy(let e): "copy" + e.id
         case .new(let d): "new\(d.timeIntervalSince1970)"
         }
