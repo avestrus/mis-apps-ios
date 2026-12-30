@@ -30,6 +30,21 @@ struct DemoScreen: View {
             frame(.widgetDefault, 345, 160) { WeekBlock(date: Date(), style: .widgetDefault, palette: CalendarStyle.widgetDefault.palette, events: events, display: .titles) }
             frame(.widgetDefault, 345, 360) { DayBlockView(date: Date(), library: demoLibrary, style: .widgetDefault, palette: CalendarStyle.widgetDefault.palette, events: events, window: 10) }
         } }
+        case "metricas": MetricsView().onAppear {
+            var r = sample
+            let today = Calendar.current.startOfDay(for: Date())
+            for i in 0..<200 where i % 9 != 7 {
+                let day = Calendar.current.date(byAdding: .day, value: -i, to: today)!
+                r.done[Routine.key(day)] = r.activities.prefix(1 + i % 4).map(\.id)
+            }
+            model.library.routine = r
+            model.library.metrics = [
+                Metric(kind: .streak, activityID: r.activities[0].id.uuidString, color: r.activities[0].color),
+                Metric(kind: .last, title: "Dentista", color: RGBA(0x8A6BD8)), Metric(kind: .countdown, title: "Viaje", color: RGBA(0x3B9BE8)),
+                Metric(kind: .goal, activityID: r.activities[2].id.uuidString, target: 4, color: r.activities[2].color), Metric(kind: .year),
+            ]
+        }
+        case "transparente": NavigationStack { BackdropsView() }
         case "dia": page { frame(.widgetDefault, 345, 560) { DayBlockView(date: Date(), library: demoLibrary, style: .widgetDefault, palette: CalendarStyle.widgetDefault.palette, events: events) } }
         // Entrenar movido a mano y encima de Estudiar.
         case "movido": MonthScreen().task {

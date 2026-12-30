@@ -136,10 +136,10 @@ final class AppModel {
 }
 
 enum AppSheet: Identifiable {
-    case settings, search, routine(CalEvent?, onlyDay: Bool), reminders, newReminder, edit(CalEvent?), new(Date), copy(CalEvent)
+    case settings, search, metrics, routine(CalEvent?, onlyDay: Bool), reminders, newReminder, edit(CalEvent?), new(Date), copy(CalEvent)
     var id: String {
         switch self {
-        case .settings: "settings"; case .search: "search"; case .routine(let e, _): "routine" + (e?.id ?? ""); case .reminders: "reminders"; case .newReminder: "newReminder"
+        case .settings: "settings"; case .search: "search"; case .metrics: "metrics"; case .routine(let e, _): "routine" + (e?.id ?? ""); case .reminders: "reminders"; case .newReminder: "newReminder"
         case .edit(let e): "edit" + (e?.id ?? ""); case .copy(let e): "copy" + e.id
         case .new(let d): "new\(d.timeIntervalSince1970)"
         }

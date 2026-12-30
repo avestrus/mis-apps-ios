@@ -37,6 +37,7 @@ struct SettingsView: View {
                         model.adjusting = true
                         dismiss()
                     }
+                    NavigationLink("Fondo transparente") { BackdropsView() }
                 } header: { Text("Mis estilos") } footer: {
                     Text("Toca un estilo para cambiar sus colores, fondo, fuentes y tamaños. En cada widget puedes elegir uno distinto: mantenlo pulsado y toca «Editar widget».")
                 }
@@ -57,6 +58,7 @@ struct SettingsView: View {
                         ForEach((model.library.timelineStart + 1)...30, id: \.self) { Text(hour($0)).tag($0) }
                     }
                 } header: { Text("Línea temporal del día") } footer: { Text("Aparece a la derecha con el iPhone abierto. Toca un hueco para crear un evento a esa hora.") }
+                BackupSection()
                 Section {
                     LabeledContent("Conexión con los widgets", value: SharedStore.isShared ? L("Correcta") : L("No disponible"))
                     LabeledContent("Acceso a calendarios", value: model.authorized ? L("Permitido") : L("Denegado"))

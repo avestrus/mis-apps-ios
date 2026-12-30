@@ -39,9 +39,60 @@ enum DisplayChoice: String, AppEnum {
     func resolve(_ s: CalendarStyle) -> EventDisplay { EventDisplay(rawValue: rawValue) ?? s.eventDisplay }
 }
 
+struct BackdropEntity: AppEntity {
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Fondo transparente"
+    static let defaultQuery = BackdropQuery()
+    let id: String
+    let name: String
+    var displayRepresentation: DisplayRepresentation { DisplayRepresentation(title: "\(name)") }
+}
+
+struct BackdropQuery: EntityQuery {
+    private var all: [BackdropEntity] {
+        [BackdropEntity(id: "none", name: L("Ninguno"))] + SharedStore.load().backdrops.map { BackdropEntity(id: $0.id.uuidString, name: $0.name) }
+    }
+    func entities(for identifiers: [String]) async throws -> [BackdropEntity] { all.filter { identifiers.contains($0.id) } }
+    func suggestedEntities() async throws -> [BackdropEntity] { all }
+}
+
+enum ScreenChoice: String, AppEnum {
+    case automatic, closed, open
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Pantalla"
+    static let caseDisplayRepresentations: [ScreenChoice: DisplayRepresentation] = [
+        .automatic: "Automática", .closed: "iPhone cerrado", .open: "iPhone abierto",
+    ]
+}
+
+struct MetricEntity: AppEntity {
+    static let typeDisplayRepresentation: TypeDisplayRepresentation = "Métrica"
+    static let defaultQuery = MetricQuery()
+    let id: String
+    let name: String
+    var displayRepresentation: DisplayRepresentation { DisplayRepresentation(title: "\(name)") }
+}
+
+struct MetricQuery: EntityQuery {
+    private var all: [MetricEntity] {
+        let library = SharedStore.load()
+        return library.metrics.map { MetricEntity(id: $0.id.uuidString, name: "\($0.kind.label) · \($0.subject(library))") }
+    }
+    func entities(for identifiers: [String]) async throws -> [MetricEntity] { all.filter { identifiers.contains($0.id) } }
+    func suggestedEntities() async throws -> [MetricEntity] { all }
+}
+
+struct MetricIntent: WidgetConfigurationIntent {
+    static let title: LocalizedStringResource = "Métrica"
+    @Parameter(title: "Métrica") var metric: MetricEntity?
+    @Parameter(title: "Estilo") var style: StyleEntity?
+    @Parameter(title: "Fondo transparente") var backdrop: BackdropEntity?
+    @Parameter(title: "Pantalla", default: .automatic) var screen: ScreenChoice
+}
+
 struct ThreeMonthsIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Tres meses"
     @Parameter(title: "Estilo") var style: StyleEntity?
+    @Parameter(title: "Fondo transparente") var backdrop: BackdropEntity?
+    @Parameter(title: "Pantalla", default: .automatic) var screen: ScreenChoice
     @Parameter(title: "Eventos", default: .style) var display: DisplayChoice
     @Parameter(title: "Disposición", default: .automatic) var layout: LayoutChoice
     @Parameter(title: "Mes actual más grande", default: false) var emphasize: Bool
@@ -50,31 +101,47 @@ struct ThreeMonthsIntent: WidgetConfigurationIntent {
 struct MonthIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Mes"
     @Parameter(title: "Estilo") var style: StyleEntity?
+    @Parameter(title: "Fondo transparente") var backdrop: BackdropEntity?
+    @Parameter(title: "Pantalla", default: .automatic) var screen: ScreenChoice
     @Parameter(title: "Eventos", default: .style) var display: DisplayChoice
 }
 
 struct AgendaIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Agenda"
     @Parameter(title: "Estilo") var style: StyleEntity?
+    @Parameter(title: "Fondo transparente") var backdrop: BackdropEntity?
+    @Parameter(title: "Pantalla", default: .automatic) var screen: ScreenChoice
 }
 
 struct WeekIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Semana"
     @Parameter(title: "Estilo") var style: StyleEntity?
+    @Parameter(title: "Fondo transparente") var backdrop: BackdropEntity?
+    @Parameter(title: "Pantalla", default: .automatic) var screen: ScreenChoice
     @Parameter(title: "Eventos", default: .style) var display: DisplayChoice
 }
 
 struct DayIntent: WidgetConfigurationIntent {
     static let title: LocalizedStringResource = "Día"
     @Parameter(title: "Estilo") var style: StyleEntity?
+    @Parameter(title: "Fondo transparente") var backdrop: BackdropEntity?
+    @Parameter(title: "Pantalla", default: .automatic) var screen: ScreenChoice
 }
 
 protocol StyledIntent: WidgetConfigurationIntent {
     var style: StyleEntity? { get }
+    var backdrop: BackdropEntity? { get }
+    var screen: ScreenChoice { get }
     /// El widget marca la hora actual y se redibuja a menudo.
     static var followsClock: Bool { get }
 }
-extension StyledIntent { static var followsClock: Bool { false } }
+extension StyledIntent {
+    static var followsClock: Bool { false }
+    func background(_ library: Library) -> BackdropView? {
+        library.backdrops.first { $0.id.uuidString == backdrop?.id }.map { BackdropView(backdrop: $0, side: ScreenSide(rawValue: screen.rawValue)) }
+    }
+}
+extension MetricIntent: StyledIntent {}
 extension WeekIntent: StyledIntent {}
 extension DayIntent: StyledIntent { static var followsClock: Bool { true } }
 extension ThreeMonthsIntent: StyledIntent {}
@@ -108,6 +175,7 @@ struct Provider<I: StyledIntent>: AppIntentTimelineProvider {
     func snapshot(for configuration: I, in context: Context) async -> Entry { entry(Date(), configuration) }
 
     func timeline(for configuration: I, in context: Context) async -> Timeline<Entry> {
+        SizeLog.add("\(context.family)", context.displaySize)
         let now = Date()
         let first = entry(now, configuration)
         let midnight = Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: now))!
@@ -128,6 +196,7 @@ struct Provider<I: StyledIntent>: AppIntentTimelineProvider {
 
 struct Styled<Content: View>: View {
     let style: CalendarStyle
+    var backdrop: BackdropView?
     var inset = true
     @ViewBuilder let content: (Palette) -> Content
     @Environment(\.colorScheme) private var scheme
@@ -136,7 +205,9 @@ struct Styled<Content: View>: View {
         let palette = style.palette(scheme)
         content(palette)
             .padding(inset ? style.padding : 0)
-            .containerBackground(for: .widget) { StyleBackground(style: style, palette: palette) }
+            .containerBackground(for: .widget) {
+                if let backdrop { backdrop } else { StyleBackground(style: style, palette: palette) }
+            }
     }
 }
 
@@ -144,7 +215,7 @@ struct ThreeMonthsEntryView: View {
     let entry: CalendarEntry<ThreeMonthsIntent>
     var body: some View {
         let s = entry.style
-        Styled(style: s) { palette in
+        Styled(style: s, backdrop: entry.intent.background(entry.library)) { palette in
             ThreeMonthsView(date: entry.date, style: s, palette: palette, events: entry.events,
                             layout: ThreeLayout(rawValue: entry.intent.layout.rawValue) ?? .automatic,
                             emphasize: entry.intent.emphasize, display: entry.intent.display.resolve(s), links: true)
@@ -159,7 +230,7 @@ struct MonthEntryView: View {
         let s = entry.style
         let small = family == .systemSmall
         let display = entry.intent.display.resolve(s)
-        Styled(style: s) { palette in
+        Styled(style: s, backdrop: entry.intent.background(entry.library)) { palette in
             HStack(spacing: 14) {
                 if family == .systemMedium {
                     AgendaView(date: entry.date, library: entry.library, style: s, palette: palette, events: entry.events)
@@ -198,7 +269,7 @@ struct AgendaEntryView: View {
             .containerBackground(for: .widget) { Color.clear }
         default:
             let s = entry.style
-            Styled(style: s) { palette in
+            Styled(style: s, backdrop: entry.intent.background(entry.library)) { palette in
                 AgendaView(date: now, library: entry.library, style: s, palette: palette, events: entry.events, compact: family == .systemSmall)
             }
         }
@@ -209,7 +280,7 @@ struct WeekEntryView: View {
     let entry: CalendarEntry<WeekIntent>
     var body: some View {
         let s = entry.style
-        Styled(style: s) { palette in
+        Styled(style: s, backdrop: entry.intent.background(entry.library)) { palette in
             WeekBlock(date: entry.date, style: s, palette: palette, events: entry.events, display: entry.intent.display.resolve(s), links: true)
         }
     }
@@ -220,7 +291,7 @@ struct DayEntryView: View {
     @Environment(\.widgetFamily) private var family
     var body: some View {
         let s = entry.style
-        Styled(style: s) { palette in
+        Styled(style: s, backdrop: entry.intent.background(entry.library)) { palette in
             DayBlockView(date: entry.date, library: entry.library, style: s, palette: palette, events: entry.events,
                          window: family == .systemLarge ? 10 : nil)
         }
@@ -229,6 +300,59 @@ struct DayEntryView: View {
 }
 
 // MARK: - Widgets
+
+struct MetricEntry: TimelineEntry {
+    let date: Date
+    let intent: MetricIntent
+    let library: Library
+    var metric: Metric?
+    var value = MetricValue()
+}
+
+struct MetricProvider: AppIntentTimelineProvider {
+    private func entry(_ date: Date, _ intent: MetricIntent) -> MetricEntry {
+        SharedStore.registerFonts()
+        let library = SharedStore.load()
+        let metric = library.metrics.first { $0.id.uuidString == intent.metric?.id } ?? library.metrics.first
+        return MetricEntry(date: date, intent: intent, library: library, metric: metric, value: metric.map { MetricMath.value($0, library, now: date) } ?? MetricValue())
+    }
+
+    func placeholder(in context: Context) -> MetricEntry { MetricEntry(date: Date(), intent: MetricIntent(), library: .initial) }
+    func snapshot(for configuration: MetricIntent, in context: Context) async -> MetricEntry { entry(Date(), configuration) }
+    func timeline(for configuration: MetricIntent, in context: Context) async -> Timeline<MetricEntry> {
+        SizeLog.add("\(context.family)", context.displaySize)
+        let now = Date()
+        let midnight = Calendar.current.date(byAdding: .day, value: 1, to: Calendar.current.startOfDay(for: now))!
+        return Timeline(entries: [entry(now, configuration), entry(midnight, configuration)], policy: .after(min(midnight, now.addingTimeInterval(7200))))
+    }
+}
+
+struct MetricEntryView: View {
+    let entry: MetricEntry
+    var body: some View {
+        let s = entry.library.style(entry.intent.style.flatMap { UUID(uuidString: $0.id) }) ?? entry.library.widgetStyle
+        Styled(style: s, backdrop: entry.intent.background(entry.library)) { palette in
+            if let metric = entry.metric {
+                MetricCard(metric: metric, value: entry.value, library: entry.library, style: s, palette: palette, today: entry.date)
+            } else {
+                Text("Añade una métrica en DUAL").font(s.font(14, 5)).foregroundStyle(palette.text.color)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+    }
+}
+
+struct MetricWidget: Widget {
+    var body: some WidgetConfiguration {
+        AppIntentConfiguration(kind: "Metric", intent: MetricIntent.self, provider: MetricProvider()) {
+            MetricEntryView(entry: $0)
+        }
+        .configurationDisplayName("Métrica")
+        .description("Una racha, un objetivo o una cuenta atrás.")
+        .supportedFamilies([.systemSmall, .systemMedium])
+        .contentMarginsDisabled()
+    }
+}
 
 struct WeekWidget: Widget {
     var body: some WidgetConfiguration {
@@ -297,6 +421,7 @@ struct AlmanaqueWidgets: WidgetBundle {
         MonthWidget()
         WeekWidget()
         DayWidget()
+        MetricWidget()
         AgendaWidget()
     }
 }

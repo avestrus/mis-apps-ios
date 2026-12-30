@@ -283,6 +283,53 @@
     }
    }
   },
+  "1. En la pantalla de inicio, ve a una página vacía y haz una captura.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. A la pantalla d’inici, ves a una pàgina buida i fes una captura."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. Gehe auf dem Home-Bildschirm zu einer leeren Seite und mache ein Bildschirmfoto."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. On the Home Screen, go to an empty page and take a screenshot."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. En la pantalla de inicio, ve a una página vacía y haz una captura."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. Sur l’écran d’accueil, allez sur une page vide et faites une capture."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. Nella schermata Home, vai su una pagina vuota e fai uno screenshot."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. No ecrã principal, vai a uma página vazia e faz uma captura."
+     }
+    }
+   }
+  },
   "10 min antes": {
    "extractionState": "manual",
    "localizations": {
@@ -471,6 +518,100 @@
     }
    }
   },
+  "2. Pon en esa página los widgets de DUAL, todavía sin fondo transparente, y haz otra captura.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Posa en aquella pàgina els ginys de DUAL, encara sense fons transparent, i fes una altra captura."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Lege die DUAL-Widgets auf diese Seite, noch ohne transparenten Hintergrund, und mache ein weiteres Bildschirmfoto."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Put the DUAL widgets on that page, still without a transparent background, and take another screenshot."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Pon en esa página los widgets de DUAL, todavía sin fondo transparente, y haz otra captura."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Placez-y les widgets DUAL, encore sans fond transparent, et faites une autre capture."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Metti in quella pagina i widget di DUAL, ancora senza sfondo trasparente, e fai un altro screenshot."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Põe nessa página os widgets do DUAL, ainda sem fundo transparente, e faz outra captura."
+     }
+    }
+   }
+  },
+  "3. Elige aquí las dos. En el iPhone Duo, repítelo cerrado y abierto.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Tria aquí totes dues. A l’iPhone Duo, repeteix-ho tancat i obert."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Wähle hier beide aus. Wiederhole es beim iPhone Duo geschlossen und geöffnet."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Choose both here. On iPhone Duo, do it both closed and open."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Elige aquí las dos. En el iPhone Duo, repítelo cerrado y abierto."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Choisissez les deux ici. Sur l’iPhone Duo, faites-le fermé et ouvert."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Scegli qui entrambi. Su iPhone Duo, ripeti da chiuso e da aperto."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Escolhe aqui as duas. No iPhone Duo, repete fechado e aberto."
+     }
+    }
+   }
+  },
   "30 min antes": {
    "extractionState": "manual",
    "localizations": {
@@ -514,6 +655,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "30 min antes"
+     }
+    }
+   }
+  },
+  "4. Añade una zona por widget y elígela en «Editar widget», en «Fondo transparente».": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4. Afegeix una zona per giny i tria-la a «Edita el giny», a «Fons transparent»."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4. Füge pro Widget einen Bereich hinzu und wähle ihn in „Widget bearbeiten“ unter „Transparenter Hintergrund“."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4. Add one area per widget and choose it in “Edit Widget”, under “Transparent background”."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4. Añade una zona por widget y elígela en «Editar widget», en «Fondo transparente»."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4. Ajoutez une zone par widget et choisissez-la dans « Modifier le widget », sous « Fond transparent »."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4. Aggiungi un’area per ogni widget e sceglila in “Modifica widget”, in “Sfondo trasparente”."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4. Adiciona uma zona por widget e escolhe-a em “Editar widget”, em “Fundo transparente”."
      }
     }
    }
@@ -1082,6 +1270,53 @@
     }
    }
   },
+  "Ajuste fino, en píxeles": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajust fi, en píxels"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Feineinstellung in Pixeln"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fine adjustment, in pixels"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajuste fino, en píxeles"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Réglage fin, en pixels"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Regolazione fine, in pixel"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajuste fino, em píxeis"
+     }
+    }
+   }
+  },
   "Ajustes": {
    "extractionState": "manual",
    "localizations": {
@@ -1176,6 +1411,53 @@
     }
    }
   },
+  "Alto": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alçada"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Höhe"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Height"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alto"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hauteur"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Altezza"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Altura"
+     }
+    }
+   }
+  },
   "Altura del calendario": {
    "extractionState": "manual",
    "localizations": {
@@ -1219,6 +1501,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Altura do calendário"
+     }
+    }
+   }
+  },
+  "Ancho": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Amplada"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Breite"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Width"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ancho"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Largeur"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Larghezza"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Largura"
      }
     }
    }
@@ -1834,6 +2163,53 @@
     }
    }
   },
+  "Añade una métrica en DUAL": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Afegeix una mètrica a DUAL"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Füge in DUAL eine Statistik hinzu"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Add a metric in DUAL"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Añade una métrica en DUAL"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajoutez une statistique dans DUAL"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aggiungi una statistica in DUAL"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adiciona uma métrica no DUAL"
+     }
+    }
+   }
+  },
   "Añadir actividad": {
    "extractionState": "manual",
    "localizations": {
@@ -1877,6 +2253,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Adicionar atividade"
+     }
+    }
+   }
+  },
+  "Añadir zona": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Afegeix una zona"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bereich hinzufügen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Add area"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Añadir zona"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajouter une zone"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aggiungi area"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adicionar zona"
      }
     }
    }
@@ -3573,6 +3996,53 @@
     }
    }
   },
+  "Copia de seguridad": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Còpia de seguretat"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Backup"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Backup"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Copia de seguridad"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sauvegarde"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Backup"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cópia de segurança"
+     }
+    }
+   }
+  },
   "Copia este estilo como texto para fijarlo más adelante como predeterminado.": {
    "extractionState": "manual",
    "localizations": {
@@ -3996,6 +4466,147 @@
     }
    }
   },
+  "Cuenta atrás": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Compte enrere"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Countdown"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Countdown"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuenta atrás"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Compte à rebours"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conto alla rovescia"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Contagem decrescente"
+     }
+    }
+   }
+  },
+  "Cuenta los días en que la marcas como hecha.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Compta els dies que la marques com a feta."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zählt die Tage, an denen du sie als erledigt markierst."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Counts the days you mark it as done."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuenta los días en que la marcas como hecha."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Compte les jours où vous la marquez comme faite."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conta i giorni in cui la segni come fatta."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conta os dias em que a marcas como feita."
+     }
+    }
+   }
+  },
+  "Cuenta los eventos de tu calendario que se llamen igual.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Compta els esdeveniments del calendari que es diguin igual."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zählt gleichnamige Ereignisse in deinem Kalender."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Counts the events in your calendar with the same name."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuenta los eventos de tu calendario que se llamen igual."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Compte les événements de votre calendrier portant le même nom."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conta gli eventi del calendario con lo stesso nome."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Conta os eventos do teu calendário com o mesmo nome."
+     }
+    }
+   }
+  },
   "Cuándo": {
    "extractionState": "manual",
    "localizations": {
@@ -4039,6 +4650,147 @@
      "stringUnit": {
       "state": "translated",
       "value": "Quando"
+     }
+    }
+   }
+  },
+  "Cuántas veces lo has hecho esta semana.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quantes vegades ho has fet aquesta setmana."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wie oft du es diese Woche gemacht hast."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "How many times you did it this week."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuántas veces lo has hecho esta semana."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Combien de fois vous l’avez fait cette semaine."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quante volte l’hai fatto questa settimana."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quantas vezes o fizeste esta semana."
+     }
+    }
+   }
+  },
+  "Cuántos días faltan para el próximo evento con ese nombre.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quants dies falten per al pròxim esdeveniment amb aquest nom."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wie viele Tage bis zum nächsten Ereignis mit diesem Namen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "How many days until the next event with that name."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuántos días faltan para el próximo evento con ese nombre."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nombre de jours avant le prochain événement portant ce nom."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quanti giorni mancano al prossimo evento con quel nome."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quantos dias faltam para o próximo evento com esse nome."
+     }
+    }
+   }
+  },
+  "Cuántos días han pasado desde la última vez.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quants dies han passat des de l’última vegada."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wie viele Tage seit dem letzten Mal vergangen sind."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "How many days since the last time."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cuántos días han pasado desde la última vez."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nombre de jours depuis la dernière fois."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quanti giorni sono passati dall’ultima volta."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quantos dias passaram desde a última vez."
      }
     }
    }
@@ -5171,6 +5923,53 @@
     }
    }
   },
+  "Días seguidos cumpliendo una actividad de tu plantilla. Solo cuentan los días que toca.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dies seguits complint una activitat de la teva plantilla. Només compten els dies que toca."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tage in Folge, an denen du eine Aktivität deiner Vorlage erledigt hast. Nur geplante Tage zählen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Days in a row completing an activity from your template. Only scheduled days count."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Días seguidos cumpliendo una actividad de tu plantilla. Solo cuentan los días que toca."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jours d’affilée où vous avez fait une activité de votre modèle. Seuls les jours prévus comptent."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Giorni di fila in cui completi un’attività del tuo modello. Contano solo i giorni previsti."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dias seguidos a cumprir uma atividade do teu modelo. Só contam os dias previstos."
+     }
+    }
+   }
+  },
   "Editar": {
    "extractionState": "manual",
    "localizations": {
@@ -5312,6 +6111,53 @@
     }
    }
   },
+  "Editar métrica": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Edita la mètrica"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Statistik bearbeiten"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Edit metric"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Editar métrica"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Modifier la statistique"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Modifica statistica"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Editar métrica"
+     }
+    }
+   }
+  },
   "El elegido en la app": {
    "extractionState": "manual",
    "localizations": {
@@ -5449,6 +6295,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "O mês passado, o atual e o seguinte."
+     }
+    }
+   }
+  },
+  "Elegir": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tria"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Auswählen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choose"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elegir"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choisir"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scegli"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escolher"
      }
     }
    }
@@ -5735,6 +6628,53 @@
     }
    }
   },
+  "Eliminar métrica": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elimina la mètrica"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Statistik löschen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Delete metric"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eliminar métrica"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Supprimer la statistique"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elimina statistica"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eliminar métrica"
+     }
+    }
+   }
+  },
   "Eliminar recordatorio": {
    "extractionState": "manual",
    "localizations": {
@@ -5778,6 +6718,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Apagar lembrete"
+     }
+    }
+   }
+  },
+  "Empezar con mi plantilla": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comença amb la meva plantilla"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mit meiner Vorlage beginnen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Start with my template"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Empezar con mi plantilla"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Commencer avec mon modèle"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inizia dal mio modello"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Começar com o meu modelo"
      }
     }
    }
@@ -6201,6 +7188,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Estado"
+     }
+    }
+   }
+  },
+  "Este archivo no es una copia de DUAL.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aquest fitxer no és una còpia de DUAL."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Diese Datei ist kein DUAL-Backup."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "This file isn’t a DUAL backup."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este archivo no es una copia de DUAL."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce fichier n’est pas une sauvegarde DUAL."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Questo file non è una copia di DUAL."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Este ficheiro não é uma cópia do DUAL."
      }
     }
    }
@@ -6675,6 +7709,53 @@
     }
    }
   },
+  "Faltan las capturas de esta pantalla.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Falten les captures d’aquesta pantalla."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Die Bildschirmfotos für diesen Bildschirm fehlen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The screenshots for this screen are missing."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Faltan las capturas de esta pantalla."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il manque les captures de cet écran."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mancano gli screenshot di questo schermo."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Faltam as capturas deste ecrã."
+     }
+    }
+   }
+  },
   "Fecha": {
    "extractionState": "manual",
    "localizations": {
@@ -6906,6 +7987,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Fundo"
+     }
+    }
+   }
+  },
+  "Fondo transparente": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fons transparent"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Transparenter Hintergrund"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Transparent background"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fondo transparente"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fond transparent"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sfondo trasparente"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fundo transparente"
      }
     }
    }
@@ -7474,6 +8602,53 @@
     }
    }
   },
+  "Guardar una copia": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Desa una còpia"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Backup sichern"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Save a backup"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guardar una copia"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enregistrer une sauvegarde"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Salva una copia"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guardar uma cópia"
+     }
+    }
+   }
+  },
   "Hasta": {
    "extractionState": "manual",
    "localizations": {
@@ -7662,6 +8837,53 @@
     }
    }
   },
+  "Horizontal": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Horitzontal"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Horizontal"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Horizontal"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Horizontal"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Horizontal"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Orizzontale"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Horizontal"
+     }
+    }
+   }
+  },
   "Hoy": {
    "extractionState": "manual",
    "localizations": {
@@ -7799,6 +9021,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Importar um tipo de letra (.ttf ou .otf)"
+     }
+    }
+   }
+  },
+  "Incluye estilos, plantilla, historial y métricas. No incluye fotos ni capturas. Tus eventos y recordatorios ya los guarda Apple.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inclou estils, plantilla, historial i mètriques. No inclou fotos ni captures. Els esdeveniments i recordatoris ja els desa Apple."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enthält Stile, Vorlage, Verlauf und Statistiken. Keine Fotos oder Bildschirmfotos. Ereignisse und Erinnerungen verwahrt bereits Apple."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Includes styles, template, history and metrics. Photos and screenshots aren’t included. Apple already keeps your events and reminders."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Incluye estilos, plantilla, historial y métricas. No incluye fotos ni capturas. Tus eventos y recordatorios ya los guarda Apple."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comprend styles, modèle, historique et statistiques. Sans photos ni captures. Apple conserve déjà vos événements et rappels."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Include stili, modello, cronologia e statistiche. Non include foto né screenshot. Eventi e promemoria li conserva già Apple."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inclui estilos, modelo, histórico e métricas. Não inclui fotos nem capturas. Os teus eventos e lembretes já são guardados pela Apple."
      }
     }
    }
@@ -8222,6 +9491,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "A semana começa em"
+     }
+    }
+   }
+  },
+  "Las dos capturas de una pantalla deben tener el mismo tamaño.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les dues captures d’una pantalla han de tenir la mateixa mida."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Beide Bildschirmfotos eines Bildschirms müssen gleich groß sein."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Both screenshots of a screen must be the same size."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Las dos capturas de una pantalla deben tener el mismo tamaño."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Les deux captures d’un écran doivent avoir la même taille."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "I due screenshot di uno schermo devono avere le stesse dimensioni."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "As duas capturas de um ecrã devem ter o mesmo tamanho."
      }
     }
    }
@@ -8974,6 +10290,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Mantém premida uma atividade e arrasta-a para mudar a ordem. As que têm hora definida não se movem."
+     }
+    }
+   }
+  },
+  "Mapa del año": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mapa de l’any"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jahreskarte"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Year map"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mapa del año"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carte de l’année"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mappa dell’anno"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mapa do ano"
      }
     }
    }
@@ -9777,6 +11140,53 @@
     }
    }
   },
+  "Mi plantilla": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La meva plantilla"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meine Vorlage"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "My template"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mi plantilla"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mon modèle"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Il mio modello"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O meu modelo"
+     }
+    }
+   }
+  },
   "Minimalista": {
    "extractionState": "manual",
    "localizations": {
@@ -10478,6 +11888,100 @@
      "stringUnit": {
       "state": "translated",
       "value": "Margens com o iPhone fechado"
+     }
+    }
+   }
+  },
+  "Métrica": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mètrica"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Statistik"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Metric"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Métrica"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Statistique"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Statistica"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Métrica"
+     }
+    }
+   }
+  },
+  "Métricas": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mètriques"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Statistiken"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Metrics"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Métricas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Statistiques"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Statistiche"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Métricas"
      }
     }
    }
@@ -11234,6 +12738,53 @@
     }
    }
   },
+  "No se ha podido leer la captura.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No s’ha pogut llegir la captura."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bildschirmfoto konnte nicht gelesen werden."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Couldn’t read the screenshot."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No se ha podido leer la captura."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Impossible de lire la capture."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Impossibile leggere lo screenshot."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não foi possível ler a captura."
+     }
+    }
+   }
+  },
   "No se ha podido mover": {
    "extractionState": "manual",
    "localizations": {
@@ -11512,6 +13063,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Nova atividade"
+     }
+    }
+   }
+  },
+  "Nueva métrica": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mètrica nova"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neue Statistik"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "New metric"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nueva métrica"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nouvelle statistique"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nuova statistica"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nova métrica"
      }
     }
    }
@@ -11939,6 +13537,53 @@
     }
    }
   },
+  "Objetivo semanal": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Objectiu setmanal"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wochenziel"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Weekly goal"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Objetivo semanal"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Objectif hebdomadaire"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Obiettivo settimanale"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Objetivo semanal"
+     }
+    }
+   }
+  },
   "Ocultar": {
    "extractionState": "manual",
    "localizations": {
@@ -12174,6 +13819,53 @@
     }
    }
   },
+  "Origen": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Origen"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Quelle"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Source"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Origen"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Source"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Origine"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Origem"
+     }
+    }
+   }
+  },
   "Oscuro": {
    "extractionState": "manual",
    "localizations": {
@@ -12311,6 +14003,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Outros dias"
+     }
+    }
+   }
+  },
+  "Pantalla": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pantalla"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bildschirm"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Screen"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pantalla"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Écran"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Schermo"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ecrã"
      }
     }
    }
@@ -12597,6 +14336,53 @@
     }
    }
   },
+  "Poner la primera": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Posa-la la primera"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "An den Anfang"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Move to top"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Poner la primera"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Placer en premier"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sposta in cima"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pôr em primeiro"
+     }
+    }
+   }
+  },
   "Por defecto": {
    "extractionState": "manual",
    "localizations": {
@@ -12832,6 +14618,100 @@
     }
    }
   },
+  "Página con widgets": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pàgina amb ginys"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Seite mit Widgets"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Page with widgets"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Página con widgets"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Page avec widgets"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pagina con widget"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Página com widgets"
+     }
+    }
+   }
+  },
+  "Página vacía": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pàgina buida"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Leere Seite"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Empty page"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Página vacía"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Page vide"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pagina vuota"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Página vazia"
+     }
+    }
+   }
+  },
   "Quedan %@": {
    "extractionState": "manual",
    "localizations": {
@@ -12922,6 +14802,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Retirar deste dia"
+     }
+    }
+   }
+  },
+  "Racha": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ratxa"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Serie"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Streak"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Racha"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Série"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Serie"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sequência"
      }
     }
    }
@@ -13349,6 +15276,100 @@
     }
    }
   },
+  "Restaurar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Restaura"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wiederherstellen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Restore"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Restaurar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Restaurer"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ripristina"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Restaurar"
+     }
+    }
+   }
+  },
+  "Restaurar una copia": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Restaura una còpia"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Backup wiederherstellen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Restore a backup"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Restaurar una copia"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Restaurer une sauvegarde"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ripristina una copia"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Restaurar uma cópia"
+     }
+    }
+   }
+  },
   "Resumen lateral": {
    "extractionState": "manual",
    "localizations": {
@@ -13627,6 +15648,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Percurso"
+     }
+    }
+   }
+  },
+  "Récord: %lld": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rècord: %lld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rekord: %lld"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Best: %lld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Récord: %lld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Record : %lld"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Record: %lld"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recorde: %lld"
      }
     }
    }
@@ -13913,6 +15981,100 @@
     }
    }
   },
+  "Si un widget mide lo mismo con el iPhone abierto y cerrado, DUAL no puede saber en qué pantalla está: elígela en «Editar widget».": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si un giny fa el mateix amb l’iPhone obert i tancat, DUAL no pot saber a quina pantalla és: tria-la a «Edita el giny»."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wenn ein Widget geöffnet und geschlossen gleich groß ist, kann DUAL den Bildschirm nicht erkennen: Wähle ihn in „Widget bearbeiten“."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "If a widget is the same size with iPhone open and closed, DUAL can’t tell which screen it’s on: choose it in “Edit Widget”."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si un widget mide lo mismo con el iPhone abierto y cerrado, DUAL no puede saber en qué pantalla está: elígela en «Editar widget»."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Si un widget a la même taille iPhone ouvert et fermé, DUAL ne peut pas savoir sur quel écran il est : choisissez-le dans « Modifier le widget »."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se un widget ha le stesse dimensioni con iPhone aperto e chiuso, DUAL non può sapere su quale schermo si trova: sceglilo in “Modifica widget”."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Se um widget medir o mesmo com o iPhone aberto e fechado, o DUAL não sabe em que ecrã está: escolhe-o em “Editar widget”."
+     }
+    }
+   }
+  },
+  "Sigue rachas, objetivos y cuentas atrás.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Segueix ratxes, objectius i comptes enrere."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verfolge Serien, Ziele und Countdowns."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Track streaks, goals and countdowns."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sigue rachas, objetivos y cuentas atrás."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Suivez séries, objectifs et comptes à rebours."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Segui serie, obiettivi e conti alla rovescia."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Acompanha sequências, objetivos e contagens decrescentes."
+     }
+    }
+   }
+  },
   "Sin eventos": {
    "extractionState": "manual",
    "localizations": {
@@ -14003,6 +16165,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Sem data"
+     }
+    }
+   }
+  },
+  "Sin fecha próxima": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sense data pròxima"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kein nächster Termin"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No upcoming date"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sin fecha próxima"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aucune date à venir"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nessuna data prossima"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sem data próxima"
      }
     }
    }
@@ -14759,6 +16968,53 @@
     }
    }
   },
+  "Tamaños de tus widgets": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mides dels teus ginys"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Größen deiner Widgets"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your widget sizes"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tamaños de tus widgets"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tailles de vos widgets"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dimensioni dei tuoi widget"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tamanhos dos teus widgets"
+     }
+    }
+   }
+  },
   "Tarjetas": {
    "extractionState": "manual",
    "localizations": {
@@ -15088,6 +17344,53 @@
     }
    }
   },
+  "Toca el recuadro de tu widget. Si no aparece, arrastra el azul y afina con los controles.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toca el requadre del teu giny. Si no apareix, arrossega el blau i afina amb els controls."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tippe auf den Rahmen deines Widgets. Fehlt er, ziehe den blauen und passe ihn mit den Reglern an."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tap your widget’s frame. If it isn’t there, drag the blue one and fine-tune with the controls."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toca el recuadro de tu widget. Si no aparece, arrastra el azul y afina con los controles."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Touchez le cadre de votre widget. S’il n’apparaît pas, faites glisser le bleu et affinez avec les commandes."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tocca il riquadro del tuo widget. Se non appare, trascina quello blu e rifinisci con i controlli."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toca na moldura do teu widget. Se não aparecer, arrasta a azul e afina com os controlos."
+     }
+    }
+   }
+  },
   "Toca un estilo para cambiar sus colores, fondo, fuentes y tamaños. En cada widget puedes elegir uno distinto: mantenlo pulsado y toca «Editar widget».": {
    "extractionState": "manual",
    "localizations": {
@@ -15178,6 +17481,100 @@
      "stringUnit": {
       "state": "translated",
       "value": "Todas"
+     }
+    }
+   }
+  },
+  "Todas las actividades": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Totes les activitats"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Alle Aktivitäten"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "All activities"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Todas las actividades"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Toutes les activités"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tutte le attività"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Todas as atividades"
+     }
+    }
+   }
+  },
+  "Todavía no": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Encara no"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Noch nicht"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Not yet"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Todavía no"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pas encore"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Non ancora"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ainda não"
      }
     }
    }
@@ -15699,6 +18096,100 @@
     }
    }
   },
+  "Un cuadrito por día, más intenso cuanto más cumpliste.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un quadradet per dia, més intens com més vas complir."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ein Kästchen pro Tag, kräftiger je mehr du geschafft hast."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "One square per day, stronger the more you completed."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un cuadrito por día, más intenso cuanto más cumpliste."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un carré par jour, plus intense selon ce que vous avez accompli."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Un quadratino al giorno, più intenso quanto più hai completato."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Um quadradinho por dia, mais intenso quanto mais cumpriste."
+     }
+    }
+   }
+  },
+  "Una racha, un objetivo o una cuenta atrás.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Una ratxa, un objectiu o un compte enrere."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Eine Serie, ein Ziel oder ein Countdown."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A streak, a goal or a countdown."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Una racha, un objetivo o una cuenta atrás."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Une série, un objectif ou un compte à rebours."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Una serie, un obiettivo o un conto alla rovescia."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Uma sequência, um objetivo ou uma contagem decrescente."
+     }
+    }
+   }
+  },
   "Usar cada día": {
    "extractionState": "manual",
    "localizations": {
@@ -15742,6 +18233,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Usar todos os dias"
+     }
+    }
+   }
+  },
+  "Veces por semana: %lld": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vegades per setmana: %lld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mal pro Woche: %lld"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Times per week: %lld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Veces por semana: %lld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fois par semaine : %lld"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Volte a settimana: %lld"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vezes por semana: %lld"
      }
     }
    }
@@ -15883,6 +18421,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Ver no Mapas"
+     }
+    }
+   }
+  },
+  "Vertical": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vertical"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vertikal"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vertical"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vertical"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vertical"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verticale"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vertical"
      }
     }
    }
@@ -16075,6 +18660,147 @@
     }
    }
   },
+  "Widgets encontrados: %lld": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ginys trobats: %lld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gefundene Widgets: %lld"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Widgets found: %lld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Widgets encontrados: %lld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Widgets trouvés : %lld"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Widget trovati: %lld"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Widgets encontrados: %lld"
+     }
+    }
+   }
+  },
+  "Zona %lld": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zona %lld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bereich %lld"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Area %lld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zona %lld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zone %lld"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Area %lld"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zona %lld"
+     }
+    }
+   }
+  },
+  "Zonas": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zones"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bereiche"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Areas"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zonas"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zones"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aree"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zonas"
+     }
+    }
+   }
+  },
   "copia": {
    "extractionState": "manual",
    "localizations": {
@@ -16122,6 +18848,194 @@
     }
    }
   },
+  "día desde la última vez": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dia des de l’última vegada"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tag seit dem letzten Mal"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "day since last time"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "día desde la última vez"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "jour depuis la dernière fois"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "giorno dall’ultima volta"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dia desde a última vez"
+     }
+    }
+   }
+  },
+  "día este año": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dia aquest any"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tag dieses Jahr"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "day this year"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "día este año"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "jour cette année"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "giorno quest’anno"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dia este ano"
+     }
+    }
+   }
+  },
+  "día para que llegue": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dia perquè arribi"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tag noch"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "day to go"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "día para que llegue"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "jour restant"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "giorno mancante"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dia para chegar"
+     }
+    }
+   }
+  },
+  "día seguido": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dia seguit"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tag in Folge"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "day in a row"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "día seguido"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "jour d’affilée"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "giorno di fila"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dia seguido"
+     }
+    }
+   }
+  },
   "día siguiente": {
    "extractionState": "manual",
    "localizations": {
@@ -16165,6 +19079,335 @@
      "stringUnit": {
       "state": "translated",
       "value": "dia seguinte"
+     }
+    }
+   }
+  },
+  "días desde la última vez": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dies des de l’última vegada"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tage seit dem letzten Mal"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "days since last time"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "días desde la última vez"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "jours depuis la dernière fois"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "giorni dall’ultima volta"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dias desde a última vez"
+     }
+    }
+   }
+  },
+  "días este año": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dies aquest any"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tage dieses Jahr"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "days this year"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "días este año"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "jours cette année"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "giorni quest’anno"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dias este ano"
+     }
+    }
+   }
+  },
+  "días para que llegue": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dies perquè arribi"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tage noch"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "days to go"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "días para que llegue"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "jours restants"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "giorni mancanti"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dias para chegar"
+     }
+    }
+   }
+  },
+  "días seguidos": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dies seguits"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tage in Folge"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "days in a row"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "días seguidos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "jours d’affilée"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "giorni di fila"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dias seguidos"
+     }
+    }
+   }
+  },
+  "es el día": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "és el dia"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ist der Tag"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "is the day"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "es el día"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "c’est le jour"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "è il giorno"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "é o dia"
+     }
+    }
+   }
+  },
+  "esta semana": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "aquesta setmana"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "diese Woche"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "this week"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "esta semana"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "cette semaine"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "questa settimana"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "esta semana"
+     }
+    }
+   }
+  },
+  "iOS no permite widgets transparentes. DUAL imita el efecto con el trozo de fondo que queda detrás.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS no permet ginys transparents. DUAL imita l’efecte amb el tros de fons que queda darrere."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS erlaubt keine transparenten Widgets. DUAL ahmt den Effekt mit dem Hintergrundausschnitt dahinter nach."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS doesn’t allow transparent widgets. DUAL imitates the effect with the piece of wallpaper behind them."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS no permite widgets transparentes. DUAL imita el efecto con el trozo de fondo que queda detrás."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS n’autorise pas les widgets transparents. DUAL imite l’effet avec le morceau de fond situé derrière."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS non permette widget trasparenti. DUAL imita l’effetto con la parte di sfondo che c’è dietro."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O iOS não permite widgets transparentes. O DUAL imita o efeito com o pedaço de fundo que fica atrás."
      }
     }
    }
@@ -16259,6 +19502,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "iPhone fechado"
+     }
+    }
+   }
+  },
+  "la última vez": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "l’última vegada"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "das letzte Mal"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "the last time"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "la última vez"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "la dernière fois"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "l’ultima volta"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "a última vez"
      }
     }
    }
@@ -16404,6 +19694,53 @@
     }
    }
   },
+  "¿Sustituir los datos de DUAL por los de la copia?": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vols substituir les dades de DUAL per les de la còpia?"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL-Daten durch das Backup ersetzen?"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Replace DUAL’s data with the backup?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Sustituir los datos de DUAL por los de la copia?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Remplacer les données de DUAL par la sauvegarde ?"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sostituire i dati di DUAL con quelli della copia?"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Substituir os dados do DUAL pelos da cópia?"
+     }
+    }
+   }
+  },
   "Ángulo": {
    "extractionState": "manual",
    "localizations": {
@@ -16447,6 +19784,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Ângulo"
+     }
+    }
+   }
+  },
+  "Última vez": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Última vegada"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Letztes Mal"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Last time"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Última vez"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dernière fois"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ultima volta"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Última vez"
      }
     }
    }

@@ -1,0 +1,335 @@
+import PhotosUI
+import SwiftUI
+import UniformTypeIdentifiers
+
+/// Busca los widgets comparando la página vacía con la misma página llena.
+enum WidgetFinder {
+    private struct Pixels {
+        let data: [UInt8]
+        let w: Int
+        let h: Int
+
+        init?(_ image: CGImage) {
+            let w = image.width, h = image.height
+            var bytes = [UInt8](repeating: 0, count: w * h * 4)
+            let ok = bytes.withUnsafeMutableBytes { p -> Bool in
+                guard let ctx = CGContext(data: p.baseAddress, width: w, height: h, bitsPerComponent: 8, bytesPerRow: w * 4,
+                                          space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue) else { return false }
+                ctx.draw(image, in: CGRect(x: 0, y: 0, width: w, height: h))
+                return true
+            }
+            guard ok else { return nil }
+            (self.data, self.w, self.h) = (bytes, w, h)
+        }
+    }
+
+    static func find(empty: CGImage, filled: CGImage) -> [Crop] {
+        guard empty.width == filled.width, empty.height == filled.height, let a = Pixels(empty), let b = Pixels(filled) else { return [] }
+        func differs(_ x: Int, _ y: Int) -> Bool {
+            let i = (y * a.w + x) * 4
+            var sum = 0
+            for c in 0..<3 { sum += abs(Int(a.data[i + c]) - Int(b.data[i + c])) }
+            return sum > 30
+        }
+        // Celdas de 4 píxeles: menos que la separación entre un widget y su nombre.
+        let cell = 4, cw = a.w / cell, ch = a.h / cell
+        var mask = [Bool](repeating: false, count: cw * ch)
+        for y in 0..<ch { for x in 0..<cw { mask[y * cw + x] = differs(x * cell + 1, y * cell + 1) || differs(x * cell + 3, y * cell + 3) } }
+        let smallest = Int(0.18 * Double(min(a.w, a.h)))
+        var out: [Crop] = []
+        for start in mask.indices where mask[start] {
+            var stack = [start], x0 = cw, x1 = 0, y0 = ch, y1 = 0
+            mask[start] = false
+            while let i = stack.popLast() {
+                let x = i % cw, y = i / cw
+                x0 = min(x0, x); x1 = max(x1, x); y0 = min(y0, y); y1 = max(y1, y)
+                for (nx, ny) in [(x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)] where nx >= 0 && ny >= 0 && nx < cw && ny < ch && mask[ny * cw + nx] {
+                    mask[ny * cw + nx] = false
+                    stack.append(ny * cw + nx)
+                }
+            }
+            guard (x1 - x0) * cell >= smallest, (y1 - y0) * cell >= smallest else { continue }
+            // Ajuste al píxel: la primera línea en la que cambia una buena parte del lado.
+            var left = max(0, x0 * cell - cell), right = min(a.w - 1, (x1 + 2) * cell), top = max(0, y0 * cell - cell), bottom = min(a.h - 1, (y1 + 2) * cell)
+            let ys = Array(stride(from: top, to: bottom, by: 3)), xs = Array(stride(from: left, to: right, by: 3))
+            func column(_ x: Int) -> Bool { ys.filter { differs(x, $0) }.count * 4 > ys.count }
+            func line(_ y: Int) -> Bool { xs.filter { differs($0, y) }.count * 4 > xs.count }
+            while left < right && !column(left) { left += 1 }
+            while right > left && !column(right) { right -= 1 }
+            while top < bottom && !line(top) { top += 1 }
+            while bottom > top && !line(bottom) { bottom -= 1 }
+            guard right - left >= smallest, bottom - top >= smallest else { continue }
+            out.append(Crop(x: Double(left), y: Double(top), w: Double(right - left + 1), h: Double(bottom - top + 1)))
+        }
+        return out.sorted { abs($0.y - $1.y) > 20 ? $0.y < $1.y : $0.x < $1.x }
+    }
+}
+
+extension SharedStore {
+    /// Guarda una captura tal cual: el recorte necesita todos sus píxeles.
+    static func saveShot(_ data: Data) -> (name: String, size: CGSize)? {
+        guard let image = UIImage(data: data)?.cgImage else { return nil }
+        let name = "fondo-\(UUID().uuidString)"
+        guard (try? data.write(to: folder.appendingPathComponent(name))) != nil else { return nil }
+        return (name, CGSize(width: image.width, height: image.height))
+    }
+
+    static func shot(_ name: String) -> UIImage? { name.isEmpty ? nil : UIImage(contentsOfFile: folder.appendingPathComponent(name).path) }
+
+    /// Rehace los recortes que cargan los widgets y borra los que ya no se usan.
+    static func recrop(_ library: Library) -> [Backdrop] {
+        let sources = Dictionary(uniqueKeysWithValues: ScreenSide.allCases.map { ($0, shot(library[keyPath: $0.shot].empty)?.cgImage) })
+        let out = library.backdrops.map { old in
+            var b = old
+            for side in ScreenSide.allCases {
+                guard var crop = b[keyPath: side.crop], let image = sources[side] ?? nil else { continue }
+                let name = "zona-\(UUID().uuidString).jpg"
+                guard let cut = image.cropping(to: crop.rect.integral), let jpeg = UIImage(cgImage: cut).jpegData(compressionQuality: 0.92),
+                      (try? jpeg.write(to: folder.appendingPathComponent(name))) != nil else { continue }
+                crop.file = name
+                b[keyPath: side.crop] = crop
+            }
+            return b
+        }
+        let used = Set(out.flatMap { [$0.closed?.file, $0.open?.file].compactMap { $0 } }
+            + [library.closedShot, library.openShot].flatMap { [$0.empty, $0.filled] })
+        for file in (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
+        where (file.hasPrefix("zona-") || file.hasPrefix("fondo-")) && !used.contains(file) {
+            try? FileManager.default.removeItem(at: folder.appendingPathComponent(file))
+        }
+        return out
+    }
+}
+
+struct BackdropsView: View {
+    @Environment(AppModel.self) private var model
+    @State private var busy = false
+    @State private var problem: String?
+
+    var body: some View {
+        @Bindable var model = model
+        Form {
+            Section {} footer: {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text("iOS no permite widgets transparentes. DUAL imita el efecto con el trozo de fondo que queda detrás.")
+                    Text("1. En la pantalla de inicio, ve a una página vacía y haz una captura.")
+                    Text("2. Pon en esa página los widgets de DUAL, todavía sin fondo transparente, y haz otra captura.")
+                    Text("3. Elige aquí las dos. En el iPhone Duo, repítelo cerrado y abierto.")
+                    Text("4. Añade una zona por widget y elígela en «Editar widget», en «Fondo transparente».")
+                }
+            }
+            ForEach(ScreenSide.allCases) { side in
+                Section {
+                    ShotPicker(title: "Página vacía", done: !model.library[keyPath: side.shot].empty.isEmpty) { load($0, side, filled: false) }
+                    ShotPicker(title: "Página con widgets", done: !model.library[keyPath: side.shot].filled.isEmpty) { load($0, side, filled: true) }
+                } header: { Text(side.label) } footer: {
+                    let shot = model.library[keyPath: side.shot]
+                    if !shot.empty.isEmpty && !shot.filled.isEmpty { Text("Widgets encontrados: \(shot.found.count)") }
+                }
+            }
+            Section("Zonas") {
+                ForEach($model.library.backdrops) { $b in
+                    NavigationLink { BackdropEditor(backdrop: $b) } label: { Text(b.name) }
+                }
+                .onDelete { model.library.backdrops.remove(atOffsets: $0); refresh() }
+                Button("Añadir zona", systemImage: "plus", action: add)
+                    .disabled(model.library.closedShot.empty.isEmpty && model.library.openShot.empty.isEmpty)
+            }
+            let sizes = SizeLog.read()
+            if !sizes.isEmpty {
+                Section {
+                    ForEach(sizes.keys.sorted(), id: \.self) { LabeledContent($0, value: sizes[$0]!.joined(separator: "  ·  ")) }
+                } header: { Text("Tamaños de tus widgets") } footer: {
+                    Text("Si un widget mide lo mismo con el iPhone abierto y cerrado, DUAL no puede saber en qué pantalla está: elígela en «Editar widget».")
+                }
+            }
+        }
+        .overlay { if busy { ProgressView().controlSize(.large) } }
+        .disabled(busy)
+        .navigationTitle("Fondo transparente")
+        .alert(problem ?? "", isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) {}
+    }
+
+    private func load(_ data: Data?, _ side: ScreenSide, filled: Bool) {
+        guard let data, let saved = SharedStore.saveShot(data) else { problem = L("No se ha podido leer la captura."); return }
+        var shot = model.library[keyPath: side.shot]
+        let other = filled ? shot.empty : shot.filled
+        if !other.isEmpty && (shot.width != saved.size.width || shot.height != saved.size.height) {
+            problem = L("Las dos capturas de una pantalla deben tener el mismo tamaño.")
+            return
+        }
+        if filled { shot.filled = saved.name } else { shot.empty = saved.name }
+        shot.width = saved.size.width
+        shot.height = saved.size.height
+        busy = true
+        let current = shot
+        Task {
+            var updated = current
+            updated.found = await Task.detached { () -> [Crop] in
+                guard let a = SharedStore.shot(current.empty)?.cgImage, let b = SharedStore.shot(current.filled)?.cgImage else { return [] }
+                return WidgetFinder.find(empty: a, filled: b)
+            }.value
+            model.library[keyPath: side.shot] = updated
+            model.library.backdrops = SharedStore.recrop(model.library)
+            busy = false
+        }
+    }
+
+    private func refresh() { model.library.backdrops = SharedStore.recrop(model.library) }
+
+    private func add() {
+        let n = model.library.backdrops.count
+        var b = Backdrop(name: String(format: L("Zona %lld"), n + 1))
+        for side in ScreenSide.allCases {
+            let shot = model.library[keyPath: side.shot]
+            guard !shot.empty.isEmpty else { continue }
+            let side0 = min(shot.width, shot.height) * 0.4
+            b[keyPath: side.crop] = shot.found.indices.contains(n) ? shot.found[n] : shot.found.first
+                ?? Crop(x: (shot.width - side0) / 2, y: (shot.height - side0) / 2, w: side0, h: side0)
+        }
+        model.library.backdrops.append(b)
+        refresh()
+    }
+}
+
+private struct ShotPicker: View {
+    let title: LocalizedStringKey
+    let done: Bool
+    let load: (Data?) -> Void
+    @State private var item: PhotosPickerItem?
+
+    var body: some View {
+        PhotosPicker(selection: $item, matching: .screenshots) {
+            HStack {
+                Text(title)
+                Spacer()
+                Image(systemName: done ? "checkmark.circle.fill" : "photo.badge.plus").foregroundStyle(done ? Color.green : Color.secondary)
+            }
+        }
+        .onChange(of: item) { _, new in
+            guard let new else { return }
+            Task { load(try? await new.loadTransferable(type: Data.self)); item = nil }
+        }
+    }
+}
+
+private struct BackdropEditor: View {
+    @Binding var backdrop: Backdrop
+    @Environment(AppModel.self) private var model
+    @State private var side = ScreenSide.closed
+    @State private var image: UIImage?
+    @State private var grabbed: Crop?
+
+    var body: some View {
+        let shot = model.library[keyPath: side.shot]
+        Form {
+            TextField("Nombre", text: $backdrop.name)
+            Section {
+                Picker("Pantalla", selection: $side) { ForEach(ScreenSide.allCases) { Text($0.label).tag($0) } }.pickerStyle(.segmented)
+                if shot.empty.isEmpty {
+                    Text("Faltan las capturas de esta pantalla.").foregroundStyle(.secondary)
+                } else {
+                    canvas(shot)
+                }
+            } footer: {
+                if !shot.empty.isEmpty { Text("Toca el recuadro de tu widget. Si no aparece, arrastra el azul y afina con los controles.") }
+            }
+            if !shot.empty.isEmpty {
+                Section("Ajuste fino, en píxeles") {
+                    stepper("Horizontal", \.x, 0...shot.width)
+                    stepper("Vertical", \.y, 0...shot.height)
+                    stepper("Ancho", \.w, 60...shot.width)
+                    stepper("Alto", \.h, 60...shot.height)
+                }
+            }
+        }
+        .navigationTitle(backdrop.name).navigationBarTitleDisplayMode(.inline)
+        .task(id: side) { image = SharedStore.shot(shot.filled) ?? SharedStore.shot(shot.empty) }
+        .onDisappear { model.library.backdrops = SharedStore.recrop(model.library) }
+    }
+
+    private var crop: Crop { backdrop[keyPath: side.crop] ?? Crop(x: 0, y: 0, w: 400, h: 400) }
+
+    private func canvas(_ shot: HomeShot) -> some View {
+        GeometryReader { geo in
+            let k = Double(geo.size.width) / max(1, shot.width)
+            ZStack(alignment: .topLeading) {
+                if let image { Image(uiImage: image).resizable() }
+                ForEach(shot.found, id: \.self) { f in
+                    RoundedRectangle(cornerRadius: 8).strokeBorder(.white, style: StrokeStyle(lineWidth: 1.5, dash: [4, 3]))
+                        .background(Color.black.opacity(0.001))
+                        .frame(width: f.w * k, height: f.h * k).offset(x: f.x * k, y: f.y * k)
+                        .onTapGesture { backdrop[keyPath: side.crop] = f }
+                }
+                RoundedRectangle(cornerRadius: 8).fill(.blue.opacity(0.25)).strokeBorder(.blue, lineWidth: 2)
+                    .frame(width: crop.w * k, height: crop.h * k).offset(x: crop.x * k, y: crop.y * k)
+                    .allowsHitTesting(false)
+            }
+            .contentShape(Rectangle())
+            .gesture(DragGesture(minimumDistance: 6).onChanged { g in
+                let from = grabbed ?? crop
+                grabbed = from
+                var c = from
+                c.x = min(max(0, (from.x + Double(g.translation.width) / k).rounded()), max(0, shot.width - c.w))
+                c.y = min(max(0, (from.y + Double(g.translation.height) / k).rounded()), max(0, shot.height - c.h))
+                backdrop[keyPath: side.crop] = c
+            }.onEnded { _ in grabbed = nil })
+        }
+        .aspectRatio(max(0.1, shot.width / max(1, shot.height)), contentMode: .fit)
+        .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+
+    private func stepper(_ label: LocalizedStringKey, _ key: WritableKeyPath<Crop, Double>, _ range: ClosedRange<Double>) -> some View {
+        Stepper(value: Binding(get: { crop[keyPath: key] }, set: { var c = crop; c[keyPath: key] = $0; backdrop[keyPath: side.crop] = c }), in: range) {
+            LabeledContent(label, value: "\(Int(crop[keyPath: key]))")
+        }
+    }
+}
+
+// MARK: - Copia de seguridad
+
+struct BackupFile: FileDocument {
+    static var readableContentTypes: [UTType] { [.json] }
+    var data: Data
+    init(data: Data) { self.data = data }
+    init(configuration: ReadConfiguration) throws { data = configuration.file.regularFileContents ?? Data() }
+    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper { FileWrapper(regularFileWithContents: data) }
+}
+
+struct BackupSection: View {
+    @Environment(AppModel.self) private var model
+    @State private var exporting = false
+    @State private var importing = false
+    @State private var pending: Library?
+    @State private var failed = false
+
+    var body: some View {
+        Section {
+            Button("Guardar una copia", systemImage: "square.and.arrow.up") { exporting = true }
+                .fileExporter(isPresented: $exporting, document: BackupFile(data: (try? JSONEncoder().encode(model.library)) ?? Data()),
+                              contentType: .json, defaultFilename: "DUAL \(Routine.key(Date()))") { _ in }
+            Button("Restaurar una copia", systemImage: "arrow.counterclockwise") { importing = true }
+                .fileImporter(isPresented: $importing, allowedContentTypes: [.json]) { result in
+                    guard case .success(let url) = result else { return }
+                    let access = url.startAccessingSecurityScopedResource()
+                    defer { if access { url.stopAccessingSecurityScopedResource() } }
+                    pending = (try? Data(contentsOf: url)).flatMap(SharedStore.decode)
+                    failed = pending == nil
+                }
+        } header: { Text("Copia de seguridad") } footer: {
+            Text("Incluye estilos, plantilla, historial y métricas. No incluye fotos ni capturas. Tus eventos y recordatorios ya los guarda Apple.")
+        }
+        .confirmationDialog("¿Sustituir los datos de DUAL por los de la copia?", isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }), titleVisibility: .visible) {
+            Button("Restaurar", role: .destructive) {
+                guard var new = pending else { return }
+                // Las capturas no van en la copia: se conservan las de este iPhone.
+                new.backdrops = model.library.backdrops
+                new.closedShot = model.library.closedShot
+                new.openShot = model.library.openShot
+                model.library = new
+                model.changed()
+            }
+        }
+        .alert("Este archivo no es una copia de DUAL.", isPresented: $failed) {}
+    }
+}

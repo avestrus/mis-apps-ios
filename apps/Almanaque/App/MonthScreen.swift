@@ -71,6 +71,7 @@ struct MonthScreen: View {
             switch sheet {
             case .settings: SettingsView()
             case .search: SearchView()
+            case .metrics: MetricsView()
             case .routine(let e, let onlyDay): RoutineView(day: model.selected, open: e?.eventID, onlyDay: onlyDay)
             case .edit(let e): if let e {
                     if e.isReminder { ReminderEditor(item: e, day: model.selected) } else if e.isActivity { RoutineView(day: model.selected, open: e.eventID, onlyDay: true) } else { EventEditor(event: e, day: model.selected) }
@@ -108,6 +109,7 @@ struct MonthScreen: View {
             .onTapGesture { withAnimation { model.go(to: Date()) } }
             .accessibilityAddTraits(.isButton)
             .accessibilityHint("Ir a hoy")
+            button("chart.bar", "Métricas") { model.sheet = .metrics }
             button("magnifyingglass", "Buscar") { model.sheet = .search }
             button("gearshape", "Ajustes") { model.sheet = .settings }
         }

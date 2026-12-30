@@ -1,5 +1,6 @@
-rutina -demo -screen rutina -AppleLanguages (es) -AppleLocale es_ES
 movido -demo -screen movido -AppleLanguages (es) -AppleLocale es_ES
 horas2 -demo -screen horas2 -AppleLanguages (es) -AppleLocale es_ES
 semana -demo -screen semana -AppleLanguages (es) -AppleLocale es_ES
 dia -demo -screen dia -AppleLanguages (es) -AppleLocale es_ES
+metricas -demo -screen metricas -AppleLanguages (es) -AppleLocale es_ES
+transparente -demo -screen transparente -AppleLanguages (es) -AppleLocale es_ES

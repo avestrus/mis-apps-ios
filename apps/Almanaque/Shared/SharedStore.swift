@@ -25,6 +25,11 @@ struct Library: Codable, Hashable {
     /// Título de cada evento marcado como hecho, para el historial.
     var doneTitles: [String: String] = [:]
     var routine = Routine()
+    var metrics: [Metric] = []
+    /// Fondos que imitan la transparencia en los widgets.
+    var backdrops: [Backdrop] = []
+    var closedShot = HomeShot()
+    var openShot = HomeShot()
 
     static var initial: Library {
         let app = CalendarStyle.appDefault, widget = CalendarStyle.widgetDefault
@@ -72,8 +77,12 @@ enum SharedStore {
     private static var libraryURL: URL { folder.appendingPathComponent("library.json") }
 
     static func load() -> Library {
-        guard let data = try? Data(contentsOf: libraryURL),
-              var saved = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return .initial }
+        (try? Data(contentsOf: libraryURL)).flatMap(decode) ?? .initial
+    }
+
+    /// nil si los datos no son una biblioteca de DUAL.
+    static func decode(_ data: Data) -> Library? {
+        guard var saved = try? JSONSerialization.jsonObject(with: data) as? [String: Any], saved["styles"] != nil else { return nil }
         // Completa con valores por defecto lo que falte, para no perder ajustes al añadir opciones nuevas.
         if let styles = saved["styles"] as? [[String: Any]], let base = json(CalendarStyle()) {
             var all = styles.map { merge(base, migrate($0)) }
@@ -89,7 +98,7 @@ enum SharedStore {
         }
         if let base = json(Library.initial) { saved = merge(base, saved) }
         guard let merged = try? JSONSerialization.data(withJSONObject: saved),
-              let library = try? JSONDecoder().decode(Library.self, from: merged), !library.styles.isEmpty else { return .initial }
+              let library = try? JSONDecoder().decode(Library.self, from: merged), !library.styles.isEmpty else { return nil }
         return library
     }
 
