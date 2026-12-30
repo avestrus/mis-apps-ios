@@ -33,7 +33,7 @@ struct MonthScreen: View {
             }
             .padding(.leading, style.appSideMargin)
             // El hueco de la hora y la batería ya separa el contenido del borde derecho.
-            .padding(.trailing, geo.safeAreaInsets.trailing > 30 ? 0 : style.appSideMargin)
+            .padding(.trailing, geo.safeAreaInsets.trailing > 30 ? 10 : style.appSideMargin)
         }
         .background { StyleBackground(style: style, palette: p).ignoresSafeArea() }
         .tint(p.selection.color)
@@ -101,6 +101,8 @@ struct MonthScreen: View {
         .scrollTargetBehavior(.paging)
         .scrollPosition(id: $model.month)
         .scrollIndicators(.hidden)
+        // Sin esto, el mes siguiente asoma bajo la hora y la batería del iPhone Duo.
+        .clipped()
     }
 }
 
