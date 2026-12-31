@@ -1,0 +1,31 @@
+name: Iconico
+options:
+  bundleIdPrefix: com.avestrus
+  developmentLanguage: es
+  deploymentTarget:
+    iOS: "26.0"
+targets:
+  Iconico:
+    type: application
+    platform: iOS
+    sources: [Sources]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.avestrus.iconico
+        SWIFT_VERSION: "5.0"
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Sources/Info.plist
+      properties:
+        CFBundleDisplayName: Icónico
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight, UIInterfaceOrientationPortraitUpsideDown]
+        NSPhotoLibraryAddUsageDescription: Icónico guarda en Fotos los iconos que compartas.
+        LSApplicationQueriesSchemes: [whatsapp, instagram, snssdk1233, youtube, spotify, tg, fb, fb-messenger, barcelona, twitter, snapchat, discord, reddit, pinterest, linkedin, chatgpt, claude, googlegmail, google, googlechrome, comgooglemaps, googlephotos, googledrive, youtubemusic, nflx, aiv, disneyplus, twitch, shazam, com.amazon.mobile.shopping, wallapop, aliexpress, paypal, revolut, uber, waze, airbnb, booking, duolingo, strava, canva, capcut, notion, ms-outlook, msteams, zoomus, roblox, steam, sidestore, almanaque]

@@ -1,0 +1,5 @@
+estudio -demo -screen estudio -AppleLanguages (es) -AppleLocale es_ES
+elegir -demo -screen elegir -AppleLanguages (es) -AppleLocale es_ES
+chatgpt -demo -screen chatgpt -AppleLanguages (es) -AppleLocale es_ES
+instalar -demo -screen instalar -AppleLanguages (es) -AppleLocale es_ES
+safari -demo -screen safari -AppleLanguages (es) -AppleLocale es_ES
