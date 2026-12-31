@@ -152,6 +152,8 @@ final class AppModel {
         let finished = items.first { i in !list.contains { $0.id == i.id } && i.styleUsed == style && icons[i.id] != nil }
         var reference = finished.flatMap { icons[$0.id]?.pngData() }
 
+        let sources = Dictionary(uniqueKeysWithValues: list.map { ($0.id, original($0).pngData() ?? Data()) })
+
         @Sendable func make(_ item: AppItem, original: Data, reference: Data?) async throws -> UIImage {
             let prompt = Brief.icon(item.name, style: style, note: note, reference: reference != nil)
             let images = [original] + (reference.map { [$0] } ?? [])
@@ -172,7 +174,7 @@ final class AppModel {
             if reference == nil, let first = queue.first {
                 queue.removeFirst()
                 do {
-                    let image = try await make(first, original: original(first).pngData() ?? Data(), reference: nil)
+                    let image = try await make(first, original: sources[first.id] ?? Data(), reference: nil)
                     setIcon(image, for: first.id, style: style)
                     working.remove(first.id)
                     reference = icons[first.id]?.pngData()
@@ -186,7 +188,7 @@ final class AppModel {
             await withTaskGroup(of: (String, Result<UIImage, Error>).self) { group in
                 func next() {
                     guard !queue.isEmpty, !Task.isCancelled else { return }
-                    let item = queue.removeFirst(), data = original(item).pngData() ?? Data()
+                    let item = queue.removeFirst(), data = sources[item.id] ?? Data()
                     group.addTask {
                         do { return (item.id, .success(try await make(item, original: data, reference: model))) }
                         catch { return (item.id, .failure(error)) }
