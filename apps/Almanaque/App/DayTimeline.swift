@@ -25,7 +25,14 @@ struct DayTimeline: View {
     /// Posición de la lista; es una clase para no redibujar en cada paso.
     private final class Offset { var y = 0.0 }
 
-    @State private var drag: Drag?
+    /// Datos del gesto; tampoco redibujan nada.
+    private final class Session { var drag: Drag? }
+
+    /// El bloque levantado. Solo cambia al empezar y al soltar.
+    @State private var lifted: String?
+    @State private var session = Session()
+    /// Lo que cambia con el dedo: solo lo leen el bloque levantado y su hora.
+    @State private var live = LiveDrag()
     @State private var dropped = Date.distantPast
     @State private var offset = Offset()
     @State private var position = ScrollPosition()
@@ -79,17 +86,17 @@ struct DayTimeline: View {
                         }
                         TimelineView(.everyMinute) { t in nowLine(t.date, hourH, gutter, geo.size.width, size) }
                             .allowsHitTesting(false)
-                        if drag != nil { dropTime(hourH, gutter, size) }
+                        if lifted != nil { dropTime(hourH, gutter, size) }
                     }
                     .padding(.top, pad)
                     // Sitio para los botones que flotan sobre las horas.
                     .padding(.bottom, closed ? 56 : pad)
                 }
                 .scrollIndicators(.hidden)
-                .scrollDisabled(drag != nil)
+                .scrollDisabled(lifted != nil)
                 .scrollPosition($position)
                 .onScrollGeometryChange(for: Double.self) { Double($0.contentOffset.y + $0.contentInsets.top) } action: { _, new in
-                    if drag == nil { offset.y = new }
+                    if session.drag == nil { offset.y = new }
                 }
                 .scrollBounceBehavior(.basedOnSize)
                 .onChange(of: model.selected, initial: true) {
@@ -101,8 +108,7 @@ struct DayTimeline: View {
             }
         }
         .overlay(alignment: .bottomLeading) { NoticeView(palette: palette).padding(.bottom, 7) }
-        .sensoryFeedback(.impact(weight: .medium), trigger: drag?.block.id) { old, new in old == nil && new != nil }
-        .sensoryFeedback(.selection, trigger: drag?.hour) { old, new in old != nil && new != nil }
+        .sensoryFeedback(.impact(weight: .medium), trigger: lifted) { old, new in old == nil && new != nil }
         .foregroundStyle(palette.text.color)
     }
 
@@ -151,20 +157,19 @@ struct DayTimeline: View {
     private func placed(_ b: DayBlock, _ size: Double, _ hourH: Double, _ gutter: Double, _ width: Double, _ area: CGRect, _ now: Date) -> some View {
         let w: Double = max(0, width - gutter) / Double(b.columns)
         let h: Double = max(size * 1.3, (b.to - b.from) * hourH) - 2
-        let lifted: Bool = drag?.block.id == b.id
-        // El bloque acompaña al dedo sin saltos; los saltos solo se ven en la hora.
-        let from: Double = lifted ? finger(hourH) : b.from
-        let moved: Double = lifted ? (drag?.hour ?? b.from) - b.from : 0
+        let up: Bool = lifted == b.id
         let x: Double = gutter + w * Double(b.column)
-        let y: Double = (from - Double(first)) * hourH + 1
-        let content = block(b, size, h, moved: moved, past: isPast(b.event, now))
+        let y: Double = (b.from - Double(first)) * hourH + 1
+        let past = isPast(b.event, now)
+        let content = LiveBlock(live: live, on: up, from: b.from) { moved in block(b, size, h, moved: moved, past: past) }
             .frame(width: max(0, w - 3), height: h)
+            .compositingGroup()
         return content
-            .scaleEffect(lifted ? 1.04 : 1)
-            .shadow(color: Color.black.opacity(lifted ? 0.3 : 0), radius: lifted ? 10 : 0, y: lifted ? 5 : 0)
+            .scaleEffect(up ? 1.04 : 1)
+            .shadow(color: Color.black.opacity(up ? 0.3 : 0), radius: up ? 10 : 0, y: up ? 5 : 0)
             .gesture(HoldDrag { state, py in held(b, state, py, hourH, area) })
-            .offset(x: x, y: y)
-            .zIndex(lifted ? 1 : 0)
+            .modifier(Follow(live: live, on: up, x: x, y: y, top: Double(first), hourH: hourH))
+            .zIndex(up ? 1 : 0)
     }
 
     private func block(_ b: DayBlock, _ size: Double, _ h: Double, moved: Double, past: Bool) -> some View {
@@ -178,7 +183,7 @@ struct DayTimeline: View {
             .contentShape(Rectangle())
             .onTapGesture {
                 // Al soltar un bloque no debe abrirse.
-                if drag == nil && Date().timeIntervalSince(dropped) > 0.4 { model.sheet = .edit(b.event) }
+                if lifted == nil && Date().timeIntervalSince(dropped) > 0.4 { model.sheet = .edit(b.event) }
             }
             .accessibilityElement(children: .combine)
             .accessibilityAddTraits(.isButton)
@@ -203,13 +208,13 @@ struct DayTimeline: View {
 
     /// Hora exacta que marca el dedo.
     private func finger(_ hourH: Double) -> Double {
-        guard let drag else { return 0 }
+        guard let drag = session.drag else { return 0 }
         return clamp(drag.block.from + (drag.y - drag.startY + drag.scrolled) / hourH, drag.block)
     }
 
     /// Calcula la hora en la que caerá: cuanto más rápido va el dedo, mayores son los saltos.
     private func aim(_ hourH: Double) {
-        guard var d = drag else { return }
+        guard var d = session.drag else { return }
         let at = finger(hourH)
         // Dos umbrales, para que no cambie de salto a cada momento.
         if d.fine == nil && d.speed < 45 { d.fine = (at, d.hour) } else if d.fine != nil && d.speed > 130 { d.fine = nil }
@@ -219,28 +224,33 @@ struct DayTimeline: View {
             let perHour: Double = d.speed > 600 ? 2 : 4
             d.hour = clamp((at * perHour).rounded() / perHour, d.block)
         }
-        drag = d
+        session.drag = d
+        live.at = at
+        if live.hour != d.hour { live.hour = d.hour }
     }
 
     private func held(_ b: DayBlock, _ state: UIGestureRecognizer.State, _ y: Double, _ hourH: Double, _ area: CGRect) {
         switch state {
         case .began:
             guard model.canMove(b.event) else { model.show(MoveNotice(text: L("Este evento no se puede mover"))); return }
-            withAnimation(.snappy(duration: 0.2)) { drag = Drag(block: b, startY: y, y: y, hour: b.from, fine: (b.from, b.from)) }
+            session.drag = Drag(block: b, startY: y, y: y, hour: b.from, fine: (b.from, b.from))
+            live.at = b.from
+            live.hour = b.from
+            withAnimation(.snappy(duration: 0.2)) { lifted = b.id }
             model.dragging = true
             autoscroll(hourH, area)
         case .changed:
-            guard var d = drag else { return }
+            guard var d = session.drag else { return }
             let now = Date(), gap = now.timeIntervalSince(d.time)
             // Tras una pausa no cuenta la velocidad de antes.
             let speed = abs(y - d.y) / max(gap, 0.004)
             d.speed = gap > 0.15 ? 0 : d.speed * 0.7 + speed * 0.3
             d.time = now
             d.y = y
-            drag = d
+            session.drag = d
             aim(hourH)
         case .ended:
-            guard let d = drag else { return }
+            guard let d = session.drag else { return }
             let minutes = Int(((d.hour - b.from) * 60).rounded())
             withAnimation(.snappy(duration: 0.2)) {
                 finish()
@@ -252,8 +262,9 @@ struct DayTimeline: View {
     }
 
     private func finish() {
-        if drag != nil { dropped = Date() }
-        drag = nil
+        if session.drag != nil { dropped = Date() }
+        session.drag = nil
+        lifted = nil
         model.dragging = false
     }
 
@@ -261,19 +272,21 @@ struct DayTimeline: View {
     private func autoscroll(_ hourH: Double, _ area: CGRect) {
         let content = Double(last - first) * hourH + 13 * style.eventScale + (closed ? 56 : 13 * style.eventScale)
         let limit = max(0, content - Double(area.height))
+        // Con el iPhone abierto suele caber el día entero y no hay nada que desplazar.
+        guard limit > 1 else { return }
         Task {
-            while let d = drag {
+            while let d = session.drag {
                 try? await Task.sleep(for: .milliseconds(16))
                 guard abs(d.y - d.startY) > 8 else { continue }
                 // Cuanto más cerca del borde, más deprisa.
                 let up = Double(area.minY) + 50 - d.y, down = d.y - Double(area.maxY) + 50
                 let step = up > 0 ? -min(12, 2 + up * 0.2) : down > 0 ? min(12, 2 + down * 0.2) : 0
                 let target = min(max(0, offset.y + step), limit)
-                guard step != 0, target != offset.y, drag != nil else { continue }
-                drag?.scrolled += target - offset.y
+                guard step != 0, abs(target - offset.y) > 0.5, session.drag != nil else { continue }
+                session.drag?.scrolled += target - offset.y
                 // Mientras la lista corre, se ajusta a los cuartos.
-                drag?.speed = 300
-                drag?.time = Date()
+                session.drag?.speed = 300
+                session.drag?.time = Date()
                 aim(hourH)
                 offset.y = target
                 position.scrollTo(y: target)
@@ -282,13 +295,16 @@ struct DayTimeline: View {
     }
 
     private func dropTime(_ hourH: Double, _ gutter: Double, _ size: Double) -> some View {
-        let h = drag?.hour ?? 0
-        return Text(Fmt.time(DayClock(day: dayStart).date(h), model.library)).font(style.font(size * 0.9, 7)).foregroundStyle(palette.selectionText.color)
-            .lineLimit(1).minimumScaleFactor(0.6)
-            .frame(width: gutter - 4, height: size * 1.6)
-            .background(palette.selection.color, in: Capsule())
-            .offset(y: (h - Double(first)) * hourH - size * 0.8)
-            .allowsHitTesting(false)
+        let day = dayStart, library = model.library
+        return LiveBlock(live: live, on: true, from: 0) { h in
+            Text(Fmt.time(DayClock(day: day).date(h), library)).font(style.font(size * 0.9, 7)).foregroundStyle(palette.selectionText.color)
+                .lineLimit(1).minimumScaleFactor(0.6)
+                .frame(width: gutter - 4, height: size * 1.6)
+                .background(palette.selection.color, in: Capsule())
+                .offset(y: (h - Double(first)) * hourH - size * 0.8)
+                .sensoryFeedback(.selection, trigger: h)
+        }
+        .allowsHitTesting(false)
     }
 
     /// Eventos en color sólido; recordatorios y rutinas, en tono suave.
@@ -377,5 +393,34 @@ struct DayTimeline: View {
                 }
             }
         }
+    }
+}
+
+/// Posición y hora del bloque que se arrastra. Va aparte para que mover el dedo no redibuje el día entero.
+@MainActor @Observable
+final class LiveDrag {
+    var at = 0.0
+    var hour = 0.0
+}
+
+/// Solo se redibuja al cambiar la hora en la que caerá el bloque.
+private struct LiveBlock<Content: View>: View {
+    let live: LiveDrag
+    let on: Bool
+    let from: Double
+    @ViewBuilder let content: (Double) -> Content
+    var body: some View { content(on ? live.hour - from : 0) }
+}
+
+/// Coloca el bloque; si está levantado, sigue al dedo.
+private struct Follow: ViewModifier {
+    let live: LiveDrag
+    let on: Bool
+    let x: Double
+    let y: Double
+    let top: Double
+    let hourH: Double
+    func body(content: Content) -> some View {
+        content.offset(x: x, y: on ? (live.at - top) * hourH + 1 : y)
     }
 }
