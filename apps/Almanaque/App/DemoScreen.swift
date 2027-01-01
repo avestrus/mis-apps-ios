@@ -5,6 +5,7 @@ import SwiftUI
 struct DemoScreen: View {
     let name: String
     @Environment(AppModel.self) private var model
+    @State private var check = "…"
 
     var body: some View {
         switch name {
@@ -52,6 +53,8 @@ struct DemoScreen: View {
             try? await Task.sleep(for: .milliseconds(100))
             model.step(1)
         }
+        case "bienvenida": MonthScreen().sheet(isPresented: .constant(true)) { WelcomeBack() }
+        case "copia": NavigationStack { Form { Text(verbatim: check); BackupFolderSection(); BackupSection() } }.task { check = await roundTrip() }
         case "transparente": NavigationStack { BackdropsView() }
         case "dia": page { frame(.widgetDefault, 345, 560) { DayBlockView(date: Date(), library: demoLibrary, style: .widgetDefault, palette: CalendarStyle.widgetDefault.palette, events: events) } }
         // Entrenar movido a mano y encima de Estudiar.
@@ -74,6 +77,30 @@ struct DemoScreen: View {
             Color.gray
             MonthScreen().frame(width: 951, height: 669).clipped().scaleEffect(0.48).frame(width: 456, height: 321)
         }.ignoresSafeArea()
+    }
+
+    /// Guarda en una carpeta, borra lo local y comprueba que vuelve igual.
+    private func roundTrip() async -> String {
+        let fm = FileManager.default
+        let place = fm.temporaryDirectory.appendingPathComponent("Prueba", isDirectory: true)
+        try? fm.removeItem(at: place)
+        try? fm.createDirectory(at: place, withIntermediateDirectories: true)
+        let photo = SharedStore.folder.appendingPathComponent("foto-prueba.jpg"), font = SharedStore.folder.appendingPathComponent("Fonts/prueba.txt")
+        try? Data("foto".utf8).write(to: photo)
+        try? Data("fuente".utf8).write(to: font)
+        var sent = demoLibrary
+        sent.metrics = [Metric(title: "Prueba")]
+        sent.routine.done = ["2026-12-30": [UUID()]]
+        let before = BackupFolder.hasCopy(place)
+        await BackupFolder.shared.use(place, sent)
+        try? fm.removeItem(at: photo)
+        try? fm.removeItem(at: font)
+        let after = BackupFolder.hasCopy(place), got = await BackupFolder.shared.restore(place)
+        let again = BackupFolder.hasCopy(place.appendingPathComponent("DUAL", isDirectory: true))
+        let files = (try? Data(contentsOf: photo)) == Data("foto".utf8) && (try? Data(contentsOf: font)) == Data("fuente".utf8)
+        try? fm.removeItem(at: photo)
+        try? fm.removeItem(at: font)
+        return "antes \(before) · después \(after) · subcarpeta \(again) · igual \(got == sent) · archivos \(files)"
     }
 
     private func routine() { model.library.routine = sample }

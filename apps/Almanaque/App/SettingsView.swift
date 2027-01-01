@@ -58,6 +58,7 @@ struct SettingsView: View {
                         ForEach((model.library.timelineStart + 1)...30, id: \.self) { Text(hour($0)).tag($0) }
                     }
                 } header: { Text("Línea temporal del día") } footer: { Text("Aparece a la derecha con el iPhone abierto. Toca un hueco para crear un evento a esa hora.") }
+                BackupFolderSection()
                 BackupSection()
                 Section {
                     LabeledContent("Conexión con los widgets", value: SharedStore.isShared ? L("Correcta") : L("No disponible"))

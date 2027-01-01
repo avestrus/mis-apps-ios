@@ -161,6 +161,9 @@ enum AppSheet: Identifiable {
 struct AlmanaqueApp: App {
     @State private var model = AppModel()
     @Environment(\.scenePhase) private var phase
+    @State private var welcome = false
+    @State private var warning = false
+    private let isNew = !SharedStore.hasLibrary && !EventProvider.isDemo
 
     init() {
         SharedStore.registerFonts()
@@ -172,10 +175,19 @@ struct AlmanaqueApp: App {
         WindowGroup {
             root
                 .environment(model)
-                .task { await model.requestAccess() }
+                .task {
+                    await model.requestAccess()
+                    welcome = isNew
+                }
+                .sheet(isPresented: $welcome) { WelcomeBack().environment(model) }
+                .alert("No se ha podido guardar la copia de DUAL.", isPresented: $warning) {} message: {
+                    Text("Comprueba la carpeta en Ajustes, en «Copia automática».")
+                }
                 .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged).receive(on: RunLoop.main)) { _ in model.changed() }
                 .onChange(of: phase) { _, new in
                     if new == .active { model.authorized = EventProvider.authorized; model.remindersAuthorized = EventProvider.remindersAuthorized; model.reload() } else { model.flush() }
+                    if new == .active { warning = BackupFolder.shared.failed }
+                    if new == .background { Task { await BackupFolder.shared.save(model.library) } }
                 }
                 .onOpenURL { url in
                     if url.host() == "day", let t = Double(url.lastPathComponent) {

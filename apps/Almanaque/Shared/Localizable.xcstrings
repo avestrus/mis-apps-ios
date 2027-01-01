@@ -3197,6 +3197,53 @@
     }
    }
   },
+  "Cambiar de carpeta": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Canvia de carpeta"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ordner ändern"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Change folder"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cambiar de carpeta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Changer de dossier"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cambia cartella"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mudar de pasta"
+     }
+    }
+   }
+  },
   "Cambiar foto": {
    "extractionState": "manual",
    "localizations": {
@@ -3287,6 +3334,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Cancelar"
+     }
+    }
+   }
+  },
+  "Carpeta": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carpeta"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ordner"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Folder"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Carpeta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dossier"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cartella"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pasta"
      }
     }
    }
@@ -3902,6 +3996,53 @@
     }
    }
   },
+  "Comprueba la carpeta en Ajustes, en «Copia automática».": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comprova la carpeta a Configuració, a «Còpia automàtica»."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Prüfe den Ordner in den Einstellungen unter „Automatisches Backup“."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Check the folder in Settings, under “Automatic backup”."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comprueba la carpeta en Ajustes, en «Copia automática»."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vérifiez le dossier dans Réglages, sous « Sauvegarde automatique »."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Controlla la cartella in Impostazioni, in “Copia automatica”."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verifica a pasta em Definições, em “Cópia automática”."
+     }
+    }
+   }
+  },
   "Con fecha de fin": {
    "extractionState": "manual",
    "localizations": {
@@ -4090,49 +4231,96 @@
     }
    }
   },
-  "Copia de seguridad": {
+  "Copia automática": {
    "extractionState": "manual",
    "localizations": {
     "ca": {
      "stringUnit": {
       "state": "translated",
-      "value": "Còpia de seguretat"
+      "value": "Còpia automàtica"
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Backup"
+      "value": "Automatisches Backup"
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "Backup"
+      "value": "Automatic backup"
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Copia de seguridad"
+      "value": "Copia automática"
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Sauvegarde"
+      "value": "Sauvegarde automatique"
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Backup"
+      "value": "Copia automatica"
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Cópia de segurança"
+      "value": "Cópia automática"
+     }
+    }
+   }
+  },
+  "Copia en un archivo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Còpia en un fitxer"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Backup in eine Datei"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Backup to a file"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Copia en un archivo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sauvegarde dans un fichier"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Copia in un file"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cópia num ficheiro"
      }
     }
    }
@@ -4983,6 +5171,53 @@
     }
    }
   },
+  "DUAL crea aquí su carpeta y la actualiza cada vez que sales de la app: estilos, plantilla, historial, métricas, fotos y fondos. Si borras DUAL, la carpeta se queda. Mejor en iCloud Drive.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL crea aquí la seva carpeta i l’actualitza cada vegada que surts de l’app: estils, plantilla, historial, mètriques, fotos i fons. Si esborres DUAL, la carpeta es queda. Millor a iCloud Drive."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL legt hier seinen Ordner an und aktualisiert ihn bei jedem Verlassen der App: Stile, Vorlage, Verlauf, Statistiken, Fotos und Hintergründe. Löschst du DUAL, bleibt der Ordner. Am besten in iCloud Drive."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL creates its folder here and updates it each time you leave the app: styles, template, history, metrics, photos and backgrounds. If you delete DUAL, the folder stays. iCloud Drive is best."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL crea aquí su carpeta y la actualiza cada vez que sales de la app: estilos, plantilla, historial, métricas, fotos y fondos. Si borras DUAL, la carpeta se queda. Mejor en iCloud Drive."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL y crée son dossier et le met à jour chaque fois que vous quittez l’app : styles, modèle, historique, statistiques, photos et fonds. Si vous supprimez DUAL, le dossier reste. De préférence dans iCloud Drive."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL crea qui la sua cartella e la aggiorna ogni volta che esci dall’app: stili, modello, cronologia, statistiche, foto e sfondi. Se elimini DUAL, la cartella resta. Meglio in iCloud Drive."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O DUAL cria aqui a sua pasta e atualiza-a sempre que sais da app: estilos, modelo, histórico, métricas, fotos e fundos. Se apagares o DUAL, a pasta fica. De preferência no iCloud Drive."
+     }
+    }
+   }
+  },
   "DUAL necesita acceso completo a tus calendarios para mostrar y crear eventos.": {
    "extractionState": "manual",
    "localizations": {
@@ -5120,6 +5355,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Gradiente"
+     }
+    }
+   }
+  },
+  "Dejar de guardar": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Deixa de desar"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Backups beenden"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stop backing up"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dejar de guardar"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Arrêter les sauvegardes"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Interrompi il salvataggio"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Deixar de guardar"
      }
     }
    }
@@ -6440,6 +6722,53 @@
     }
    }
   },
+  "Elegir carpeta": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tria una carpeta"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ordner wählen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choose folder"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elegir carpeta"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choisir un dossier"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scegli cartella"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escolher pasta"
+     }
+    }
+   }
+  },
   "Elegir foto": {
    "extractionState": "manual",
    "localizations": {
@@ -6483,6 +6812,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Escolher foto"
+     }
+    }
+   }
+  },
+  "Elige la carpeta donde guardabas la copia y lo recuperarás todo. Si es la primera vez, puedes elegir una para no perder nada más adelante.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tria la carpeta on desaves la còpia i ho recuperaràs tot. Si és la primera vegada, pots triar-ne una per no perdre res més endavant."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wähle den Ordner mit deinem Backup, um alles wiederherzustellen. Beim ersten Mal kannst du einen wählen, damit später nichts verloren geht."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choose the folder where you kept the backup to get everything back. If it’s your first time, you can choose one so you don’t lose anything later."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elige la carpeta donde guardabas la copia y lo recuperarás todo. Si es la primera vez, puedes elegir una para no perder nada más adelante."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choisissez le dossier de votre sauvegarde pour tout récupérer. Si c’est la première fois, vous pouvez en choisir un pour ne rien perdre plus tard."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scegli la cartella dove tenevi la copia e recupererai tutto. Se è la prima volta, puoi sceglierne una per non perdere nulla in futuro."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escolhe a pasta onde guardavas a cópia e recuperas tudo. Se é a primeira vez, podes escolher uma para não perder nada mais tarde."
      }
     }
    }
@@ -6863,6 +7239,53 @@
     }
    }
   },
+  "Empezar de cero": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Comença de zero"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Neu beginnen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Start from scratch"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Empezar de cero"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Repartir de zéro"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Inizia da zero"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Começar do zero"
+     }
+    }
+   }
+  },
   "Empieza": {
    "extractionState": "manual",
    "localizations": {
@@ -7000,6 +7423,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Em coluna"
+     }
+    }
+   }
+  },
+  "En esa carpeta ya hay una copia de DUAL.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En aquesta carpeta ja hi ha una còpia de DUAL."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In diesem Ordner gibt es bereits ein DUAL-Backup."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "There’s already a DUAL backup in that folder."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En esa carpeta ya hay una copia de DUAL."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ce dossier contient déjà une sauvegarde DUAL."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In quella cartella c’è già una copia di DUAL."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nessa pasta já existe uma cópia do DUAL."
      }
     }
    }
@@ -8739,6 +9209,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Guardar"
+     }
+    }
+   }
+  },
+  "Guardar ahora": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Desa ara"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jetzt sichern"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Save now"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guardar ahora"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Enregistrer maintenant"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Salva ora"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guardar agora"
      }
     }
    }
@@ -13020,6 +13537,100 @@
     }
    }
   },
+  "No se ha podido guardar la copia de DUAL.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No s’ha pogut desar la còpia de DUAL."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "DUAL-Backup konnte nicht gesichert werden."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Couldn’t save the DUAL backup."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No se ha podido guardar la copia de DUAL."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Impossible d’enregistrer la sauvegarde DUAL."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Impossibile salvare la copia di DUAL."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não foi possível guardar a cópia do DUAL."
+     }
+    }
+   }
+  },
+  "No se ha podido guardar. Comprueba que la carpeta sigue ahí o elige otra.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No s’ha pogut desar. Comprova que la carpeta encara hi és o tria’n una altra."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sichern nicht möglich. Prüfe, ob der Ordner noch da ist, oder wähle einen anderen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Couldn’t save. Check that the folder is still there or choose another."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No se ha podido guardar. Comprueba que la carpeta sigue ahí o elige otra."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Échec de l’enregistrement. Vérifiez que le dossier existe toujours ou choisissez-en un autre."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Impossibile salvare. Controlla che la cartella ci sia ancora o scegline un’altra."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não foi possível guardar. Verifica se a pasta ainda existe ou escolhe outra."
+     }
+    }
+   }
+  },
   "No se ha podido importar la fuente": {
    "extractionState": "manual",
    "localizations": {
@@ -13110,6 +13721,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Não foi possível ler a captura."
+     }
+    }
+   }
+  },
+  "No se ha podido leer la copia.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No s’ha pogut llegir la còpia."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Backup konnte nicht gelesen werden."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Couldn’t read the backup."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "No se ha podido leer la copia."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Impossible de lire la sauvegarde."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Impossibile leggere la copia."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Não foi possível ler a cópia."
      }
     }
    }
@@ -15323,6 +15981,53 @@
     }
    }
   },
+  "Recuperar esa copia": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recupera aquesta còpia"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dieses Backup wiederherstellen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Restore that backup"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recuperar esa copia"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Récupérer cette sauvegarde"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recupera quella copia"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Recuperar essa cópia"
+     }
+    }
+   }
+  },
   "Redondeada": {
    "extractionState": "manual",
    "localizations": {
@@ -17011,6 +17716,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Sublinhado"
+     }
+    }
+   }
+  },
+  "Sustituirla por lo que tengo ahora": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Substitueix-la pel que tinc ara"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Durch meinen jetzigen Stand ersetzen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Replace it with what I have now"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sustituirla por lo que tengo ahora"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La remplacer par ma configuration actuelle"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sostituiscila con quello che ho ora"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Substituí-la pelo que tenho agora"
      }
     }
    }
@@ -20211,6 +20963,53 @@
     }
    }
   },
+  "¿Ya usabas DUAL?": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ja feies servir DUAL?"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hast du DUAL schon benutzt?"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Used DUAL before?"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "¿Ya usabas DUAL?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vous utilisiez déjà DUAL ?"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Usavi già DUAL?"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Já usavas o DUAL?"
+     }
+    }
+   }
+  },
   "Ángulo": {
    "extractionState": "manual",
    "localizations": {
@@ -20254,6 +21053,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Ângulo"
+     }
+    }
+   }
+  },
+  "Última copia": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Última còpia"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Letztes Backup"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Last backup"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Última copia"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dernière sauvegarde"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ultima copia"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Última cópia"
      }
     }
    }

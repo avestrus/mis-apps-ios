@@ -394,7 +394,7 @@ struct BackupSection: View {
                     pending = (try? Data(contentsOf: url)).flatMap(SharedStore.decode)
                     failed = pending == nil
                 }
-        } header: { Text("Copia de seguridad") } footer: {
+        } header: { Text("Copia en un archivo") } footer: {
             Text("Incluye estilos, plantilla, historial y métricas. No incluye fotos ni capturas. Tus eventos y recordatorios ya los guarda Apple.")
         }
         .confirmationDialog("¿Sustituir los datos de DUAL por los de la copia?", isPresented: Binding(get: { pending != nil }, set: { if !$0 { pending = nil } }), titleVisibility: .visible) {
