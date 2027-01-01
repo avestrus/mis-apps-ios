@@ -106,7 +106,7 @@ final class BackupFolder {
 
         /// Fotos, capturas, zonas y fuentes: la ruta de cada una dentro de la carpeta de DUAL.
         private static func list(_ base: URL) -> [String] {
-            names(base).filter { $0 != "Fonts" && $0 != "library.json" } + names(base.appendingPathComponent("Fonts")).map { "Fonts/\($0)" }
+            names(base).filter { $0 != "Fonts" && $0 != "library.json" && $0 != ScreenSide.file } + names(base.appendingPathComponent("Fonts")).map { "Fonts/\($0)" }
         }
 
         private static func write(_ data: Data, _ url: URL) -> Bool {

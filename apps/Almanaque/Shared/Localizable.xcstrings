@@ -283,6 +283,53 @@
     }
    }
   },
+  "1. En Atajos, crea una automatización con el activador de abrir o cerrar el iPhone. Elige solo «abierto» y que se ejecute inmediatamente.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. A Dreceres, crea una automatització amb l’activador d’obrir o tancar l’iPhone. Tria només «obert» i que s’executi immediatament."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. Erstelle in Kurzbefehle eine Automation mit dem Auslöser für das Öffnen oder Schließen des iPhone. Wähle nur „geöffnet“ und sofortiges Ausführen."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. In Shortcuts, create an automation with the trigger for opening or closing iPhone. Choose only “opened” and set it to run immediately."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. En Atajos, crea una automatización con el activador de abrir o cerrar el iPhone. Elige solo «abierto» y que se ejecute inmediatamente."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. Dans Raccourcis, créez une automatisation avec le déclencheur d’ouverture ou de fermeture de l’iPhone. Choisissez seulement « ouvert » et l’exécution immédiate."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. In Comandi Rapidi, crea un’automazione con l’attivatore di apertura o chiusura dell’iPhone. Scegli solo “aperto” e l’esecuzione immediata."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1. Nos Atalhos, cria uma automatização com o acionador de abrir ou fechar o iPhone. Escolhe só “aberto” e a execução imediata."
+     }
+    }
+   }
+  },
   "1. En la pantalla de inicio, ve a una página vacía y haz una captura.": {
    "extractionState": "manual",
    "localizations": {
@@ -518,6 +565,53 @@
     }
    }
   },
+  "2. Añade la acción «Cambiar fondo transparente» de DUAL y elige «iPhone abierto».": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Afegeix l’acció «Canvia el fons transparent» de DUAL i tria «iPhone obert»."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Füge die DUAL-Aktion „Transparenten Hintergrund wechseln“ hinzu und wähle das geöffnete iPhone."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Add DUAL’s “Change transparent background” action and choose “iPhone open”."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Añade la acción «Cambiar fondo transparente» de DUAL y elige «iPhone abierto»."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Ajoutez l’action « Changer le fond transparent » de DUAL et choisissez l’iPhone ouvert."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Aggiungi l’azione “Cambia sfondo trasparente” di DUAL e scegli “iPhone aperto”."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "2. Adiciona a ação “Mudar fundo transparente” do DUAL e escolhe “iPhone aberto”."
+     }
+    }
+   }
+  },
   "2. Pon en esa página los widgets de DUAL, todavía sin fondo transparente, y haz otra captura.": {
    "extractionState": "manual",
    "localizations": {
@@ -561,6 +655,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "2. Põe nessa página os widgets do DUAL, ainda sem fundo transparente, e faz outra captura."
+     }
+    }
+   }
+  },
+  "3. Crea otra igual para «cerrado», con «iPhone cerrado».": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Crea’n una altra d’igual per a «tancat», amb «iPhone tancat»."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Erstelle eine zweite für „geschlossen“ mit „iPhone zugeklappt“."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Create another one for “closed”, with “iPhone closed”."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Crea otra igual para «cerrado», con «iPhone cerrado»."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Créez-en une autre pour « fermé », avec « iPhone fermé »."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Creane un’altra per “chiuso”, con “iPhone chiuso”."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "3. Cria outra igual para “fechado”, com “iPhone fechado”."
      }
     }
    }
@@ -702,6 +843,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "4. Adiciona uma zona por widget e escolhe-a em “Editar widget”, em “Fundo transparente”."
+     }
+    }
+   }
+  },
+  "4. En cada widget, deja «Pantalla» en «Automática».": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4. A cada giny, deixa «Pantalla» en automàtic."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4. Lass „Bildschirm“ in jedem Widget auf automatisch."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4. In each widget, leave “Screen” on “Automatic”."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4. En cada widget, deja «Pantalla» en «Automática»."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4. Dans chaque widget, laissez « Écran » sur automatique."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4. In ogni widget, lascia “Schermo” su automatico."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "4. Em cada widget, deixa “Ecrã” em automático."
      }
     }
    }
@@ -3244,6 +3432,100 @@
     }
    }
   },
+  "Cambiar fondo transparente": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Canvia el fons transparent"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Transparenten Hintergrund wechseln"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Change transparent background"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cambiar fondo transparente"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Changer le fond transparent"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cambia sfondo trasparente"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mudar fundo transparente"
+     }
+    }
+   }
+  },
+  "Cambiar fondo transparente: %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Canvia el fons transparent: %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Transparenten Hintergrund wechseln: %@"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Change transparent background: %@"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cambiar fondo transparente: %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Changer le fond transparent : %@"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cambia sfondo trasparente: %@"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mudar fundo transparente: %@"
+     }
+    }
+   }
+  },
   "Cambiar foto": {
    "extractionState": "manual",
    "localizations": {
@@ -3287,6 +3569,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Mudar foto"
+     }
+    }
+   }
+  },
+  "Cambio automático": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Canvi automàtic"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Automatischer Wechsel"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Automatic switching"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cambio automático"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Changement automatique"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cambio automatico"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mudança automática"
      }
     }
    }
@@ -15370,6 +15699,53 @@
     }
    }
   },
+  "Pone en los widgets el fondo de la pantalla que estás usando.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Posa als ginys el fons de la pantalla que fas servir."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gibt Widgets den Hintergrund des gerade genutzten Bildschirms."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gives widgets the background of the screen you’re using."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pone en los widgets el fondo de la pantalla que estás usando."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Met sur les widgets le fond de l’écran utilisé."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Applica ai widget lo sfondo dello schermo in uso."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Põe nos widgets o fundo do ecrã que estás a usar."
+     }
+    }
+   }
+  },
   "Poner la primera": {
    "extractionState": "manual",
    "localizations": {
@@ -17062,49 +17438,49 @@
     }
    }
   },
-  "Si un widget mide lo mismo con el iPhone abierto y cerrado, DUAL no puede saber en qué pantalla está: elígela en «Editar widget».": {
+  "Si un widget mide lo mismo con el iPhone abierto y cerrado, DUAL usa el fondo de la última pantalla que le hayan indicado la app o Atajos.": {
    "extractionState": "manual",
    "localizations": {
     "ca": {
      "stringUnit": {
       "state": "translated",
-      "value": "Si un giny fa el mateix amb l’iPhone obert i tancat, DUAL no pot saber a quina pantalla és: tria-la a «Edita el giny»."
+      "value": "Si un giny fa el mateix amb l’iPhone obert i tancat, DUAL fa servir el fons de l’última pantalla que li hagin indicat l’app o Dreceres."
      }
     },
     "de": {
      "stringUnit": {
       "state": "translated",
-      "value": "Wenn ein Widget geöffnet und geschlossen gleich groß ist, kann DUAL den Bildschirm nicht erkennen: Wähle ihn in „Widget bearbeiten“."
+      "value": "Ist ein Widget geöffnet und geschlossen gleich groß, nutzt DUAL den Hintergrund des Bildschirms, den die App oder Kurzbefehle zuletzt gemeldet haben."
      }
     },
     "en": {
      "stringUnit": {
       "state": "translated",
-      "value": "If a widget is the same size with iPhone open and closed, DUAL can’t tell which screen it’s on: choose it in “Edit Widget”."
+      "value": "If a widget is the same size with iPhone open and closed, DUAL uses the background of the last screen reported by the app or Shortcuts."
      }
     },
     "es": {
      "stringUnit": {
       "state": "translated",
-      "value": "Si un widget mide lo mismo con el iPhone abierto y cerrado, DUAL no puede saber en qué pantalla está: elígela en «Editar widget»."
+      "value": "Si un widget mide lo mismo con el iPhone abierto y cerrado, DUAL usa el fondo de la última pantalla que le hayan indicado la app o Atajos."
      }
     },
     "fr": {
      "stringUnit": {
       "state": "translated",
-      "value": "Si un widget a la même taille iPhone ouvert et fermé, DUAL ne peut pas savoir sur quel écran il est : choisissez-le dans « Modifier le widget »."
+      "value": "Si un widget a la même taille iPhone ouvert et fermé, DUAL utilise le fond du dernier écran indiqué par l’app ou Raccourcis."
      }
     },
     "it": {
      "stringUnit": {
       "state": "translated",
-      "value": "Se un widget ha le stesse dimensioni con iPhone aperto e chiuso, DUAL non può sapere su quale schermo si trova: sceglilo in “Modifica widget”."
+      "value": "Se un widget ha le stesse dimensioni con iPhone aperto e chiuso, DUAL usa lo sfondo dell’ultimo schermo indicato dall’app o da Comandi Rapidi."
      }
     },
     "pt": {
      "stringUnit": {
       "state": "translated",
-      "value": "Se um widget medir o mesmo com o iPhone aberto e fechado, o DUAL não sabe em que ecrã está: escolhe-o em “Editar widget”."
+      "value": "Se um widget medir o mesmo com o iPhone aberto e fechado, o DUAL usa o fundo do último ecrã indicado pela app ou pelos Atalhos."
      }
     }
    }
@@ -20587,6 +20963,53 @@
     }
    }
   },
+  "iOS no avisa a los widgets cuando abres o cierras el iPhone. Con estas dos automatizaciones, DUAL cambia el fondo sin que tengas que entrar.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS no avisa els ginys quan obres o tanques l’iPhone. Amb aquestes dues automatitzacions, DUAL canvia el fons sense que hagis d’entrar."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS informiert Widgets nicht, wenn du das iPhone öffnest oder schließt. Mit diesen zwei Automationen wechselt DUAL den Hintergrund, ohne dass du die App öffnest."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS doesn’t tell widgets when you open or close iPhone. With these two automations, DUAL changes the background without you opening the app."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS no avisa a los widgets cuando abres o cierras el iPhone. Con estas dos automatizaciones, DUAL cambia el fondo sin que tengas que entrar."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS ne prévient pas les widgets quand vous ouvrez ou fermez l’iPhone. Avec ces deux automatisations, DUAL change le fond sans ouvrir l’app."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iOS non avvisa i widget quando apri o chiudi l’iPhone. Con queste due automazioni, DUAL cambia lo sfondo senza aprire l’app."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "O iOS não avisa os widgets quando abres ou fechas o iPhone. Com estas duas automatizações, o DUAL muda o fundo sem teres de entrar."
+     }
+    }
+   }
+  },
   "iOS no permite widgets transparentes. DUAL imita el efecto con el trozo de fondo que queda detrás.": {
    "extractionState": "manual",
    "localizations": {
@@ -21147,6 +21570,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Última vez"
+     }
+    }
+   }
+  },
+  "Último aviso de Atajos": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Últim avís de Dreceres"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Letztes Signal von Kurzbefehle"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Last signal from Shortcuts"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Último aviso de Atajos"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dernier signal de Raccourcis"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ultimo segnale da Comandi Rapidi"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Último aviso dos Atalhos"
      }
     }
    }

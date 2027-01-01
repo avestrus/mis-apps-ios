@@ -140,12 +140,23 @@ struct BackdropsView: View {
             } header: { Text("Zonas") } footer: {
                 Text("Una zona por widget, del mismo tamaño. Si falta un tamaño, pon antes un widget así en la pantalla de inicio.")
             }
+            if !model.library.openShot.empty.isEmpty && !model.library.closedShot.empty.isEmpty {
+                Section {
+                    Text("1. En Atajos, crea una automatización con el activador de abrir o cerrar el iPhone. Elige solo «abierto» y que se ejecute inmediatamente.")
+                    Text("2. Añade la acción «Cambiar fondo transparente» de DUAL y elige «iPhone abierto».")
+                    Text("3. Crea otra igual para «cerrado», con «iPhone cerrado».")
+                    Text("4. En cada widget, deja «Pantalla» en «Automática».")
+                    LabeledContent("Último aviso de Atajos", value: (UserDefaults.standard.object(forKey: ScreenSide.shortcutKey) as? Date)?.formatted(date: .abbreviated, time: .shortened) ?? "–")
+                } header: { Text("Cambio automático") } footer: {
+                    Text("iOS no avisa a los widgets cuando abres o cierras el iPhone. Con estas dos automatizaciones, DUAL cambia el fondo sin que tengas que entrar.")
+                }
+            }
             let sizes = SizeLog.read()
             if !sizes.isEmpty {
                 Section {
                     ForEach(sizes.keys.sorted(), id: \.self) { LabeledContent(WidgetSize.name($0).map { L($0) } ?? $0, value: sizes[$0]!.joined(separator: "  ·  ")) }
                 } header: { Text("Tamaños de tus widgets") } footer: {
-                    Text("Si un widget mide lo mismo con el iPhone abierto y cerrado, DUAL no puede saber en qué pantalla está: elígela en «Editar widget».")
+                    Text("Si un widget mide lo mismo con el iPhone abierto y cerrado, DUAL usa el fondo de la última pantalla que le hayan indicado la app o Atajos.")
                 }
             }
         }
@@ -221,6 +232,8 @@ extension HomeShot {
     @MainActor func pixels(_ s: WidgetSize, _ side: ScreenSide) -> CGSize {
         // En el Duo la escala se deduce del ancho de cada pantalla; en los demás, es la del iPhone.
         let guess = width / (side == .closed ? 466 : 951)
+        // La pantalla interior se dibuja algo reducida: su escala real no es un número entero.
+        if side == .open, abs(width / height - 951.0 / 669) < 0.02 { return CGSize(width: (s.w * guess).rounded(), height: (s.h * guess).rounded()) }
         let scale = guess > 1.5 && abs(guess - guess.rounded()) < 0.03 ? guess : Double(UIScreen.main.scale)
         return CGSize(width: (s.w * scale).rounded(), height: (s.h * scale).rounded())
     }

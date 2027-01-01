@@ -56,6 +56,18 @@ struct DemoScreen: View {
         case "bienvenida": MonthScreen().sheet(isPresented: .constant(true)) { WelcomeBack() }
         case "copia": NavigationStack { Form { Text(verbatim: check); BackupFolderSection(); BackupSection() } }.task { check = await roundTrip() }
         case "transparente": NavigationStack { BackdropsView() }
+        // Prueba de la acción de Atajos y de la sección que la explica.
+        case "plegar": NavigationStack { BackdropsView().defaultScrollAnchor(.bottom) }.overlay(alignment: .bottom) { Text(verbatim: check).padding().background(.yellow) }.task {
+            model.library.closedShot.empty = "x"; model.library.openShot.empty = "x"
+            var out = ""
+            for fold in [FoldState.open, .closed] {
+                let intent = ChangeScreenIntent()
+                intent.screen = fold
+                _ = try? await intent.perform()
+                out += "\(fold.rawValue)→\(ScreenSide.current?.rawValue ?? "nada") "
+            }
+            check = out
+        }
         case "dia": page { frame(.widgetDefault, 345, 560) { DayBlockView(date: Date(), library: demoLibrary, style: .widgetDefault, palette: CalendarStyle.widgetDefault.palette, events: events) } }
         // Entrenar movido a mano y encima de Estudiar.
         case "movido": MonthScreen().task {

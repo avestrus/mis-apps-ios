@@ -1,2 +1,2 @@
+plegar -demo -screen plegar -AppleLanguages (es) -AppleLocale es_ES
 movido -demo -screen movido -AppleLanguages (es) -AppleLocale es_ES
-linea -demo -screen linea -AppleLanguages (es) -AppleLocale es_ES

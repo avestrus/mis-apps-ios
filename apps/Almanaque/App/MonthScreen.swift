@@ -4,6 +4,7 @@ import SwiftUI
 struct MonthScreen: View {
     @Environment(AppModel.self) private var model
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.scenePhase) private var phase
     @State private var headHeight = 110.0
     private let months: [Date] = (-240...240).map { MonthMath.add($0, to: Date()) }
 
@@ -70,6 +71,9 @@ struct MonthScreen: View {
             .overlay {
                 if model.adjusting { AdjustPanel(wide: wide, hasRail: insets.trailing > 30 && style.railMode != .hidden) }
             }
+            // Solo con la app activa: al salir, iOS la dibuja también con el tamaño de la otra pantalla.
+            .onChange(of: wide, initial: true) { if phase == .active { model.using(wide ? .open : .closed) } }
+            .onChange(of: phase) { if phase == .active { model.using(wide ? .open : .closed) } }
         }
         .background {
             StyleBackground(style: style, palette: p).ignoresSafeArea()

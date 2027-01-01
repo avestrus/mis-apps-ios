@@ -78,6 +78,13 @@ final class AppModel {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
+    /// Con DUAL abierta se sabe qué pantalla se usa; con ella cerrada, lo dice la automatización de Atajos.
+    func using(_ side: ScreenSide) {
+        guard ScreenSide.current != side else { return }
+        ScreenSide.current = side
+        if library.backdrops.contains(where: { $0.closed != nil && $0.open != nil }) { WidgetCenter.shared.reloadAllTimelines() }
+    }
+
     func flush() {
         guard saveTask != nil else { return }
         saveTask?.cancel()

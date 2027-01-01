@@ -37,11 +37,19 @@ enum ScreenSide: String, CaseIterable, Identifiable {
     var label: String { self == .closed ? L("iPhone cerrado") : L("iPhone abierto") }
     var crop: WritableKeyPath<Backdrop, Crop?> { self == .closed ? \.closed : \.open }
     var shot: WritableKeyPath<Library, HomeShot> { self == .closed ? \.closedShot : \.openShot }
+
+    static let shortcutKey = "screenShortcut"
+    static let file = "pantalla.txt"
+    /// La última pantalla usada. Los widgets miden lo mismo en las dos del Duo, así que no pueden deducirla.
+    static var current: ScreenSide? {
+        get { (try? String(contentsOf: SharedStore.folder.appendingPathComponent(file), encoding: .utf8)).flatMap { ScreenSide(rawValue: $0) } }
+        set { try? newValue?.rawValue.write(to: SharedStore.folder.appendingPathComponent(file), atomically: true, encoding: .utf8) }
+    }
 }
 
 struct BackdropView: View {
     let backdrop: Backdrop
-    /// Pantalla elegida a mano; nil la deduce por el tamaño del widget.
+    /// La elegida en el widget o la que se está usando; nil la deduce por el tamaño del widget.
     var side: ScreenSide?
     @Environment(\.displayScale) private var scale
 
