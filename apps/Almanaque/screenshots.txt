@@ -1,3 +1,2 @@
-bienvenida -demo -screen bienvenida -AppleLanguages (es) -AppleLocale es_ES
-copia -demo -screen copia -AppleLanguages (es) -AppleLocale es_ES
-eventos -demo -screen eventos -AppleLanguages (es) -AppleLocale es_ES
+movido -demo -screen movido -AppleLanguages (es) -AppleLocale es_ES
+linea -demo -screen linea -AppleLanguages (es) -AppleLocale es_ES

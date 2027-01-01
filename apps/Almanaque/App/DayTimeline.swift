@@ -14,6 +14,12 @@ struct DayTimeline: View {
         var y: Double
         /// Lo que se ha desplazado la lista sola durante el arrastre.
         var scrolled = 0.0
+        /// Hora a la que caerá al soltarlo.
+        var hour: Double
+        var speed = 0.0
+        var time = Date()
+        /// Con el dedo lento se ajusta de cinco en cinco minutos desde aquí; rápido, a los cuartos o las medias.
+        var fine: (finger: Double, hour: Double)?
     }
 
     /// Posición de la lista; es una clase para no redibujar en cada paso.
@@ -96,6 +102,7 @@ struct DayTimeline: View {
         }
         .overlay(alignment: .bottomLeading) { NoticeView(palette: palette).padding(.bottom, 7) }
         .sensoryFeedback(.impact(weight: .medium), trigger: drag?.block.id) { old, new in old == nil && new != nil }
+        .sensoryFeedback(.selection, trigger: drag?.hour) { old, new in old != nil && new != nil }
         .foregroundStyle(palette.text.color)
     }
 
@@ -145,10 +152,12 @@ struct DayTimeline: View {
         let w: Double = max(0, width - gutter) / Double(b.columns)
         let h: Double = max(size * 1.3, (b.to - b.from) * hourH) - 2
         let lifted: Bool = drag?.block.id == b.id
-        let from: Double = lifted ? hour(hourH) : b.from
+        // El bloque acompaña al dedo sin saltos; los saltos solo se ven en la hora.
+        let from: Double = lifted ? finger(hourH) : b.from
+        let moved: Double = lifted ? (drag?.hour ?? b.from) - b.from : 0
         let x: Double = gutter + w * Double(b.column)
         let y: Double = (from - Double(first)) * hourH + 1
-        let content = block(b, size, h, moved: from - b.from, past: isPast(b.event, now))
+        let content = block(b, size, h, moved: moved, past: isPast(b.event, now))
             .frame(width: max(0, w - 3), height: h)
         return content
             .scaleEffect(lifted ? 1.04 : 1)
@@ -188,28 +197,55 @@ struct DayTimeline: View {
 
     // MARK: Arrastrar
 
-    /// Hora a la que quedaría el bloque levantado, de cinco en cinco minutos.
-    private func hour(_ hourH: Double) -> Double {
+    private func clamp(_ hour: Double, _ b: DayBlock) -> Double {
+        min(max(hour, Double(first)), max(Double(first), Double(last) - (b.to - b.from)))
+    }
+
+    /// Hora exacta que marca el dedo.
+    private func finger(_ hourH: Double) -> Double {
         guard let drag else { return 0 }
-        let b = drag.block
-        let delta = ((drag.y - drag.startY + drag.scrolled) / hourH * 12).rounded() / 12
-        return min(max(b.from + delta, Double(first)), max(Double(first), Double(last) - (b.to - b.from)))
+        return clamp(drag.block.from + (drag.y - drag.startY + drag.scrolled) / hourH, drag.block)
+    }
+
+    /// Calcula la hora en la que caerá: cuanto más rápido va el dedo, mayores son los saltos.
+    private func aim(_ hourH: Double) {
+        guard var d = drag else { return }
+        let at = finger(hourH)
+        // Dos umbrales, para que no cambie de salto a cada momento.
+        if d.fine == nil && d.speed < 45 { d.fine = (at, d.hour) } else if d.fine != nil && d.speed > 130 { d.fine = nil }
+        if let fine = d.fine {
+            d.hour = clamp(fine.hour + ((at - fine.finger) * 12).rounded() / 12, d.block)
+        } else {
+            let perHour: Double = d.speed > 600 ? 2 : 4
+            d.hour = clamp((at * perHour).rounded() / perHour, d.block)
+        }
+        drag = d
     }
 
     private func held(_ b: DayBlock, _ state: UIGestureRecognizer.State, _ y: Double, _ hourH: Double, _ area: CGRect) {
         switch state {
         case .began:
             guard model.canMove(b.event) else { model.show(MoveNotice(text: L("Este evento no se puede mover"))); return }
-            withAnimation(.snappy(duration: 0.2)) { drag = Drag(block: b, startY: y, y: y) }
+            withAnimation(.snappy(duration: 0.2)) { drag = Drag(block: b, startY: y, y: y, hour: b.from, fine: (b.from, b.from)) }
             model.dragging = true
             autoscroll(hourH, area)
         case .changed:
-            drag?.y = y
+            guard var d = drag else { return }
+            let now = Date(), gap = now.timeIntervalSince(d.time)
+            // Tras una pausa no cuenta la velocidad de antes.
+            let speed = abs(y - d.y) / max(gap, 0.004)
+            d.speed = gap > 0.15 ? 0 : d.speed * 0.7 + speed * 0.3
+            d.time = now
+            d.y = y
+            drag = d
+            aim(hourH)
         case .ended:
-            guard drag != nil else { return }
-            let minutes = Int(((hour(hourH) - b.from) * 60).rounded())
-            finish()
-            model.move(b.event, by: minutes)
+            guard let d = drag else { return }
+            let minutes = Int(((d.hour - b.from) * 60).rounded())
+            withAnimation(.snappy(duration: 0.2)) {
+                finish()
+                model.move(b.event, by: minutes)
+            }
         default:
             finish()
         }
@@ -229,10 +265,16 @@ struct DayTimeline: View {
             while let d = drag {
                 try? await Task.sleep(for: .milliseconds(16))
                 guard abs(d.y - d.startY) > 8 else { continue }
-                let step = d.y < Double(area.minY) + 40 ? -5.0 : d.y > Double(area.maxY) - 40 ? 5.0 : 0
+                // Cuanto más cerca del borde, más deprisa.
+                let up = Double(area.minY) + 50 - d.y, down = d.y - Double(area.maxY) + 50
+                let step = up > 0 ? -min(12, 2 + up * 0.2) : down > 0 ? min(12, 2 + down * 0.2) : 0
                 let target = min(max(0, offset.y + step), limit)
                 guard step != 0, target != offset.y, drag != nil else { continue }
                 drag?.scrolled += target - offset.y
+                // Mientras la lista corre, se ajusta a los cuartos.
+                drag?.speed = 300
+                drag?.time = Date()
+                aim(hourH)
                 offset.y = target
                 position.scrollTo(y: target)
             }
@@ -240,7 +282,7 @@ struct DayTimeline: View {
     }
 
     private func dropTime(_ hourH: Double, _ gutter: Double, _ size: Double) -> some View {
-        let h = hour(hourH)
+        let h = drag?.hour ?? 0
         return Text(Fmt.time(DayClock(day: dayStart).date(h), model.library)).font(style.font(size * 0.9, 7)).foregroundStyle(palette.selectionText.color)
             .lineLimit(1).minimumScaleFactor(0.6)
             .frame(width: gutter - 4, height: size * 1.6)
