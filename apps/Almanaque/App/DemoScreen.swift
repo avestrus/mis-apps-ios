@@ -57,6 +57,7 @@ struct DemoScreen: View {
         case "copia": NavigationStack { Form { Text(verbatim: check); BackupFolderSection(); BackupSection() } }.task { check = await roundTrip() }
         case "transparente": NavigationStack { BackdropsView() }
         // Prueba de la acción de Atajos y de la sección que la explica.
+        case "modos": NavigationStack { Form { Text(verbatim: check); WallpapersSection() } }.task { check = await focusTest() }
         case "plegar": NavigationStack { BackdropsView().defaultScrollAnchor(.bottom) }.overlay(alignment: .bottom) { Text(verbatim: check).padding().background(.yellow) }.task {
             model.library.closedShot.empty = "x"; model.library.openShot.empty = "x"
             var out = ""
@@ -89,6 +90,42 @@ struct DemoScreen: View {
             Color.gray
             MonthScreen().frame(width: 951, height: 669).clipped().scaleEffect(0.48).frame(width: 456, height: 321)
         }.ignoresSafeArea()
+    }
+
+    private func focusTest() async -> String {
+        func shot(_ color: UIColor) -> String {
+            let format = UIGraphicsImageRendererFormat()
+            format.scale = 1
+            let image = UIGraphicsImageRenderer(size: CGSize(width: 600, height: 900), format: format).image { c in color.setFill(); c.fill(CGRect(x: 0, y: 0, width: 600, height: 900)) }
+            return image.pngData().flatMap { SharedStore.saveShot($0)?.name } ?? ""
+        }
+        func red(_ file: String) -> String {
+            guard let image = SharedStore.image(file) else { return "sin imagen" }
+            var pixel = [UInt8](repeating: 0, count: 4)
+            let c = CGContext(data: &pixel, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)
+            if let cg = image.cgImage { c?.draw(cg, in: CGRect(x: 0, y: 0, width: 1, height: 1)) }
+            return pixel[0] > 128 ? "rojo" : "azul"
+        }
+        var library = demoLibrary
+        let work = Wallpaper(name: "Trabajo", closed: shot(.blue)), home = Wallpaper(name: "Personal")
+        library.closedShot.empty = shot(.red)
+        library.closedShot.width = 600
+        library.closedShot.height = 900
+        library.wallpapers = [work, home]
+        library.backdrops = [Backdrop(name: "Zona", closed: Crop(x: 20, y: 20, w: 200, h: 200))]
+        library.backdrops = SharedStore.recrop(library)
+        model.library = library
+        SharedStore.save(library)
+        let crop = SharedStore.load().backdrops.first?.closed ?? Crop()
+        var out = "normal \(red(crop.file(for: Wallpaper.current)))"
+        for w in [work, home] {
+            let focus = WallpaperFocus()
+            focus.wallpaper = try? await WallpaperQuery().entities(for: [w.id.uuidString]).first
+            _ = try? await focus.perform()
+            out += " · \(w.name) \(red(crop.file(for: Wallpaper.current)))"
+        }
+        _ = try? await WallpaperFocus().perform()
+        return out + " · fin \(red(crop.file(for: Wallpaper.current)))"
     }
 
     /// Guarda en una carpeta, borra lo local y comprueba que vuelve igual.

@@ -9,6 +9,10 @@ struct Crop: Codable, Hashable {
     var h = 0.0
     /// Imagen ya recortada que carga el widget.
     var file = ""
+    /// El mismo recorte en los demás fondos, por identificador. Opcional para leer lo guardado antes de la 2.9.
+    var files: [String: String]?
+    /// Si a un fondo le falta la captura de esta pantalla, se usa el normal.
+    func file(for wallpaper: String) -> String { files?[wallpaper] ?? file }
     var rect: CGRect { CGRect(x: x, y: y, width: w, height: h) }
 }
 
@@ -51,11 +55,12 @@ struct BackdropView: View {
     let backdrop: Backdrop
     /// La elegida en el widget o la que se está usando; nil la deduce por el tamaño del widget.
     var side: ScreenSide?
+    var wallpaper = Wallpaper.normal
     @Environment(\.displayScale) private var scale
 
     var body: some View {
         GeometryReader { geo in
-            if let crop = pick(geo.size), let image = SharedStore.image(crop.file) {
+            if let crop = pick(geo.size), let image = SharedStore.image(crop.file(for: wallpaper)) {
                 // Si la zona no mide lo mismo que el widget se recorta, nunca se deforma.
                 Image(uiImage: image).resizable().scaledToFill()
                     .frame(width: geo.size.width, height: geo.size.height, alignment: .topLeading).clipped()

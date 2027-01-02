@@ -78,21 +78,37 @@ extension SharedStore {
 
     /// Rehace los recortes que cargan los widgets y borra los que ya no se usan.
     static func recrop(_ library: Library) -> [Backdrop] {
-        let sources = Dictionary(uniqueKeysWithValues: ScreenSide.allCases.map { ($0, shot(library[keyPath: $0.shot].empty)?.cgImage) })
-        let out = library.backdrops.map { old in
-            var b = old
-            for side in ScreenSide.allCases {
-                guard var crop = b[keyPath: side.crop], let image = sources[side] ?? nil else { continue }
-                let name = "zona-\(UUID().uuidString).jpg"
-                guard let cut = image.cropping(to: crop.rect.integral), let jpeg = UIImage(cgImage: cut).jpegData(compressionQuality: 0.92),
-                      (try? jpeg.write(to: folder.appendingPathComponent(name))) != nil else { continue }
-                crop.file = name
-                b[keyPath: side.crop] = crop
+        var out = library.backdrops
+        func cut(_ image: CGImage, _ crop: Crop) -> String? {
+            let name = "zona-\(UUID().uuidString).jpg"
+            guard let part = image.cropping(to: crop.rect.integral), let jpeg = UIImage(cgImage: part).jpegData(compressionQuality: 0.92),
+                  (try? jpeg.write(to: folder.appendingPathComponent(name))) != nil else { return nil }
+            return name
+        }
+        for side in ScreenSide.allCases {
+            if let image = shot(library[keyPath: side.shot].empty)?.cgImage {
+                for i in out.indices {
+                    guard var crop = out[i][keyPath: side.crop], let name = cut(image, crop) else { continue }
+                    crop.file = name
+                    out[i][keyPath: side.crop] = crop
+                }
             }
-            return b
+            for i in out.indices { out[i][keyPath: side.crop]?.files = nil }
+            // Las capturas ocupan mucho: se abren de una en una.
+            for w in library.wallpapers {
+                autoreleasepool {
+                    guard let image = shot(w[keyPath: side.image])?.cgImage else { return }
+                    for i in out.indices {
+                        guard var crop = out[i][keyPath: side.crop], let name = cut(image, crop) else { continue }
+                        crop.files = (crop.files ?? [:]).merging([w.id.uuidString: name]) { $1 }
+                        out[i][keyPath: side.crop] = crop
+                    }
+                }
+            }
         }
         var used: Set<String> = [library.closedShot.empty, library.closedShot.filled, library.openShot.empty, library.openShot.filled]
-        for b in out { for c in [b.closed, b.open] { if let c { used.insert(c.file) } } }
+        for w in library.wallpapers { used.formUnion([w.closed, w.open]) }
+        for b in out { for c in [b.closed, b.open] { if let c { used.insert(c.file); used.formUnion((c.files ?? [:]).values) } } }
         for file in (try? FileManager.default.contentsOfDirectory(atPath: folder.path)) ?? []
         where (file.hasPrefix("zona-") || file.hasPrefix("fondo-")) && !used.contains(file) {
             try? FileManager.default.removeItem(at: folder.appendingPathComponent(file))
@@ -140,6 +156,7 @@ struct BackdropsView: View {
             } header: { Text("Zonas") } footer: {
                 Text("Una zona por widget, del mismo tamaño. Si falta un tamaño, pon antes un widget así en la pantalla de inicio.")
             }
+            if !model.library.openShot.empty.isEmpty || !model.library.closedShot.empty.isEmpty { WallpapersSection() }
             if !model.library.openShot.empty.isEmpty && !model.library.closedShot.empty.isEmpty {
                 Section {
                     Text("1. En Atajos, crea una automatización con el activador de abrir o cerrar el iPhone. Elige solo «abierto» y que se ejecute inmediatamente.")
@@ -240,6 +257,65 @@ extension HomeShot {
 
     /// Diferencias de unos pocos píxeles son del redondeo.
     func near(_ a: Double, _ b: Double) -> Bool { abs(a - b) <= 9 }
+}
+
+/// Fondos que se activan con un modo de concentración o desde Atajos.
+struct WallpapersSection: View {
+    @Environment(AppModel.self) private var model
+    @State private var active = Wallpaper.current
+
+    var body: some View {
+        @Bindable var model = model
+        Section {
+            ForEach($model.library.wallpapers) { $w in
+                NavigationLink { WallpaperEditor(wallpaper: $w) } label: { Text(w.name) }
+            }
+            .onDelete { model.library.wallpapers.remove(atOffsets: $0); model.library.backdrops = SharedStore.recrop(model.library) }
+            Button("Añadir fondo", systemImage: "plus") {
+                model.library.wallpapers.append(Wallpaper(name: String(format: L("Fondo %lld"), model.library.wallpapers.count + 1)))
+            }
+            if !model.library.wallpapers.isEmpty {
+                Picker("En uso ahora", selection: Binding(get: { model.library.wallpapers.contains { $0.id.uuidString == active } ? active : Wallpaper.normal },
+                                                          set: { active = $0; model.flush(); Wallpaper.use($0) })) {
+                    Text("Normal").tag(Wallpaper.normal)
+                    ForEach(model.library.wallpapers) { Text($0.name).tag($0.id.uuidString) }
+                }
+            }
+        } header: { Text("Fondos por modo de concentración") } footer: {
+            Text("Añade un fondo por cada fondo de pantalla; las zonas son las mismas. Después, en Ajustes › Concentración, elige el modo, toca «Añadir filtro», DUAL, y elige el fondo. Al terminar el modo se vuelve al normal. En Atajos tienes la acción «Usar otro fondo en los widgets».")
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in active = Wallpaper.current }
+    }
+}
+
+private struct WallpaperEditor: View {
+    @Environment(AppModel.self) private var model
+    @Binding var wallpaper: Wallpaper
+    @State private var wrongSize = false
+
+    var body: some View {
+        Form {
+            TextField("Nombre", text: $wallpaper.name)
+            Section {
+                ForEach(ScreenSide.allCases) { side in
+                    if !model.library[keyPath: side.shot].empty.isEmpty {
+                        ShotPicker(title: side == .closed ? "iPhone cerrado" : "iPhone abierto", done: !wallpaper[keyPath: side.image].isEmpty) { load($0, side) }
+                    }
+                }
+            } header: { Text("Página vacía") } footer: {
+                Text("Con este fondo de pantalla puesto, haz una captura de una página vacía en cada pantalla. Si falta una, ahí se usa el fondo normal.")
+            }
+        }
+        .navigationTitle(wallpaper.name).navigationBarTitleDisplayMode(.inline)
+        .alert("La captura debe medir lo mismo que la del fondo normal de esa pantalla.", isPresented: $wrongSize) {}
+    }
+
+    private func load(_ data: Data?, _ side: ScreenSide) {
+        let base = model.library[keyPath: side.shot]
+        guard let data, let saved = SharedStore.saveShot(data), saved.size.width == base.width, saved.size.height == base.height else { wrongSize = true; return }
+        wallpaper[keyPath: side.image] = saved.name
+        model.library.backdrops = SharedStore.recrop(model.library)
+    }
 }
 
 private struct ShotPicker: View {

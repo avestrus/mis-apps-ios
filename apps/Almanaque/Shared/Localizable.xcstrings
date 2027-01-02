@@ -2445,6 +2445,53 @@
     }
    }
   },
+  "Añade un fondo por cada fondo de pantalla; las zonas son las mismas. Después, en Ajustes › Concentración, elige el modo, toca «Añadir filtro», DUAL, y elige el fondo. Al terminar el modo se vuelve al normal. En Atajos tienes la acción «Usar otro fondo en los widgets».": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Afegeix un fons per cada fons de pantalla; les zones són les mateixes. Després, a Configuració › Concentració, tria el mode, toca «Afegeix un filtre», DUAL, i tria el fons. En acabar el mode es torna al normal. A Dreceres tens l’acció «Fes servir un altre fons als ginys»."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Füge pro Hintergrundbild einen Hintergrund hinzu; die Bereiche bleiben gleich. Wähle dann in Einstellungen › Fokus den Fokus, tippe auf „Filter hinzufügen“, DUAL, und wähle den Hintergrund. Endet der Fokus, kehrt der normale zurück. In Kurzbefehle gibt es die Aktion „Anderen Hintergrund in Widgets verwenden“."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Add one background per wallpaper; the areas stay the same. Then, in Settings › Focus, choose the Focus, tap “Add Filter”, DUAL, and choose the background. When the Focus ends, the regular one returns. In Shortcuts there’s the “Use another background in widgets” action."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Añade un fondo por cada fondo de pantalla; las zonas son las mismas. Después, en Ajustes › Concentración, elige el modo, toca «Añadir filtro», DUAL, y elige el fondo. Al terminar el modo se vuelve al normal. En Atajos tienes la acción «Usar otro fondo en los widgets»."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajoutez un fond par fond d’écran ; les zones restent les mêmes. Ensuite, dans Réglages › Concentration, choisissez le mode, touchez « Ajouter un filtre », DUAL, puis le fond. À la fin du mode, le fond normal revient. Dans Raccourcis, utilisez l’action « Utiliser un autre fond dans les widgets »."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aggiungi uno sfondo per ogni sfondo schermo; le zone restano le stesse. Poi, in Impostazioni › Full immersion, scegli la modalità, tocca “Aggiungi filtro”, DUAL, e scegli lo sfondo. Al termine torna quello normale. In Comandi Rapidi trovi l’azione “Usa un altro sfondo nei widget”."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adiciona um fundo por cada fundo de ecrã; as zonas são as mesmas. Depois, em Definições › Concentração, escolhe o modo, toca em “Adicionar filtro”, DUAL, e escolhe o fundo. Quando o modo termina, volta o normal. Nos Atalhos tens a ação “Usar outro fundo nos widgets”."
+     }
+    }
+   }
+  },
   "Añade una métrica en DUAL": {
    "extractionState": "manual",
    "localizations": {
@@ -2535,6 +2582,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Adicionar atividade"
+     }
+    }
+   }
+  },
+  "Añadir fondo": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Afegeix un fons"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hintergrund hinzufügen"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Add background"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Añadir fondo"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ajouter un fond"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Aggiungi sfondo"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adicionar fundo"
      }
     }
    }
@@ -3381,6 +3475,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Calendários visíveis e feriados"
+     }
+    }
+   }
+  },
+  "Cambia el fondo transparente de todos los widgets de DUAL.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Canvia el fons transparent de tots els ginys de DUAL."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wechselt den transparenten Hintergrund aller DUAL-Widgets."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Changes the transparent background of all DUAL widgets."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cambia el fondo transparente de todos los widgets de DUAL."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Change le fond transparent de tous les widgets DUAL."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cambia lo sfondo trasparente di tutti i widget di DUAL."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Muda o fundo transparente de todos os widgets do DUAL."
      }
     }
    }
@@ -4368,6 +4509,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Verifica a pasta em Definições, em “Cópia automática”."
+     }
+    }
+   }
+  },
+  "Con este fondo de pantalla puesto, haz una captura de una página vacía en cada pantalla. Si falta una, ahí se usa el fondo normal.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Amb aquest fons de pantalla posat, fes una captura d’una pàgina buida a cada pantalla. Si en falta una, allà es fa servir el fons normal."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mach mit diesem Hintergrundbild auf jedem Bildschirm ein Bildschirmfoto einer leeren Seite. Fehlt eines, wird dort der normale Hintergrund verwendet."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "With this wallpaper set, take a screenshot of an empty page on each screen. If one is missing, the regular background is used there."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Con este fondo de pantalla puesto, haz una captura de una página vacía en cada pantalla. Si falta una, ahí se usa el fondo normal."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Avec ce fond d’écran, faites une capture d’une page vide sur chaque écran. S’il en manque une, le fond normal y est utilisé."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Con questo sfondo impostato, fai uno screenshot di una pagina vuota su ogni schermo. Se ne manca uno, lì si usa lo sfondo normale."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Com este fundo de ecrã, faz uma captura de uma página vazia em cada ecrã. Se faltar uma, aí usa-se o fundo normal."
      }
     }
    }
@@ -7145,6 +7333,53 @@
     }
    }
   },
+  "Elige el fondo transparente que usan los widgets con este modo de concentración.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tria el fons transparent que fan servir els ginys amb aquest mode de concentració."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wähle den transparenten Hintergrund, den Widgets in diesem Fokus verwenden."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choose the transparent background widgets use with this Focus."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Elige el fondo transparente que usan los widgets con este modo de concentración."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Choisissez le fond transparent des widgets pour ce mode de concentration."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Scegli lo sfondo trasparente dei widget per questa full immersion."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Escolhe o fundo transparente dos widgets com este modo de concentração."
+     }
+    }
+   }
+  },
   "Elige la carpeta donde guardabas la copia y lo recuperarás todo. Si es la primera vez, puedes elegir una para no perder nada más adelante.": {
    "extractionState": "manual",
    "localizations": {
@@ -7893,6 +8128,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Em maiúsculas"
+     }
+    }
+   }
+  },
+  "En uso ahora": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En ús ara"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Jetzt in Gebrauch"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In use now"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En uso ahora"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Utilisé actuellement"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In uso ora"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Em uso agora"
      }
     }
    }
@@ -8978,6 +9260,100 @@
     }
    }
   },
+  "Fondo %lld": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fons %lld"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hintergrund %lld"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Background %lld"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fondo %lld"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fond %lld"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sfondo %lld"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fundo %lld"
+     }
+    }
+   }
+  },
+  "Fondo de los widgets": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fons dels ginys"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Widget-Hintergrund"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Widget background"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fondo de los widgets"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fond des widgets"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sfondo dei widget"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fundo dos widgets"
+     }
+    }
+   }
+  },
   "Fondo transparente": {
    "extractionState": "manual",
    "localizations": {
@@ -9021,6 +9397,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "Fundo transparente"
+     }
+    }
+   }
+  },
+  "Fondos por modo de concentración": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fons per mode de concentració"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hintergründe nach Fokus"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Backgrounds by Focus"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fondos por modo de concentración"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fonds par mode de concentration"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sfondi per full immersion"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fundos por modo de concentração"
      }
     }
    }
@@ -10384,6 +10807,53 @@
      "stringUnit": {
       "state": "translated",
       "value": "SEG"
+     }
+    }
+   }
+  },
+  "La captura debe medir lo mismo que la del fondo normal de esa pantalla.": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La captura ha de fer el mateix que la del fons normal d’aquella pantalla."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Das Bildschirmfoto muss so groß sein wie das normale für diesen Bildschirm."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "The screenshot must be the same size as the regular one for that screen."
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La captura debe medir lo mismo que la del fondo normal de esa pantalla."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "La capture doit avoir la même taille que celle du fond normal de cet écran."
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lo screenshot deve avere le stesse dimensioni di quello normale di quello schermo."
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "A captura deve ter o mesmo tamanho que a do fundo normal desse ecrã."
      }
     }
    }
@@ -19831,6 +20301,100 @@
      "stringUnit": {
       "state": "translated",
       "value": "Usar todos os dias"
+     }
+    }
+   }
+  },
+  "Usar en los widgets el fondo %@": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fes servir als ginys el fons %@"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hintergrund %@ in Widgets verwenden"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Use background %@ in widgets"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Usar en los widgets el fondo %@"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Utiliser le fond %@ dans les widgets"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Usa lo sfondo %@ nei widget"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Usar nos widgets o fundo %@"
+     }
+    }
+   }
+  },
+  "Usar otro fondo en los widgets": {
+   "extractionState": "manual",
+   "localizations": {
+    "ca": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fes servir un altre fons als ginys"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Anderen Hintergrund in Widgets verwenden"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Use another background in widgets"
+     }
+    },
+    "es": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Usar otro fondo en los widgets"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Utiliser un autre fond dans les widgets"
+     }
+    },
+    "it": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Usa un altro sfondo nei widget"
+     }
+    },
+    "pt": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Usar outro fundo nos widgets"
      }
     }
    }

@@ -186,7 +186,7 @@ extension StyledIntent {
     static var followsClock: Bool { false }
     var calendars: [CalendarEntity]? { nil }
     func background(_ library: Library) -> BackdropView? {
-        library.backdrops.first { $0.id.uuidString == backdrop?.id }.map { BackdropView(backdrop: $0, side: ScreenSide(rawValue: screen.rawValue) ?? ScreenSide.current) }
+        library.backdrops.first { $0.id.uuidString == backdrop?.id }.map { BackdropView(backdrop: $0, side: ScreenSide(rawValue: screen.rawValue) ?? ScreenSide.current, wallpaper: Wallpaper.current) }
     }
 }
 extension MetricIntent: StyledIntent {}

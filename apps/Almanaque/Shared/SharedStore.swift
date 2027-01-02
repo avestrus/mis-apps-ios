@@ -30,6 +30,8 @@ struct Library: Codable, Hashable {
     var backdrops: [Backdrop] = []
     var closedShot = HomeShot()
     var openShot = HomeShot()
+    /// Fondos para los modos de concentración; usan las mismas zonas.
+    var wallpapers: [Wallpaper] = []
 
     static var initial: Library {
         let app = CalendarStyle.appDefault, widget = CalendarStyle.widgetDefault

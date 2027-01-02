@@ -10,7 +10,7 @@ enum FoldState: String, AppEnum {
 /// Acción para Atajos: iOS no avisa a los widgets al abrir o cerrar el iPhone, pero una automatización sí puede hacerlo.
 struct ChangeScreenIntent: AppIntent {
     static let title: LocalizedStringResource = "Cambiar fondo transparente"
-    static let description = IntentDescription("Pone en los widgets el fondo de la pantalla que estás usando.")
+    static var description: IntentDescription? { IntentDescription("Pone en los widgets el fondo de la pantalla que estás usando.") }
     static let openAppWhenRun = false
 
     @Parameter(title: "Pantalla", default: .open) var screen: FoldState

@@ -1,2 +1,2 @@
-plegar -demo -screen plegar -AppleLanguages (es) -AppleLocale es_ES
-movido -demo -screen movido -AppleLanguages (es) -AppleLocale es_ES
+modos -demo -screen modos -AppleLanguages (es) -AppleLocale es_ES
+transparente -demo -screen transparente -AppleLanguages (es) -AppleLocale es_ES
